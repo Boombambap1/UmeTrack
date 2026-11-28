@@ -1,0 +1,296 @@
+{
+ "purpose": "labels-only edge-crop screen of TRAINING recordings (never dev/smoke/formal)",
+ "data_commit": "355df534a1c761ac416427925485b311f22ce50e",
+ "frame_stride": 5,
+ "threshold_pad_frac": 0.05,
+ "method": "upstream gen_crop_cameras + _warp_image on a constant 255 image; pad_frac = fraction of 0 pixels",
+ "upstream_runtime_patches": [
+  "lib.tracker.video_pose_data.VideoStream.__iter__: fps log line uses float() (PyAV>=19)"
+ ],
+ "recordings": {
+  "raw_data/real/separate_hand/training/user_24/recording_00": {
+   "frames": 451,
+   "crops": 182,
+   "edge_crops": 1,
+   "edge_rate": 0.005494505494505495,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 1
+   },
+   "edge_frames": [
+    100
+   ],
+   "max_pad_frac": 0.053168402777777776,
+   "json_sha256": "1b7b32e77222b4310bb8cb4abb17b7f658fca42c9b16a42d40e686680f7548ee"
+  },
+  "raw_data/real/separate_hand/training/user_25/recording_00": {
+   "frames": 451,
+   "crops": 364,
+   "edge_crops": 0,
+   "edge_rate": 0.0,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 91,
+    "hand0/camera2": 91,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [],
+   "max_pad_frac": 0.0,
+   "json_sha256": "cafa106dcdab6ab9ba53ed6a47eeac451326d23eed678924927ebf6460f086d6"
+  },
+  "raw_data/real/separate_hand/training/user_26/recording_00": {
+   "frames": 451,
+   "crops": 364,
+   "edge_crops": 0,
+   "edge_rate": 0.0,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 91,
+    "hand0/camera2": 91,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [],
+   "max_pad_frac": 0.0,
+   "json_sha256": "a174d7a54918fabe1e63e590c62b2cfd9267eb1903d437b7d41f44cdce6e587b"
+  },
+  "raw_data/real/separate_hand/training/user_27/recording_00": {
+   "frames": 451,
+   "crops": 364,
+   "edge_crops": 19,
+   "edge_rate": 0.0521978021978022,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 91,
+    "hand0/camera2": 91,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 19,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [
+    90,
+    95,
+    230,
+    235,
+    240,
+    265,
+    285,
+    290,
+    305,
+    310,
+    325,
+    330,
+    335,
+    340,
+    345,
+    350,
+    355,
+    360,
+    365
+   ],
+   "max_pad_frac": 0.3148871527777778,
+   "json_sha256": "e95e28d278e0a2470a2fb867e3944dabbc21304e651c6b1afaac60426acad438"
+  },
+  "raw_data/real/separate_hand/training/user_28/recording_00": {
+   "frames": 451,
+   "crops": 364,
+   "edge_crops": 0,
+   "edge_rate": 0.0,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 91,
+    "hand0/camera2": 91,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [],
+   "max_pad_frac": 0.047526041666666664,
+   "json_sha256": "396f0eae7223478b2143be4ee699e5c39a73f99a663a6bf95ce8a985c05ad719"
+  },
+  "raw_data/real/separate_hand/training/user_30/recording_00": {
+   "frames": 451,
+   "crops": 364,
+   "edge_crops": 0,
+   "edge_rate": 0.0,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 91,
+    "hand0/camera2": 91,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [],
+   "max_pad_frac": 0.0,
+   "json_sha256": "cfaf042e4aeb7bb4447e3ca04b0a6b2a8207da424ee8299d2040830986a008e2"
+  },
+  "raw_data/real/separate_hand/training/user_31/recording_00": {
+   "frames": 451,
+   "crops": 358,
+   "edge_crops": 0,
+   "edge_rate": 0.0,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 88,
+    "hand0/camera2": 88,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [],
+   "max_pad_frac": 0.0,
+   "json_sha256": "d27f31249014409b72ec885a50d3ff2f050f9425e1ee582217b48de807db6746"
+  },
+  "raw_data/real/separate_hand/training/user_32/recording_00": {
+   "frames": 451,
+   "crops": 176,
+   "edge_crops": 10,
+   "edge_rate": 0.056818181818181816,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 91,
+    "hand1/camera2": 85
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 3,
+    "hand1/camera2": 7
+   },
+   "edge_frames": [
+    65,
+    150,
+    170,
+    190,
+    230,
+    370,
+    375,
+    395,
+    400,
+    440
+   ],
+   "max_pad_frac": 0.3435329861111111,
+   "json_sha256": "fa3adf6ecfb31c852cd35594cfa94f603270341439f2d7cb81223ed75bd2eedb"
+  },
+  "raw_data/real/separate_hand/training/user_33/recording_00": {
+   "frames": 451,
+   "crops": 364,
+   "edge_crops": 0,
+   "edge_rate": 0.0,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 91,
+    "hand0/camera2": 91,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [],
+   "max_pad_frac": 0.0,
+   "json_sha256": "5a73225eb47fb599469680e771ae1ae9fa3dbf416d49db4ed65fb3f95ae4c57f"
+  },
+  "raw_data/real/separate_hand/training/user_35/recording_00": {
+   "frames": 451,
+   "crops": 364,
+   "edge_crops": 0,
+   "edge_rate": 0.0,
+   "crops_by_hand_cam": {
+    "hand0/camera1": 91,
+    "hand0/camera2": 91,
+    "hand1/camera1": 91,
+    "hand1/camera2": 91
+   },
+   "edge_by_hand_cam": {
+    "hand0/camera1": 0,
+    "hand0/camera2": 0,
+    "hand1/camera1": 0,
+    "hand1/camera2": 0
+   },
+   "edge_frames": [],
+   "max_pad_frac": 0.0,
+   "json_sha256": "719f9cef3fe1db3b853185920482277c76c0b6e41502ceebedc17098f97d5873"
+  }
+ },
+ "validation": {
+  "raw_data/real/separate_hand/training/user_15/recording_00": {
+   "crops": 182,
+   "edge_labels_only": 9,
+   "edge_video": 9,
+   "edge_sets_agree": true,
+   "disagreeing_crop_ids": [],
+   "max_abs_diff_frac": 0.0005425347222222203,
+   "video_minus_labels_frac_mean": 1.4308608058607945e-05
+  },
+  "raw_data/real/separate_hand/training/user_16/recording_00": {
+   "crops": 182,
+   "edge_labels_only": 7,
+   "edge_video": 7,
+   "edge_sets_agree": true,
+   "disagreeing_crop_ids": [],
+   "max_abs_diff_frac": 0.00010850694444441977,
+   "video_minus_labels_frac_mean": 5.961920024418669e-07
+  }
+ },
+ "pooled": {
+  "frames": 4510,
+  "crops": 3264,
+  "edge_crops": 30,
+  "edge_rate": 0.009191176470588236,
+  "crops_by_hand_cam": {
+   "hand0/camera1": 725,
+   "hand0/camera2": 725,
+   "hand1/camera1": 910,
+   "hand1/camera2": 904
+  },
+  "edge_by_hand_cam": {
+   "hand0/camera1": 0,
+   "hand0/camera2": 0,
+   "hand1/camera1": 22,
+   "hand1/camera2": 8
+  },
+  "max_pad_frac": 0.3435329861111111
+ },
+ "detail": "results/raw/int8/edge_screen_detail.json",
+ "detail_sha256": "4c66bc8277e4b1e4d79c2e5893c23fad70534a4af78446b2c419fa275dde8353"
+}
