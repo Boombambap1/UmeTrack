@@ -12,6 +12,8 @@ scripts/canonical_crops.py.
 --purpose calibration writes EVERY row of the INT8 calibration set (manifests/calibration.csv, all rows
 must say purpose=calibration) for snpe-dlc-quantize --input_list, and records the input list's sha256
 and each raw file's sha256 in manifests/calibration_raw.sha256 (shasum format).
+The published array and CSV are verified against manifests/hashes.txt before writing. Calibration
+variants need a separate CSV, --hashes record pinning both files, and --calibration-hashes output.
 """
 
 import argparse
@@ -25,6 +27,8 @@ from check_onnx_parity import preprocess
 from common import REPO, crop_id, load_config, rel, sha256_file, update_hashes
 
 LAYOUTS = ("NCHW", "NHWC")
+PUBLISHED_HASHES = "manifests/hashes.txt"
+PUBLISHED_CALIBRATION_RAWS = "manifests/calibration_raw.sha256"
 CALIBRATION_DEFAULTS = {
     "crops": "artifacts/calibration/crops_uint8.npy",
     "crop_manifest": "manifests/calibration.csv",
@@ -70,6 +74,44 @@ def write_inputs(crops_uint8, rows, layout, dims, out_dir: Path, board_prefix: s
     return written
 
 
+def read_hashes(path: Path) -> dict[str, str]:
+    hashes = {}
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        digest, name = line.split(maxsplit=1)
+        if name in hashes:
+            raise SystemExit(f"Duplicate hash for {name} in {rel(path)}")
+        hashes[name] = digest
+    return hashes
+
+
+def verify_calibration(args):
+    manifest = REPO / args.crop_manifest
+    crops = REPO / args.crops
+    manifest_sha = sha256_file(manifest)
+    published = read_hashes(REPO / PUBLISHED_HASHES)
+    canonical = CALIBRATION_DEFAULTS["crop_manifest"]
+    if rel(manifest) == canonical or manifest_sha == published[canonical]:
+        pins = published
+        manifest_key = canonical
+        crops_key = CALIBRATION_DEFAULTS["crops"]
+    else:
+        registry = REPO / args.hashes
+        if rel(registry) == PUBLISHED_HASHES or rel(REPO / args.calibration_hashes) == PUBLISHED_CALIBRATION_RAWS:
+            raise SystemExit("Calibration variants need their own manifest, --hashes record and --calibration-hashes output")
+        pins = read_hashes(registry)
+        manifest_key = rel(manifest)
+        crops_key = rel(crops)
+
+    if pins.get(manifest_key) != manifest_sha:
+        raise SystemExit(f"Calibration manifest SHA256 missing or mismatch: {rel(manifest)}")
+    crops_sha = sha256_file(crops)
+    if pins.get(crops_key) != crops_sha:
+        raise SystemExit(f"Calibration crop array SHA256 missing or mismatch: {rel(crops)}")
+    return manifest_sha, crops_sha
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default="configs/experiment.yaml")
@@ -82,8 +124,8 @@ def main():
     ap.add_argument("--out-dir", default=None, help="default: artifacts/snpe_inputs/d6 or .../calibration")
     ap.add_argument("--board-prefix", default="inputs", help="path prefix used in input_list.txt on the board")
     ap.add_argument("--roundtrip-manifest", default="manifests/crops_d6_roundtrip.csv")
-    ap.add_argument("--hashes", default="manifests/hashes.txt")
-    ap.add_argument("--calibration-hashes", default="manifests/calibration_raw.sha256")
+    ap.add_argument("--hashes", default=PUBLISHED_HASHES)
+    ap.add_argument("--calibration-hashes", default=PUBLISHED_CALIBRATION_RAWS)
     ap.add_argument("--purpose", choices=["dev", "calibration", "formal", "smoke"], default="dev")
     args = ap.parse_args()
     if args.purpose in ("formal", "smoke"):
@@ -104,6 +146,8 @@ def main():
             setattr(args, k, v)
 
     cfg = load_config(REPO / args.config)
+    if calibration:
+        manifest_sha, crops_sha = verify_calibration(args)
     crops = np.load(REPO / args.crops)
     with (REPO / args.crop_manifest).open() as f:
         manifest = {int(r["row"]): r for r in csv.DictReader(f)}
@@ -141,8 +185,8 @@ def main():
             "preprocessing": "uint8 / 255 -> float32, NCHW [1,1,96,96], then explicit transpose to input_layout",
             "n_crops": len(written),
             "crop_manifest": rel(REPO / args.crop_manifest),
-            "crop_manifest_sha256": sha256_file(REPO / args.crop_manifest),
-            "crops_sha256": sha256_file(REPO / args.crops),
+            "crop_manifest_sha256": manifest_sha,
+            "crops_sha256": crops_sha,
             "board_prefix": args.board_prefix,
             "input_list_sha256": entries[0][0],
             "hash_manifest": rel(cal),

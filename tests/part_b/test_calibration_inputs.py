@@ -30,10 +30,12 @@ def make_set(tmp_path, n=5, purpose="calibration"):
 
 def run(tmp_path, npy, man, *extra):
     out = tmp_path / "out"
+    hashes = tmp_path / "hashes.txt"
+    hashes.write_text(f"{sha(npy)}  {npy.resolve()}\n{sha(man)}  {man.resolve()}\n")
     cmd = [sys.executable, str(SCRIPT), "--purpose", "calibration", "--input-layout", "NHWC",
            "--input-dims", "1,96,96,1", "--crops", str(npy), "--crop-manifest", str(man),
            "--out-dir", str(out), "--calibration-hashes", str(tmp_path / "calibration_raw.sha256"),
-           "--hashes", str(tmp_path / "hashes.txt"), *extra]
+           "--hashes", str(hashes), *extra]
     return subprocess.run(cmd, capture_output=True, text=True), out
 
 
@@ -86,3 +88,27 @@ def test_smoke_and_formal_still_refused(tmp_path, purpose):
     r = subprocess.run([sys.executable, str(SCRIPT), "--purpose", purpose, "--input-layout", "NHWC",
                         "--input-dims", "1,96,96,1"], capture_output=True, text=True)
     assert r.returncode != 0 and "refusing --purpose" in r.stderr
+
+
+def test_published_calibration_refuses_same_sized_zero_array(tmp_path):
+    manifest = REPO / "manifests/calibration.csv"
+    with manifest.open() as stream:
+        count = sum(1 for _ in csv.DictReader(stream))
+    npy = tmp_path / "all_zero.npy"
+    np.save(npy, np.zeros((count, 96, 96), dtype=np.uint8))
+    # A custom registry can define a variant but cannot change the published manifest's array.
+    result, out = run(tmp_path, npy, manifest)
+    assert result.returncode != 0 and "Calibration crop array SHA256" in result.stderr
+    assert not out.exists()
+    assert not (tmp_path / "calibration_raw.sha256").exists()
+
+
+def test_variant_refuses_an_array_changed_after_hash_record(tmp_path):
+    crops, npy, manifest = make_set(tmp_path)
+    pins = tmp_path / "pins.txt"
+    pins.write_text(f"{sha(npy)}  {npy.resolve()}\n{sha(manifest)}  {manifest.resolve()}\n")
+    np.save(npy, np.zeros_like(crops))
+    result, out = run(tmp_path, npy, manifest, "--hashes", str(pins))
+    assert result.returncode != 0 and "Calibration crop array SHA256" in result.stderr
+    assert not out.exists()
+    assert not (tmp_path / "calibration_raw.sha256").exists()

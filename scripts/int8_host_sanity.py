@@ -15,15 +15,45 @@ import argparse
 import csv
 import json
 import re
-from pathlib import Path
 
 import numpy as np
 
 from common import REPO, load_config, rel, sha256_file
-from read_snpe_outputs import backend_check, match_inputs, read_outputs, reference_rows, snpe_diag_logs
+from read_snpe_outputs import (
+    NEGATIVE_PATTERN, backend_check, match_inputs, read_outputs, reference_rows, snpe_diag_logs,
+)
 
 LABEL = "host sanity check, NOT a DSP accuracy estimate"
-FXP_EVIDENCE = re.compile(r"(fixed[ _-]?point|fxp)", re.I)
+FXP_MODE = r"(?:fixed[ _-]?point|fxp)"
+FXP_MENTION = re.compile(rf"\b{FXP_MODE}\b", re.I)
+FXP_NEGATIVE = re.compile(
+    r"\b(?:disabled?|off|not|never|no|inactive|false|unsupported|unavailable|failed|cannot|unable)\b"
+    r"|[:=]\s*0\s*[.!]?$",
+    re.I,
+)
+FXP_EXECUTION = re.compile(
+    rf"(?:\[(?:INFO|DEBUG)\]\s*|(?:INFO|DEBUG):\s*)?"
+    rf"(?:"
+    rf"(?:CPU\s+)?{FXP_MODE}\s+(?:execution|inference)\s+(?:has\s+)?(?:completed|ran)(?: successfully)?"
+    rf"|(?:CPU\s+)?(?:executed|ran)(?:\s+inference)?\s+(?:using|in|with)\s+"
+    rf"(?:CPU\s+)?{FXP_MODE}(?:\s+(?:mode|arithmetic))?"
+    rf")",
+    re.I,
+)
+
+
+def fixed_point_evidence(*logs):
+    """Require an execution statement and reject contradictory runtime evidence."""
+    positive, negative = [], []
+    for log in logs:
+        for raw in log.splitlines():
+            line = raw.strip()
+            if NEGATIVE_PATTERN.search(line) or (FXP_MENTION.search(line) and FXP_NEGATIVE.search(line)):
+                negative.append(line)
+            elif FXP_EXECUTION.fullmatch(line.rstrip(".!")):
+                positive.append(line)
+    return {"evidence_lines": positive[:20], "negative_lines": negative[:20],
+            "confirmed": bool(positive) and not negative}
 
 
 def metrics(ref, cand):
@@ -77,10 +107,10 @@ def main():
     checks["backend_verified_cpu"] = bk["backend_verified"]
     fxp = None
     if args.mode == "fxp":
-        log = (run / "net_run.log").read_text(errors="replace")
+        log_path = run / "net_run.log"
+        log = log_path.read_text(errors="replace") if log_path.exists() else ""
         diag = (run / "diag.txt").read_text(errors="replace") if (run / "diag.txt").exists() else ""
-        ev = [l.strip() for l in (log + "\n" + diag).splitlines() if FXP_EVIDENCE.search(l) and "--enable_cpu_fxp" not in l]
-        fxp = {"evidence_lines": ev[:20], "confirmed": bool(ev)}
+        fxp = fixed_point_evidence(log, diag)
         checks["fxp_confirmed"] = fxp["confirmed"]
 
     diag = None
@@ -111,8 +141,10 @@ def main():
              + ("; ".join((f"`{d['name']}` -> `{d['symlink_to']}` (target sha256 `{d['sha256']}`)" if d.get("symlink_to")
                            else f"`{d['name']}` sha256 `{d['sha256']}`") for d in summary["snpe_diag_logs_in_outputs_dir"]) or "none")]
     if fxp is not None:
-        lines.append(f"- CPU fixed-point evidence: {'confirmed' if fxp['confirmed'] else 'NOT confirmed'}"
-                     + (f" (e.g. `{fxp['evidence_lines'][0]}`)" if fxp["evidence_lines"] else ""))
+        lines.append(f"- CPU fixed-point evidence: {'confirmed' if fxp['confirmed'] else 'NOT confirmed'}")
+        for label, key in (("Execution", "evidence_lines"), ("Contradiction", "negative_lines")):
+            if fxp[key]:
+                lines.append(f"  - {label}: `{fxp[key][0]}`")
     if diag:
         o = diag["overall"]
         lines += ["", "## Diagnostics vs float ONNX (no limit, no pass/fail; NOT a DSP accuracy estimate)", "",
@@ -129,7 +161,8 @@ def main():
               f"worst crop rel_l2 {diag['worst_rel_l2']:.3e}")
     for p in ("summary.json", "summary.md"):
         print(f"[sanity] wrote {rel(out / p)}  sha256 {sha256_file(out / p)}")
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

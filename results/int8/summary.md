@@ -1,7 +1,7 @@
 # INT8 lane (Part B), summary
 
-Status: INT8 DLC built and host-checked; DSP run pending (eb5 readiness check). Acceptance criteria are a draft:
-`docs/int8-acceptance-proposal.md`, proposed and pending agreement.
+INT8 DLC built and host-checked. DSP execution is pending EB5 runtime validation. Steven and Ali agreed on the
+[DSP acceptance criteria](../../docs/int8-acceptance-proposal.md) on 2026-11-28.
 
 **Identity**
 - `encoder_int8.dlc`, sha256 `c56fd53866eed2eef2bd5ed7515289d5d55f19f523408da67a809bf7f9cffcff`, 3,840,741 bytes,
@@ -120,7 +120,7 @@ summary is in `results/int8/edge_screen.json`; per-crop detail is in `results/ra
   was not needed.
 - The dev crops' edge share (20 of 60, 33%) is far above the natural training rate. It reflects one testing
   clip (user_19, hand0/camera2, frames 0–19) and is not used to change the calibration set.
-- Error per edge bucket goes into the INT8 acceptance proposal as a **diagnostic** (see
+- Error per edge bucket is a **diagnostic** in the agreed INT8 acceptance criteria (see
   `docs/int8-acceptance-proposal.md`), not as a tuning signal.
 
 Information only (these are test data and never drove the decision): with the ORT INT8 proxy, dev edge crops
