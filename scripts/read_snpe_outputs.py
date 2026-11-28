@@ -13,6 +13,8 @@ IDs then come from that verified package, and anything that does not verify is r
 B's ONNX features: every file is re-verified against expected_sha256 in the same pinned package manifest,
 matched by crop_id in the verified order, and refused on any mismatch, missing/extra file or wrong size.
 
+For a frozen CPU return use --target eb5 (or rb5) with --board-return. See docs/eb5-cpu.md.
+
 Two separate verdicts:
   numeric_match    - every check within tolerance
   backend_verified - the ACTUAL runtime parsed from the snpe-net-run log equals the requested one
@@ -308,7 +310,34 @@ def _markdown(s: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def board_main():
+    from board_return import validate
+
+    ap = argparse.ArgumentParser(description="Validate a returned, frozen board CPU run and prepare formal replay.")
+    ap.add_argument("--board-return", type=Path, required=True, help="returned case, including inputs, outputs and logs")
+    ap.add_argument("--target", choices=["rb5", "eb5"], required=True)
+    ap.add_argument("--device", required=True, help="observed device and OS description")
+    ap.add_argument("--purpose", choices=["smoke", "formal"], required=True)
+    ap.add_argument("--fixture", action="store_true", help="label a synthetic smoke test for offline verification")
+    ap.add_argument("--handoff", type=Path, default=REPO / "results/conversion/handoff.json")
+    ap.add_argument("--dlc", type=Path, required=True, help="local copy of the deployed float DLC")
+    ap.add_argument("--reference-raw-dir", type=Path, help="verified NCHW files for the smoke case")
+    ap.add_argument("--reference-bundle", type=Path, default=REPO / "artifacts/reference-bundle")
+    ap.add_argument("--config", default="configs/experiment.yaml")
+    ap.add_argument("--out-dir", required=True, help="fresh local analysis directory")
+    try:
+        validate(ap.parse_args())
+    except (ValueError, OSError, KeyError, canonical_crops.CanonicalError) as exc:
+        ap.exit(1, f"Board return refused: {exc}\n")
+
+
 def main():
+    selector = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    selector.add_argument("--board-return")
+    selector.add_argument("--target")
+    selected, _ = selector.parse_known_args()
+    if selected.board_return is not None or selected.target == "eb5":
+        return board_main()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="configs/experiment.yaml")
     ap.add_argument("--outputs-dir", default="results/raw/board_cpu_d6/output")

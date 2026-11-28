@@ -401,3 +401,48 @@ def test_real_smoke_archive_references_pinned(tmp_path):
     refs = canonical_crops.extract_references("smoke", REAL_SMOKE, tmp_path / "refs")
     assert [r[0] for r in refs] == pinned("smoke")["crop_ids"]
     assert all((tmp_path / "refs" / f).stat().st_size == REF_BYTES for _, f, _ in refs)
+
+
+@pytest.mark.parametrize("failure", [None, "exit", "order", "digest"])
+def test_eb5_board_return_on_synthetic_smoke(smoke_set, monkeypatch, tmp_path, failure):
+    import read_snpe_outputs
+
+    pkg, refs, crops, feats = smoke_set
+    dlc = tmp_path / "fixture.dlc"
+    dlc.write_bytes(b"synthetic model")
+    handoff = json.loads((REPO / "results/conversion/handoff.json").read_text())
+    digest = sha(dlc.read_bytes())
+    handoff["float_dlc"]["sha256"] = digest
+    (tmp_path / "handoff.json").write_text(json.dumps(handoff))
+    (pkg / "model.sha256").write_text(f"{digest if failure != 'digest' else '0' * 64}  {dlc}\n")
+    (pkg / "dlc-check.log").write_text(f"{dlc}: OK\n")
+    (pkg / "device.txt").write_text("EB5 synthetic fixture\n")
+    (pkg / "command.txt").write_text("fixture runner")
+    (pkg / "net_run.exit").write_text("1" if failure == "exit" else "0")
+    (pkg / "diag.exit").write_text("0")
+    build = handoff["sdk"]["converter_version_output"].split()[-1]
+    (pkg / "diag.txt").write_text(f"Software library version: {build}\nPer-Layer Execution Times:\n" +
+                                  "".join(f"{i}: conv : 1 us : CPU\n" for i in range(67)))
+    order = crops[::-1] if failure == "order" else crops
+    (pkg / "net_run.log").write_text("".join(f"Processing DNN input(s):\n{c['input_file']}\n" for c in order))
+    for i, feature in enumerate(feats):
+        result = pkg / "output" / f"Result_{i}"
+        result.mkdir(parents=True)
+        feature.transpose(1, 2, 0).tofile(result / "features.raw")
+    (pkg / "output/SNPEDiag_0.log").write_bytes(b"synthetic diagnostic")
+    out = tmp_path / "analysis"
+    monkeypatch.setattr(sys, "argv", ["read_snpe_outputs.py", "--target", "eb5", "--fixture",
+                        "--device", "EB5 synthetic fixture", "--purpose", "smoke", "--board-return", str(pkg),
+                        "--reference-raw-dir", str(refs), "--out-dir", str(out), "--dlc", str(dlc),
+                        "--handoff", str(tmp_path / "handoff.json")])
+    if failure:
+        with pytest.raises(SystemExit) as exc:
+            read_snpe_outputs.main()
+        assert exc.value.code == 1 and not (out / "summary.json").exists()
+    else:
+        read_snpe_outputs.main()
+        summary = json.loads((out / "summary.json").read_text())
+        assert summary["pass"] and summary["target"] == "eb5" and summary["n_crops"] == len(crops)
+        assert not summary["backend_verified"]
+        assert summary["execution"]["execution_kind"] == "synthetic-fixture"
+        assert "synthetic-fixture" in (out / "summary.md").read_text()
