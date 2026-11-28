@@ -1,6 +1,48 @@
 # INT8 lane (Part B), summary
 
-Status: in progress. The sections below are filled in phase by phase.
+Status: INT8 DLC built and host-checked; DSP run pending (eb5 readiness check). Acceptance criteria are a draft:
+`docs/int8-acceptance-proposal.md`, proposed and pending agreement.
+
+**Identity**
+- `encoder_int8.dlc`, sha256 `c56fd53866eed2eef2bd5ed7515289d5d55f19f523408da67a809bf7f9cffcff`, 3,840,741 bytes,
+  not in Git.
+- Input `crops` `[1,96,96,1]` NHWC `uFxp_8`; output `features` `[1,6,6,72]` NHWC `uFxp_8`.
+- `snpe-net-run` writes the output as float32 (10,368 bytes per crop).
+
+## Calibration set (provenance and coverage)
+
+| Item | Value |
+| --- | --- |
+| Manifest | `manifests/calibration.csv`, sha256 `d26e1530103483d9b56c8bd31b95592ec3eed6feb628e3e21b43a7f46a0791e4`. Columns: row, recording, frame, hand_idx, cam_idx, crop_id, purpose=calibration, hand, data_commit, source_mp4_sha256 |
+| Crops | `artifacts/calibration/crops_uint8.npy`, sha256 `521538d6ebb849c6925aa4c25564950bb4b04d1673a752568ab9d35dd75d3184` (368 × 96 × 96 uint8, not in Git) |
+| SNPE inputs | 368 NHWC `[1,96,96,1]` float32 raws (uint8/255); list and per-file sha256 in `manifests/calibration_raw.sha256` (list `12723b83…`) |
+| Source | UmeTrack_data commit `355df534a1c761ac416427925485b311f22ce50e`, real/separate_hand/**training** only. Every mp4 is verified against its LFS pointer's sha256 and size, and every json against its git blob |
+| Users | 15, 16, 17, 18, 20, 22. None is in any testing split at that commit (testing users: 05, 07, 09, 12, 19, 23, 29, 34, 39) |
+| Preprocessing | `make_crops.extract_crops`: upstream crop placement (ground-truth poses, `gen_crop_cameras(min_num_crops=1)`, `_warp_image`, right hand mirrored by upstream). Every frame is cross-checked bit-exactly against upstream `_make_inputs` |
+| Overlap | none with the 60 dev crops, Part A's 7 smoke crops (by ID and by frame), or Part A's formal frames (user_19/user_23 recording_00, frames 0–49); asserted by the script |
+| Script / log | `scripts/make_calibration_set.py`; `results/raw/int8/make_calibration_set.log` |
+
+| User / recording | Hand kept | Frames used (range, stride) | camera1 | camera2 | Crops |
+| --- | --- | --- | --- | --- | --- |
+| user_15 rec_00 | left (left-only recording) | 46 (0–450, 10) | 46 | 46 | 92 |
+| user_16 rec_00 | left (left-only recording) | 46 (0–450, 10) | 46 | 46 | 92 |
+| user_17 rec_02 | right only (two-hand recording) | 23 (0–440, 20) | 23 | 23 | 46 |
+| user_18 rec_08 | right only | 23 (0–440, 20) | 23 | 23 | 46 |
+| user_20 rec_00 | right only | 23 (0–440, 20) | 23 | 23 | 46 |
+| user_22 rec_06 | right only | 23 (0–440, 20) | 23 | 23 | 46 |
+| **Total** | **184 left / 184 right** | | **184** | **184** | **368** |
+
+- The tracker selected cameras 1 and 2 in every case, as it did in the dev and smoke sets.
+- The original 184 left-hand crops are byte-identical to the earlier set.
+- Pixel intensity (uint8), calibration vs dev crops (dev for information only):
+
+  | Set | Mean | Std | p1 | p50 | p99 | Fraction at 0 | Fraction at 255 |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Calibration | 59.2 | 52.2 | 5 | 40 | 242 | 0.005 | 0.004 |
+  | Dev crops (D5) | 73.1 | 63.4 | 0 | 55 | 255 | 0.060 | 0.018 |
+
+- 8 of the 368 crops are edge crops (more than 5% padding), i.e. 2.17%, above the natural training rate of 0.92%
+  (see below).
 
 ## Calibration-set rule: no tuning on test data
 
