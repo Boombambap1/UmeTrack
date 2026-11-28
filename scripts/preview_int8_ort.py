@@ -166,6 +166,8 @@ def main():
                     help="extracted Part A smoke package (evaluation only); '' to skip")
     ap.add_argument("--int8-out", default="artifacts/int8_preview/encoder_int8_qdq.onnx")
     ap.add_argument("--out-dir", default="results/int8_preview")
+    ap.add_argument("--per-tensor", action="store_true",
+                    help="per-tensor weights (SNPE snpe-dlc-quantize default) instead of per-channel")
     args = ap.parse_args()
 
     from common import crop_id
@@ -199,7 +201,7 @@ def main():
         "format": "QDQ",
         "activation_type": "QInt8",
         "weight_type": "QInt8",
-        "per_channel": True,
+        "per_channel": not args.per_tensor,
         "calibrate_method": "MinMax",
     }
     quantize_static(
@@ -209,7 +211,7 @@ def main():
         quant_format=QuantFormat.QDQ,
         activation_type=QuantType.QInt8,
         weight_type=QuantType.QInt8,
-        per_channel=True,
+        per_channel=not args.per_tensor,
         calibrate_method=CalibrationMethod.MinMax,
     )
     ops = {}
