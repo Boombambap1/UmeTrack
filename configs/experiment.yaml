@@ -47,7 +47,7 @@ data:
   recordings_dir: data/
   first_recording: raw_data/real/separate_hand/testing/user_19/recording_00
 
-# never loosen to pass. Keys are proposed unless their status says agreed (rb5_cpu_* agreed 2026-11-28).
+# Never loosen criteria to pass. Agreed keys carry the agreement date.
 tolerances:
   onnx_vs_torch:
     max_abs: 1.0e-4
@@ -83,6 +83,35 @@ tolerances:
     diagnostics_only: [direct_joint_displacement]
     status: agreed with Steven 2026-11-28
   pose_error_change_mm: 0.1
+  # INT8 host sanity check (declared 2026-11-28, before the run): encoder_int8.dlc on the x86_64 conversion-host
+  # CPU runtime, Part B's 8 D6 dev crops. Load/shape/backend only - NOT a DSP accuracy estimate. Feature
+  # differences vs float ONNX are diagnostics. DSP acceptance is defined separately below.
+  int8_host_sanity:
+    pass_criteria:
+      - snpe-net-run exit 0
+      - every Result_<i> holds exactly one output file of the size of float32 NHWC [1,6,6,72] (10,368 bytes)
+      - all output values finite
+      - backend_verified CPU (snpe-diagview per-layer runtimes, no fallback/error lines)
+      - "fxp run only: positive log/diag evidence that CPU fixed-point mode was used, else reported as not confirmed"
+    diagnostics_only: [max_abs, rel_l2_per_crop, mean_abs, rmse]
+    numeric_limits: null
+    status: sanity-only, not an accuracy criterion
+  # Agreed before DSP runs. The feature limits catch gross output errors.
+  dsp_int8_vs_reference:
+    max_abs: 0.5
+    rel_l2: 0.10
+    applies_to: every crop
+    reference: Part A frozen Mac encoder features for the smoke and formal packages
+    required_backend: DSP
+    requires_dsp_evidence_for_every_layer: true
+    diagnostics_only: [mean_abs, rmse]
+    status: agreed with Steven 2026-11-28
+  dsp_int8_pose:
+    abs_mpjpe_change_mm_lt: 0.5
+    paired_reference_mpjpe_mm: 8.961398
+    requires_identical_scored_hand_frame_pairs: true
+    diagnostics_only: [direct_joint_displacement]
+    status: agreed with Steven 2026-11-28
 
 benchmark:
   warmup_runs: 10

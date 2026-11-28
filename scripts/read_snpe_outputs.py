@@ -27,6 +27,7 @@ confirmed on the conversion host's x86_64 log; it and the stdout patterns must b
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -151,18 +152,49 @@ def to_nchw(arr: np.ndarray, layout: str) -> np.ndarray:
 SNPE_DIAG_LOG = re.compile(r"^SNPEDiag[^/]*\.log$")
 
 
-def snpe_diag_logs(outputs_dir: Path) -> list:
-    """snpe-net-run's own SNPEDiag*.log files at the TOP LEVEL of the outputs dir (regular files only).
+SNPE_DIAG_LINK = "SNPEDiag.log"
+SNPE_DIAG_LINK_TARGET = re.compile(r"^SNPEDiag_[0-9]+\.log$")
 
-    These are written by snpe-net-run into every --output_dir; they are tolerated there, never read for the
-    numeric checks, and recorded (name + sha256) in the summary. Nothing else is tolerated."""
+
+def _diag_link_target(p: Path):
+    """The ONE tolerated symlink: top-level 'SNPEDiag.log' -> relative same-folder regular 'SNPEDiag_<digits>.log'.
+
+    snpe-net-run (x86_64 host and RB5 runner alike) writes SNPEDiag_0.log and links SNPEDiag.log to it.
+    Returns the target name, or None for every other symlink: absolute or '..'/'/' targets, a missing target,
+    a target not named SNPEDiag_<digits>.log, or a target that is itself a symlink (chain)."""
+    if p.name != SNPE_DIAG_LINK or not p.is_symlink():
+        return None
+    target = os.readlink(p)
+    if os.path.isabs(target) or "/" in target or "\\" in target or target in (".", ".."):
+        return None
+    if not SNPE_DIAG_LINK_TARGET.match(target):
+        return None
+    t = p.parent / target
+    if t.is_symlink() or not t.is_file():
+        return None
+    return target
+
+
+def snpe_diag_logs(outputs_dir: Path) -> list:
+    """snpe-net-run's own SNPEDiag*.log files at the TOP LEVEL of the outputs dir.
+
+    Tolerated: regular files named SNPEDiag*.log, plus exactly one symlink pattern, SNPEDiag.log ->
+    SNPEDiag_<digits>.log (relative, same folder, regular-file target; see _diag_link_target). They are never
+    read for the numeric checks and are recorded in the summary (name, sha256, and for the link its target and
+    the target's sha256). Every other entry, including any other symlink, is refused by read_outputs."""
     if not outputs_dir.is_dir():
         return []
-    return [
-        {"name": p.name, "sha256": sha256_file(p)}
-        for p in sorted(outputs_dir.iterdir())
-        if SNPE_DIAG_LOG.match(p.name) and p.is_file() and not p.is_symlink()
-    ]
+    out = []
+    for p in sorted(outputs_dir.iterdir()):
+        if not SNPE_DIAG_LOG.match(p.name):
+            continue
+        if p.is_symlink():
+            target = _diag_link_target(p)
+            if target is not None:
+                out.append({"name": p.name, "symlink_to": target, "sha256": sha256_file(p.parent / target)})
+        elif p.is_file():
+            out.append({"name": p.name, "sha256": sha256_file(p)})
+    return out
 
 
 def read_outputs(outputs_dir: Path, n: int, output_file: str, dims, layout: str) -> np.ndarray:
@@ -170,7 +202,8 @@ def read_outputs(outputs_dir: Path, n: int, output_file: str, dims, layout: str)
 
     Rejects: a missing or extra Result_* directory, any other entry in the outputs dir or a Result dir,
     and any output whose byte size is not exactly prod(dims) * 4. The only tolerated extra entries are
-    snpe-net-run's SNPEDiag*.log regular files at the top level (see snpe_diag_logs); they are not read here.
+    snpe-net-run's SNPEDiag*.log regular files at the top level and the SNPEDiag.log -> SNPEDiag_<digits>.log
+    link (see snpe_diag_logs); they are not read here.
     """
     expected_bytes = int(np.prod(dims)) * 4
     want_dirs = {f"Result_{i}" for i in range(n)}
@@ -291,7 +324,8 @@ def _markdown(s: dict) -> str:
          if s.get("reference_files") else f"Reference: `{s['reference']}` sha256 `{s['reference_sha256']}`."),
         f"Run log: `{s['run_log']}` sha256 `{s['run_log_sha256']}`.",
         "snpe-net-run SNPEDiag*.log in the outputs dir (tolerated, not used for numeric checks): "
-        + ("; ".join(f"`{d['name']}` sha256 `{d['sha256']}`" for d in s.get("snpe_diag_logs_in_outputs_dir") or []) or "none"),
+        + ("; ".join((f"`{d['name']}` -> `{d['symlink_to']}` (target sha256 `{d['sha256']}`)" if d.get("symlink_to")
+                      else f"`{d['name']}` sha256 `{d['sha256']}`") for d in s.get("snpe_diag_logs_in_outputs_dir") or []) or "none"),
         f"Runtime evidence (source: {b['source']}): " + ("; ".join(f"`{e}`" for e in b["evidence"][:5]) if b["evidence"] else "none"),
         "Negative lines: " + ("; ".join(f"`{e}`" for e in b["negative"][:5]) if b["negative"] else "none"),
         "",

@@ -431,3 +431,93 @@ def test_snpe_diag_name_rule_is_exact_and_case_sensitive():
     assert SNPE_DIAG_LOG.match("SNPEDiag.log") and SNPE_DIAG_LOG.match("SNPEDiag_0.log")
     for bad in ("snpediag.log", "SNPEDIAG.log", "SNPEDiag.log.bak", "xSNPEDiag.log", "SNPEDiag.txt"):
         assert not SNPE_DIAG_LOG.match(bad)
+
+
+# --- the ONE tolerated symlink: SNPEDiag.log -> SNPEDiag_<digits>.log (x86_64 host and RB5 runner both write it) ---
+
+def _read(d):
+    return read_outputs(d, 2, "features.raw", parse_dims("1,6,6,72"), "NHWC")
+
+
+def test_snpe_diag_link_to_same_folder_numbered_log_accepted(tmp_path):
+    import hashlib
+    import os
+
+    from read_snpe_outputs import snpe_diag_logs
+
+    feats = _two_results(tmp_path)
+    (tmp_path / "SNPEDiag_0.log").write_bytes(b"diag-zero")
+    os.symlink("SNPEDiag_0.log", tmp_path / "SNPEDiag.log")
+    assert np.array_equal(_read(tmp_path), feats)
+    digest = hashlib.sha256(b"diag-zero").hexdigest()
+    assert snpe_diag_logs(tmp_path) == [
+        {"name": "SNPEDiag.log", "symlink_to": "SNPEDiag_0.log", "sha256": digest},
+        {"name": "SNPEDiag_0.log", "sha256": digest},
+    ]
+
+
+def _link_case(tmp_path, case):
+    """Build one refused symlink layout next to two valid Result dirs."""
+    import os
+
+    _two_results(tmp_path)
+    (tmp_path / "SNPEDiag_0.log").write_bytes(b"diag")
+    if case == "absolute":
+        os.symlink(str((tmp_path / "SNPEDiag_0.log").resolve()), tmp_path / "SNPEDiag.log")
+    elif case == "dotdot":
+        (tmp_path.parent / "SNPEDiag_9.log").write_bytes(b"outside")
+        os.symlink("../SNPEDiag_9.log", tmp_path / "SNPEDiag.log")
+    elif case == "subdir_target":
+        (tmp_path / "Result_0" / "SNPEDiag_1.log").write_bytes(b"x")
+        os.symlink("Result_0/SNPEDiag_1.log", tmp_path / "SNPEDiag.log")
+    elif case == "missing_target":
+        os.symlink("SNPEDiag_7.log", tmp_path / "SNPEDiag.log")
+    elif case == "non_snpediag_target":
+        (tmp_path / "notes.log").write_bytes(b"x")
+        os.symlink("notes.log", tmp_path / "SNPEDiag.log")
+    elif case == "unnumbered_target":
+        (tmp_path / "SNPEDiag_x.log").write_bytes(b"x")
+        os.symlink("SNPEDiag_x.log", tmp_path / "SNPEDiag.log")
+    elif case == "chain":
+        (tmp_path / "SNPEDiag_1.log").unlink(missing_ok=True)
+        os.symlink("SNPEDiag_0.log", tmp_path / "SNPEDiag_1.log")
+        os.symlink("SNPEDiag_1.log", tmp_path / "SNPEDiag.log")
+    elif case == "target_is_dir":
+        (tmp_path / "SNPEDiag_2.log").mkdir()
+        os.symlink("SNPEDiag_2.log", tmp_path / "SNPEDiag.log")
+    elif case == "other_link_name":
+        os.symlink("SNPEDiag_0.log", tmp_path / "SNPEDiag_5.log")
+    elif case == "nested_link":
+        os.symlink("../SNPEDiag_0.log", tmp_path / "Result_0" / "SNPEDiag.log")
+    elif case == "non_diag_link":
+        os.symlink("SNPEDiag_0.log", tmp_path / "extra.log")
+    else:
+        raise AssertionError(case)
+
+
+@pytest.mark.parametrize("case", ["absolute", "dotdot", "subdir_target", "missing_target", "non_snpediag_target",
+                                  "unnumbered_target", "chain", "target_is_dir", "other_link_name", "nested_link",
+                                  "non_diag_link"])
+def test_every_other_symlink_refused(tmp_path, case):
+    from read_snpe_outputs import snpe_diag_logs
+
+    _link_case(tmp_path, case)
+    with pytest.raises(SystemExit, match="unexpected|expected only features.raw"):
+        _read(tmp_path)
+    assert not any(d.get("symlink_to") for d in snpe_diag_logs(tmp_path))
+
+
+def test_main_records_link_name_target_and_target_sha(tmp_path):
+    import hashlib
+    import os
+
+    (tmp_path / "out").mkdir()
+    (tmp_path / "out" / "SNPEDiag_0.log").write_bytes(b"diag-bytes")
+    os.symlink("SNPEDiag_0.log", tmp_path / "out" / "SNPEDiag.log")
+    _, s = _synthetic_run(tmp_path, log_text="Runtime: CPU\n")
+    digest = hashlib.sha256(b"diag-bytes").hexdigest()
+    assert s["pass"] and s["snpe_diag_logs_in_outputs_dir"] == [
+        {"name": "SNPEDiag.log", "symlink_to": "SNPEDiag_0.log", "sha256": digest},
+        {"name": "SNPEDiag_0.log", "sha256": digest}]
+    md = (tmp_path / "summary" / "summary.md").read_text()
+    assert "`SNPEDiag.log` -> `SNPEDiag_0.log`" in md and f"`SNPEDiag_0.log` sha256 `{digest}`" in md

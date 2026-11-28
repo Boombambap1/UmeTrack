@@ -1,0 +1,220 @@
+{
+  "label": "host sanity check, NOT a DSP accuracy estimate",
+  "mode": "fxp",
+  "tolerance_key": "int8_host_sanity",
+  "criteria": {
+    "pass_criteria": [
+      "snpe-net-run exit 0",
+      "every Result_<i> holds exactly one output file of the size of float32 NHWC [1,6,6,72] (10,368 bytes)",
+      "all output values finite",
+      "backend_verified CPU (snpe-diagview per-layer runtimes, no fallback/error lines)",
+      "fxp run only: positive log/diag evidence that CPU fixed-point mode was used, else reported as not confirmed"
+    ],
+    "diagnostics_only": [
+      "max_abs",
+      "rel_l2_per_crop",
+      "mean_abs",
+      "rmse"
+    ],
+    "numeric_limits": null,
+    "status": "sanity-only, not an accuracy criterion"
+  },
+  "checks": {
+    "exit_0": true,
+    "one_float32_output_per_result": true,
+    "finite": true,
+    "backend_verified_cpu": true,
+    "fxp_confirmed": false
+  },
+  "sanity_pass": false,
+  "output_file_sizes_bytes": {
+    "Result_0": {
+      "features.raw": 10368
+    },
+    "Result_1": {
+      "features.raw": 10368
+    },
+    "Result_2": {
+      "features.raw": 10368
+    },
+    "Result_3": {
+      "features.raw": 10368
+    },
+    "Result_4": {
+      "features.raw": 10368
+    },
+    "Result_5": {
+      "features.raw": 10368
+    },
+    "Result_6": {
+      "features.raw": 10368
+    },
+    "Result_7": {
+      "features.raw": 10368
+    }
+  },
+  "distinct_output_sizes": [
+    10368
+  ],
+  "float32_expected_bytes": 10368,
+  "native_uint8_would_be_bytes": 2592,
+  "snpe_diag_logs_in_outputs_dir": [
+    {
+      "name": "SNPEDiag.log",
+      "symlink_to": "SNPEDiag_0.log",
+      "sha256": "320458fe752d4b8ca9a0dcb3531cb889d2d4757c6e0bde0cd399a0954bd29ce7"
+    },
+    {
+      "name": "SNPEDiag_0.log",
+      "sha256": "320458fe752d4b8ca9a0dcb3531cb889d2d4757c6e0bde0cd399a0954bd29ce7"
+    }
+  ],
+  "net_run_exit": "exit=0",
+  "backend": {
+    "backend_verified": true,
+    "actual_runtime": "CPU",
+    "source": "diag",
+    "evidence": [
+      "0: _node_Conv_102 : 3562 us : CPU",
+      "1: _node_max_pool2d : 97 us : CPU",
+      "2: _node_Conv_104 : 706 us : CPU",
+      "3: _node_Conv_106 : 688 us : CPU",
+      "4: _node_add : 711 us : CPU",
+      "5: _node_Conv_108 : 685 us : CPU",
+      "6: _node_Conv_110 : 687 us : CPU",
+      "7: _node_add_1 : 709 us : CPU",
+      "8: _node_Conv_112 : 263 us : CPU",
+      "9: _node_Conv_114 : 428 us : CPU",
+      "10: _node_Conv_116 : 47 us : CPU",
+      "11: _node_add_2 : 338 us : CPU",
+      "12: _node_Conv_118 : 432 us : CPU",
+      "13: _node_Conv_120 : 425 us : CPU",
+      "14: _node_add_3 : 353 us : CPU",
+      "15: _node_Conv_122 : 427 us : CPU",
+      "16: _node_Conv_124 : 431 us : CPU",
+      "17: _node_add_4 : 355 us : CPU",
+      "18: _node_Conv_126 : 188 us : CPU",
+      "19: _node_Conv_128 : 340 us : CPU",
+      "20: _node_Conv_130 : 39 us : CPU",
+      "21: _node_add_5 : 169 us : CPU",
+      "22: _node_Conv_132 : 339 us : CPU",
+      "23: _node_Conv_134 : 343 us : CPU",
+      "24: _node_add_6 : 174 us : CPU",
+      "25: _node_Conv_136 : 345 us : CPU",
+      "26: _node_Conv_138 : 337 us : CPU",
+      "27: _node_add_7 : 179 us : CPU",
+      "28: _node_Conv_140 : 333 us : CPU",
+      "29: _node_Conv_142 : 328 us : CPU",
+      "30: _node_add_8 : 183 us : CPU",
+      "31: _node_Conv_144 : 327 us : CPU",
+      "32: _node_Conv_146 : 329 us : CPU",
+      "33: _node_add_9 : 177 us : CPU",
+      "34: _node_Conv_148 : 188 us : CPU",
+      "35: _node_Conv_150 : 334 us : CPU",
+      "36: _node_Conv_152 : 36 us : CPU",
+      "37: _node_add_10 : 86 us : CPU",
+      "38: _node_Conv_154 : 365 us : CPU",
+      "39: _node_Conv_156 : 367 us : CPU",
+      "40: _node_add_11 : 97 us : CPU",
+      "41: _node_conv2d_28 : 24 us : CPU"
+    ],
+    "negative": [],
+    "reason": "diag runtime matches request"
+  },
+  "fxp": {
+    "evidence_lines": [],
+    "confirmed": false
+  },
+  "diagnostics_vs_float_onnx": {
+    "overall": {
+      "max_abs": 0.11634159088134766,
+      "mean_abs": 0.00578001721154393,
+      "rmse": 0.008225903117345428,
+      "rel_l2": 0.03830431632557896
+    },
+    "per_crop": [
+      {
+        "idx": 0,
+        "crop_id": "user_19-recording_00:000000:hand0:camera1",
+        "max_abs": 0.05384469032287598,
+        "mean_abs": 0.005695862169695941,
+        "rmse": 0.007984399931294113,
+        "rel_l2": 0.03743479593010915
+      },
+      {
+        "idx": 1,
+        "crop_id": "user_19-recording_00:000002:hand1:camera2",
+        "max_abs": 0.07972407341003418,
+        "mean_abs": 0.005716221215904771,
+        "rmse": 0.007987766988175281,
+        "rel_l2": 0.03724872036983685
+      },
+      {
+        "idx": 2,
+        "crop_id": "user_19-recording_00:000005:hand1:camera2",
+        "max_abs": 0.05614769458770752,
+        "mean_abs": 0.005457517975437552,
+        "rmse": 0.007503938402767888,
+        "rel_l2": 0.03439975561383387
+      },
+      {
+        "idx": 3,
+        "crop_id": "user_19-recording_00:000008:hand0:camera2",
+        "max_abs": 0.0628284215927124,
+        "mean_abs": 0.0057276421933317055,
+        "rmse": 0.007697341880521927,
+        "rel_l2": 0.03478801719691542
+      },
+      {
+        "idx": 4,
+        "crop_id": "user_19-recording_00:000011:hand0:camera2",
+        "max_abs": 0.09613668918609619,
+        "mean_abs": 0.006145660980334391,
+        "rmse": 0.009124193189388344,
+        "rel_l2": 0.043984668727017964
+      },
+      {
+        "idx": 5,
+        "crop_id": "user_19-recording_00:000014:hand0:camera1",
+        "max_abs": 0.06711292266845703,
+        "mean_abs": 0.005487080526816296,
+        "rmse": 0.007633750726068317,
+        "rel_l2": 0.03463511334316163
+      },
+      {
+        "idx": 6,
+        "crop_id": "user_19-recording_00:000017:hand0:camera1",
+        "max_abs": 0.07574784755706787,
+        "mean_abs": 0.005863214654496398,
+        "rmse": 0.008341127100088589,
+        "rel_l2": 0.0382558014053649
+      },
+      {
+        "idx": 7,
+        "crop_id": "user_19-recording_00:000019:hand1:camera2",
+        "max_abs": 0.11634159088134766,
+        "mean_abs": 0.006146937976334385,
+        "rmse": 0.009333336845113898,
+        "rel_l2": 0.04566446069455173
+      }
+    ],
+    "worst_rel_l2": 0.04566446069455173,
+    "reference": "artifacts/reference/onnx_features.npy",
+    "reference_sha256": "2e54dd25e3129b5c978aca03289b64c8b0b19d7ef4bcc10daffbafc4f2f6a414"
+  },
+  "raw_sha256": {
+    "results/raw/int8/host_sanity/fxp/diag.txt": "ddfdd52efe6fdce1d5fef365e62db91a2bbc27a87154abdcbaf0696e3e6f060f",
+    "results/raw/int8/host_sanity/fxp/diagview.exit": "c4da1f7d8697dae1cfd40b4d6d19c2475bc411105624f3b60d0de2a871a0cc83",
+    "results/raw/int8/host_sanity/fxp/net_run.exit": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+    "results/raw/int8/host_sanity/fxp/net_run.log": "4bc4979e23b8cba09deaed7e52f2b9491e35ced3c9da8779cc498e0f60281484",
+    "results/raw/int8/host_sanity/fxp/output/Result_0/features.raw": "afa9e3a0c047fe24202a07504f4da1272b00a689667d5f314ef07023c360f97c",
+    "results/raw/int8/host_sanity/fxp/output/Result_1/features.raw": "c5312234823bf42b5a174c6967a0be1e1fe2ed24b1e6236e5b6bbbc1087c0cb5",
+    "results/raw/int8/host_sanity/fxp/output/Result_2/features.raw": "19c2e94a2656e2a35b6d4045226fb86fe12065f27031eba5787c7844250eedd9",
+    "results/raw/int8/host_sanity/fxp/output/Result_3/features.raw": "3388db90a09892cb1e6437f6012ad125fae7b80b2876934748b28b894ced2b16",
+    "results/raw/int8/host_sanity/fxp/output/Result_4/features.raw": "9db42dded35e5a5d3f90f2b4fd70634ba34f4494ed62c1c56b5a6f8433bcab3d",
+    "results/raw/int8/host_sanity/fxp/output/Result_5/features.raw": "1455d9e76692be9499462f83751b06a50bb5da2635d867ad2eb8daeece1dfc01",
+    "results/raw/int8/host_sanity/fxp/output/Result_6/features.raw": "2cfa5a8b8c6a412f38e14eb783e9bc1a46b0fa8fc68ebc3fc8e92e68ffd8defd",
+    "results/raw/int8/host_sanity/fxp/output/Result_7/features.raw": "04546099094cec4dcc137e0f942658d47a9071c30b42aa9b76c6d385fcc6427c",
+    "results/raw/int8/host_sanity/fxp/output/SNPEDiag_0.log": "320458fe752d4b8ca9a0dcb3531cb889d2d4757c6e0bde0cd399a0954bd29ce7"
+  }
+}
