@@ -185,3 +185,72 @@ Not applicable: `--act_bitwidth=16`, which the help says is "only supported by t
   support.
 - This has to be confirmed on eb5 (pending its readiness check): run a per-channel DLC on the DSP runtime and check
   that the per-layer runtime is DSP, with no CPU fallback.
+
+## Phase 4: what the conversion host can and can't tell us
+
+**From the SDK docs** (`quantized_models.html`, `cpu_fxp_mode.html`) and `snpe-net-run --help`:
+- [E] The CPU runtime accepts a quantized DLC. By default it **dequantizes the parameters to float** and computes
+  in float.
+- [E] `--enable_cpu_fxp` runs the model in fixed point on CPU, described as "similar to the case of quantized
+  models with DSP runtime".
+  - "Not every layer/op is currently enabled for CPU fixed-point execution"; unsupported ops run in CPU float.
+  - The docs never claim the result matches Hexagon arithmetic or is bit-exact.
+- [I] Neither host mode is a DSP accuracy estimate. Their numbers below are host sanity diagnostics, not INT8
+  accuracy.
+
+**Bounded run** (`tolerances.int8_host_sanity`, declared and committed in `b6367fa` before the run).
+- `encoder_int8.dlc` (`c56fd538…`, re-verified on the host), 8 D6 dev crops (re-verified against
+  `manifests/crops_d6_host_dev_roundtrip.csv`), x86_64 `snpe-net-run`, `--runtime_order cpu --profiling_level
+  detailed`.
+- Mode A is the default (dequantized); mode B adds `--enable_cpu_fxp`. The flag was accepted together with
+  `--runtime_order cpu`, so the one allowed documented-form retry was not needed.
+
+**Output format:** both modes write **float32** `Result_<i>/features.raw` of **10,368 bytes** (NHWC
+`[1,6,6,72]`), not native uint8 (which would be 2,592 bytes). Native output files need `--use_native_output_files`
+with `--userbuffer_*`, which were not used. This matches what Part A's reader expects after the explicit NHWC →
+NCHW transpose.
+
+| Check (host sanity check, NOT a DSP accuracy estimate) | A: dequant | B: `--enable_cpu_fxp` |
+| --- | --- | --- |
+| snpe-net-run exit | 0 | 0 |
+| One 10,368-byte float32 output per Result (8) | yes | yes |
+| All values finite | yes | yes |
+| backend_verified CPU (snpe-diagview per-layer, no fallback/error) | yes (67/67 layers CPU) | yes (42/42 layers CPU) |
+| Positive fixed-point evidence | n/a | **not confirmed** |
+| **Sanity verdict** | **PASS** | **FAIL (fxp not confirmed)** |
+
+Mode B's diag lists 42 layers instead of 67: the ReLUs are fused into the preceding Conv/Add. Its per-layer times
+also differ (total 17.0 ms vs 37.0 ms per inference), and its features differ from mode A's. That shows a
+different execution path, but no log or diag line says "fixed point". Under the declared criterion, mode B is
+therefore reported as **not confirmed**, not as a fixed-point run.
+
+**[I] Indirect evidence, inference only** (it does not change the verdict):
+
+| Indicator | Mode A: dequant | Mode B: `--enable_cpu_fxp` |
+| --- | --- | --- |
+| Graph | 67 layers | 42 layers (ReLUs fused into the preceding Conv/Add) |
+| Time per inference | 37.0 ms | 17.0 ms (about 2× faster) |
+| rel_l2 vs float ONNX | 1.5e-2 | 3.8e-2 |
+
+- Mode B's error is close to the ORT full-INT8 proxy on dev crops (rel_l2 3.0–3.1e-2, worst per-crop 3.9–4.3e-2),
+  where activations are quantized too.
+- Mode A's lower error is consistent with only the weights and biases being quantized.
+- Together these suggest mode B ran with quantized activations, i.e. in CPU fixed point. That stays an inference
+  until a log or diag line states the mode.
+
+**Diagnostics vs float ONNX** (explicit NHWC → NCHW). No limit and no pass/fail. These are not DSP accuracy and
+not acceptance numbers.
+
+| Mode | max_abs | rel_l2 | worst per-crop rel_l2 | MAE | RMSE |
+| --- | --- | --- | --- | --- | --- |
+| A: dequant (quantized weights/biases, float activations) | 4.296e-2 | 1.516e-2 | 1.762e-2 | 2.374e-3 | 3.255e-3 |
+| B: `--enable_cpu_fxp` (fixed point not confirmed) | 1.163e-1 | 3.830e-2 | 4.566e-2 | 5.780e-3 | 8.226e-3 |
+
+Details are in `results/int8/host_sanity/{dequant,fxp}/summary.{md,json}`. Raw outputs, logs and diag files are in
+ignored `results/raw/int8/host_sanity/`, with every file's sha256 listed in each `summary.json`.
+
+**Reader change made for this run.** `snpe-net-run` writes `output/SNPEDiag.log` as a symlink to
+`SNPEDiag_0.log`, on this host and (per Part A's PR #2 report) on the RB5 runner. `read_snpe_outputs.py` now
+accepts exactly that link: a top-level `SNPEDiag.log` whose relative, same-folder, regular-file target matches
+`SNPEDiag_<digits>.log`. It records both names, the link target and the target's sha256. Every other symlink is
+refused, and tests cover each case.

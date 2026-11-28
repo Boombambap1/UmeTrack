@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from common import REPO, load_config, rel, sha256_file
-from read_snpe_outputs import backend_check, match_inputs, read_outputs, reference_rows
+from read_snpe_outputs import backend_check, match_inputs, read_outputs, reference_rows, snpe_diag_logs
 
 LABEL = "host sanity check, NOT a DSP accuracy estimate"
 FXP_EVIDENCE = re.compile(r"(fixed[ _-]?point|fxp)", re.I)
@@ -96,6 +96,7 @@ def main():
                "criteria": cfg["tolerances"]["int8_host_sanity"], "checks": checks, "sanity_pass": passed,
                "output_file_sizes_bytes": sizes, "distinct_output_sizes": sorted(size_set),
                "float32_expected_bytes": float_bytes, "native_uint8_would_be_bytes": int(np.prod(dims)),
+               "snpe_diag_logs_in_outputs_dir": snpe_diag_logs(run / "output"),
                "net_run_exit": exit_text, "backend": bk, "fxp": fxp, "diagnostics_vs_float_onnx": diag,
                "raw_sha256": {rel(p): sha256_file(p) for p in sorted(run.rglob("*")) if p.is_file()}}
     out = REPO / (args.out_dir or f"results/int8/host_sanity/{args.mode}")
@@ -105,7 +106,10 @@ def main():
              f"- Sanity checks (`tolerances.int8_host_sanity`, declared before the run): **{'PASS' if passed else 'FAIL'}**",
              *[f"  - {k}: {v}" for k, v in checks.items()],
              f"- Output file sizes: {sorted(size_set)} bytes (float32 NHWC {dims} = {float_bytes}; native uint8 would be {int(np.prod(dims))})",
-             f"- Backend: actual {bk['actual_runtime']} from {bk['source']}; {bk['reason']}"]
+             f"- Backend: actual {bk['actual_runtime']} from {bk['source']}; {bk['reason']}",
+             "- snpe-net-run diag logs in output/ (tolerated, not read for numbers): "
+             + ("; ".join((f"`{d['name']}` -> `{d['symlink_to']}` (target sha256 `{d['sha256']}`)" if d.get("symlink_to")
+                           else f"`{d['name']}` sha256 `{d['sha256']}`") for d in summary["snpe_diag_logs_in_outputs_dir"]) or "none")]
     if fxp is not None:
         lines.append(f"- CPU fixed-point evidence: {'confirmed' if fxp['confirmed'] else 'NOT confirmed'}"
                      + (f" (e.g. `{fxp['evidence_lines'][0]}`)" if fxp["evidence_lines"] else ""))

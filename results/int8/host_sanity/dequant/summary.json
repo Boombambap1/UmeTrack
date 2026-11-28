@@ -1,0 +1,241 @@
+{
+  "label": "host sanity check, NOT a DSP accuracy estimate",
+  "mode": "dequant",
+  "tolerance_key": "int8_host_sanity",
+  "criteria": {
+    "pass_criteria": [
+      "snpe-net-run exit 0",
+      "every Result_<i> holds exactly one output file of the size of float32 NHWC [1,6,6,72] (10,368 bytes)",
+      "all output values finite",
+      "backend_verified CPU (snpe-diagview per-layer runtimes, no fallback/error lines)",
+      "fxp run only: positive log/diag evidence that CPU fixed-point mode was used, else reported as not confirmed"
+    ],
+    "diagnostics_only": [
+      "max_abs",
+      "rel_l2_per_crop",
+      "mean_abs",
+      "rmse"
+    ],
+    "numeric_limits": null,
+    "status": "sanity-only, not an accuracy criterion"
+  },
+  "checks": {
+    "exit_0": true,
+    "one_float32_output_per_result": true,
+    "finite": true,
+    "backend_verified_cpu": true
+  },
+  "sanity_pass": true,
+  "output_file_sizes_bytes": {
+    "Result_0": {
+      "features.raw": 10368
+    },
+    "Result_1": {
+      "features.raw": 10368
+    },
+    "Result_2": {
+      "features.raw": 10368
+    },
+    "Result_3": {
+      "features.raw": 10368
+    },
+    "Result_4": {
+      "features.raw": 10368
+    },
+    "Result_5": {
+      "features.raw": 10368
+    },
+    "Result_6": {
+      "features.raw": 10368
+    },
+    "Result_7": {
+      "features.raw": 10368
+    }
+  },
+  "distinct_output_sizes": [
+    10368
+  ],
+  "float32_expected_bytes": 10368,
+  "native_uint8_would_be_bytes": 2592,
+  "snpe_diag_logs_in_outputs_dir": [
+    {
+      "name": "SNPEDiag.log",
+      "symlink_to": "SNPEDiag_0.log",
+      "sha256": "4d0ef12eb74ebdcc834848dbdfc510a4d2cdf5851967ce7b04d29ba1027d5814"
+    },
+    {
+      "name": "SNPEDiag_0.log",
+      "sha256": "4d0ef12eb74ebdcc834848dbdfc510a4d2cdf5851967ce7b04d29ba1027d5814"
+    }
+  ],
+  "net_run_exit": "exit=0",
+  "backend": {
+    "backend_verified": true,
+    "actual_runtime": "CPU",
+    "source": "diag",
+    "evidence": [
+      "0: _node_Conv_102 : 1856 us : CPU",
+      "1: _node_relu : 300 us : CPU",
+      "2: _node_max_pool2d : 390 us : CPU",
+      "3: _node_Conv_104 : 2135 us : CPU",
+      "4: _node_relu_1 : 464 us : CPU",
+      "5: _node_Conv_106 : 2038 us : CPU",
+      "6: _node_add : 91 us : CPU",
+      "7: _node_relu_2 : 515 us : CPU",
+      "8: _node_Conv_108 : 1992 us : CPU",
+      "9: _node_relu_3 : 474 us : CPU",
+      "10: _node_Conv_110 : 2059 us : CPU",
+      "11: _node_add_1 : 86 us : CPU",
+      "12: _node_relu_4 : 550 us : CPU",
+      "13: _node_Conv_112 : 810 us : CPU",
+      "14: _node_relu_5 : 454 us : CPU",
+      "15: _node_Conv_114 : 1184 us : CPU",
+      "16: _node_Conv_116 : 518 us : CPU",
+      "17: _node_add_2 : 48 us : CPU",
+      "18: _node_relu_6 : 493 us : CPU",
+      "19: _node_Conv_118 : 1264 us : CPU",
+      "20: _node_relu_7 : 453 us : CPU",
+      "21: _node_Conv_120 : 1508 us : CPU",
+      "22: _node_add_3 : 45 us : CPU",
+      "23: _node_relu_8 : 459 us : CPU",
+      "24: _node_Conv_122 : 1123 us : CPU",
+      "25: _node_relu_9 : 431 us : CPU",
+      "26: _node_Conv_124 : 1164 us : CPU",
+      "27: _node_add_4 : 47 us : CPU",
+      "28: _node_relu_10 : 507 us : CPU",
+      "29: _node_Conv_126 : 387 us : CPU",
+      "30: _node_relu_11 : 381 us : CPU",
+      "31: _node_Conv_128 : 492 us : CPU",
+      "32: _node_Conv_130 : 194 us : CPU",
+      "33: _node_add_5 : 23 us : CPU",
+      "34: _node_relu_12 : 417 us : CPU",
+      "35: _node_Conv_132 : 508 us : CPU",
+      "36: _node_relu_13 : 405 us : CPU",
+      "37: _node_Conv_134 : 496 us : CPU",
+      "38: _node_add_6 : 19 us : CPU",
+      "39: _node_relu_14 : 422 us : CPU",
+      "40: _node_Conv_136 : 496 us : CPU",
+      "41: _node_relu_15 : 407 us : CPU",
+      "42: _node_Conv_138 : 496 us : CPU",
+      "43: _node_add_7 : 19 us : CPU",
+      "44: _node_relu_16 : 427 us : CPU",
+      "45: _node_Conv_140 : 497 us : CPU",
+      "46: _node_relu_17 : 395 us : CPU",
+      "47: _node_Conv_142 : 503 us : CPU",
+      "48: _node_add_8 : 19 us : CPU",
+      "49: _node_relu_18 : 400 us : CPU",
+      "50: _node_Conv_144 : 610 us : CPU",
+      "51: _node_relu_19 : 387 us : CPU",
+      "52: _node_Conv_146 : 491 us : CPU",
+      "53: _node_add_9 : 19 us : CPU",
+      "54: _node_relu_20 : 417 us : CPU",
+      "55: _node_Conv_148 : 487 us : CPU",
+      "56: _node_relu_21 : 193 us : CPU",
+      "57: _node_Conv_150 : 908 us : CPU",
+      "58: _node_Conv_152 : 115 us : CPU",
+      "59: _node_add_10 : 12 us : CPU",
+      "60: _node_relu_22 : 183 us : CPU",
+      "61: _node_Conv_154 : 912 us : CPU",
+      "62: _node_relu_23 : 179 us : CPU",
+      "63: _node_Conv_156 : 836 us : CPU",
+      "64: _node_add_11 : 9 us : CPU",
+      "65: _node_relu_24 : 181 us : CPU",
+      "66: _node_conv2d_28 : 104 us : CPU"
+    ],
+    "negative": [],
+    "reason": "diag runtime matches request"
+  },
+  "fxp": null,
+  "diagnostics_vs_float_onnx": {
+    "overall": {
+      "max_abs": 0.04295790195465088,
+      "mean_abs": 0.002373826325983098,
+      "rmse": 0.003254896452542912,
+      "rel_l2": 0.015156582997228727
+    },
+    "per_crop": [
+      {
+        "idx": 0,
+        "crop_id": "user_19-recording_00:000000:hand0:camera1",
+        "max_abs": 0.017086803913116455,
+        "mean_abs": 0.0025981591549601563,
+        "rmse": 0.003484569930423764,
+        "rel_l2": 0.01633737855970171
+      },
+      {
+        "idx": 1,
+        "crop_id": "user_19-recording_00:000002:hand1:camera2",
+        "max_abs": 0.012218475341796875,
+        "mean_abs": 0.002154366194314027,
+        "rmse": 0.0028112633626672903,
+        "rel_l2": 0.013109541507279538
+      },
+      {
+        "idx": 2,
+        "crop_id": "user_19-recording_00:000005:hand1:camera2",
+        "max_abs": 0.019545793533325195,
+        "mean_abs": 0.0023714319206731118,
+        "rmse": 0.003135750626317842,
+        "rel_l2": 0.014374992093681352
+      },
+      {
+        "idx": 3,
+        "crop_id": "user_19-recording_00:000008:hand0:camera2",
+        "max_abs": 0.028504610061645508,
+        "mean_abs": 0.0024289961392365334,
+        "rmse": 0.0033353203498123507,
+        "rel_l2": 0.015073928570082757
+      },
+      {
+        "idx": 4,
+        "crop_id": "user_19-recording_00:000011:hand0:camera2",
+        "max_abs": 0.020607829093933105,
+        "mean_abs": 0.002253403765123185,
+        "rmse": 0.002980467248084197,
+        "rel_l2": 0.014367830868725659
+      },
+      {
+        "idx": 5,
+        "crop_id": "user_19-recording_00:000014:hand0:camera1",
+        "max_abs": 0.02528858184814453,
+        "mean_abs": 0.0023584222271443808,
+        "rmse": 0.003261191036120253,
+        "rel_l2": 0.014796359643236907
+      },
+      {
+        "idx": 6,
+        "crop_id": "user_19-recording_00:000017:hand0:camera1",
+        "max_abs": 0.02491891384124756,
+        "mean_abs": 0.0024238871119001645,
+        "rmse": 0.003355703710729802,
+        "rel_l2": 0.015390622057726696
+      },
+      {
+        "idx": 7,
+        "crop_id": "user_19-recording_00:000019:hand1:camera2",
+        "max_abs": 0.04295790195465088,
+        "mean_abs": 0.0024019440945132237,
+        "rmse": 0.003601775232911966,
+        "rel_l2": 0.01762211375024162
+      }
+    ],
+    "worst_rel_l2": 0.01762211375024162,
+    "reference": "artifacts/reference/onnx_features.npy",
+    "reference_sha256": "2e54dd25e3129b5c978aca03289b64c8b0b19d7ef4bcc10daffbafc4f2f6a414"
+  },
+  "raw_sha256": {
+    "results/raw/int8/host_sanity/dequant/diag.txt": "41e563c11bf66dd56b7180024ba0bfc919d2a6a3b39dd0eba97a4de8a0ff8183",
+    "results/raw/int8/host_sanity/dequant/diagview.exit": "c4da1f7d8697dae1cfd40b4d6d19c2475bc411105624f3b60d0de2a871a0cc83",
+    "results/raw/int8/host_sanity/dequant/net_run.exit": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+    "results/raw/int8/host_sanity/dequant/net_run.log": "4bc4979e23b8cba09deaed7e52f2b9491e35ced3c9da8779cc498e0f60281484",
+    "results/raw/int8/host_sanity/dequant/output/Result_0/features.raw": "2864ee3686719c1a9e74fd989b8403cf3e116516bd2df7ab458f0a1ed2b74438",
+    "results/raw/int8/host_sanity/dequant/output/Result_1/features.raw": "4c340d30ad605fcfdc61108142e0c264970bd6546453135031ce8cc8a99ae030",
+    "results/raw/int8/host_sanity/dequant/output/Result_2/features.raw": "65125ed4e19d96fc9273ba65c8d09601172cbfa285a4189a982e8799c5be0b96",
+    "results/raw/int8/host_sanity/dequant/output/Result_3/features.raw": "055b8b5839f20d948936c310138639dcf9cbffdf8e90444e9a87c4fc78964b4d",
+    "results/raw/int8/host_sanity/dequant/output/Result_4/features.raw": "5a3d7490deccce17c2e7a76e3b5b6cb22b28801fce91ed8c2f29b1114ebd83e2",
+    "results/raw/int8/host_sanity/dequant/output/Result_5/features.raw": "f4fe14309a3ae1f542acba2cacc7fd9f2ece19e18d097e9bacf53002b66ada18",
+    "results/raw/int8/host_sanity/dequant/output/Result_6/features.raw": "eaedc8211a5ab88d54edb58f2f7ed04f2a9617c55fa0dea57d55a14eb1fb6053",
+    "results/raw/int8/host_sanity/dequant/output/Result_7/features.raw": "a14c5481ce78a471ecd7231db07b6566fb47f82d56c4febbd7062ed444b94af8",
+    "results/raw/int8/host_sanity/dequant/output/SNPEDiag_0.log": "4d0ef12eb74ebdcc834848dbdfc510a4d2cdf5851967ce7b04d29ba1027d5814"
+  }
+}
