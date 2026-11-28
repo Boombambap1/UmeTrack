@@ -83,6 +83,20 @@ tolerances:
     diagnostics_only: [direct_joint_displacement]
     status: agreed with Steven 2026-11-28
   pose_error_change_mm: 0.1
+  # INT8 host sanity check (declared 2026-11-28, before the run): encoder_int8.dlc on the x86_64 conversion-host
+  # CPU runtime, Part B's 8 D6 dev crops. Load/shape/backend only - NOT a DSP accuracy estimate. Feature
+  # differences vs float ONNX are diagnostics with no limit and no pass/fail (INT8 acceptance is still a
+  # proposal, docs/int8-acceptance-proposal.md).
+  int8_host_sanity:
+    pass_criteria:
+      - snpe-net-run exit 0
+      - every Result_<i> holds exactly one output file of the size of float32 NHWC [1,6,6,72] (10,368 bytes)
+      - all output values finite
+      - backend_verified CPU (snpe-diagview per-layer runtimes, no fallback/error lines)
+      - "fxp run only: positive log/diag evidence that CPU fixed-point mode was used, else reported as not confirmed"
+    diagnostics_only: [max_abs, rel_l2_per_crop, mean_abs, rmse]
+    numeric_limits: null
+    status: sanity-only, not an accuracy criterion
 
 benchmark:
   warmup_runs: 10
