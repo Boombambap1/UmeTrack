@@ -530,3 +530,52 @@ def test_eb5_route_b_target_is_labelled_as_eb5_not_rb5():
     assert t["title"].startswith("eb5-tester-1 CPU smoke via private glibc (route B)")
     assert "Not the RB5 board" in t["note"]
     assert target_info("eb5-1-route-b", "formal")["title"].startswith("eb5-tester-1 CPU formal set via private glibc")
+
+
+# --- DSP-runtime diag format, from the real eb5-1 INT8 DSP diagnostic run (QAIRT 2.33.2 snpe-diagview) -----------
+
+EB5_DSP_DIAG = Path(__file__).resolve().parent / "fixtures" / "eb5_1_dsp_int8_diag.txt"
+CLEAN_DSP_LOG = "Processing graph : encoder_float\nSuccessfully executed graph encoder_float\n"
+
+
+def _dsp_case(tmp_path, diag_text, log_text=CLEAN_DSP_LOG):
+    from read_snpe_outputs import backend_check
+
+    (tmp_path / "net_run.log").write_text(log_text)
+    (tmp_path / "diag.txt").write_text(diag_text)
+    return backend_check(tmp_path / "net_run.log", "dsp", tmp_path / "diag.txt")
+
+
+def test_real_dsp_diag_format_parsed_all_67_layers():
+    from read_snpe_outputs import parse_diag
+
+    runtime, evidence = parse_diag(EB5_DSP_DIAG.read_text())
+    assert runtime == "DSP" and len(evidence) == 67
+    assert evidence[0] == "0: node_Conv_102:OpId_0 (us) : 0 us : DSP"
+
+
+def test_all_dsp_layers_verified(tmp_path):
+    b = _dsp_case(tmp_path, EB5_DSP_DIAG.read_text())
+    assert b["backend_verified"] is True and b["actual_runtime"] == "DSP"
+
+
+def test_one_layer_on_cpu_is_not_verified(tmp_path):
+    text = EB5_DSP_DIAG.read_text().replace(
+        "5: node_Conv_106:OpId_5 (us) : 43 us : DSP", "5: node_Conv_106:OpId_5 (us) : 43 us : CPU")
+    assert "OpId_5 (us) : 43 us : CPU" in text
+    b = _dsp_case(tmp_path, text)
+    assert b["backend_verified"] is False and b["actual_runtime"] is None
+
+
+def test_dsp_layers_plus_fallback_line_is_not_verified(tmp_path):
+    b = _dsp_case(tmp_path, EB5_DSP_DIAG.read_text(),
+                  CLEAN_DSP_LOG + "Falling back to CPU runtime for layer node_add_3\n")
+    assert b["backend_verified"] is False and b["negative"]
+
+
+def test_unsigned_pd_line_still_negates_until_a_rule_is_agreed(tmp_path):
+    """Current rule (unchanged): the real run's unsigned-PD line matches the negative pattern.
+    A narrower exact-match rule is PROPOSED in docs/eb5-1-route-b.md and not implemented."""
+    line = "DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP"
+    b = _dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + line + "\n")
+    assert b["backend_verified"] is False and b["negative"] == [line]

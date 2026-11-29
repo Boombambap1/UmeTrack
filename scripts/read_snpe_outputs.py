@@ -53,8 +53,11 @@ RUNTIME_PATTERNS = [
 # host's x86_64 log results/raw/conversion/host_dev/diag.txt; re-confirm on the first RB5 log:
 #     "    0: _node_Conv_102 : 1919 us : CPU"
 # The runtime must be the whole last field of the line. The earlier generic form is kept as a fallback.
+# DSP-runtime form (QAIRT 2.33.2 snpe-diagview of an eb5-1 V66 DSP run, tests/part_b/fixtures/eb5_1_dsp_int8_diag.txt):
+#     "    0: node_Conv_102:OpId_0 (us) : 0 us : DSP"
 DIAG_LAYER_PATTERNS = [
     re.compile(rf"^\s*\d+:\s*\S+\s*:\s*\d+(?:\.\d+)?\s*us\s*:\s*({_RT})\s*$", re.I),
+    re.compile(rf"^\s*\d+:\s*\S+:OpId_\d+\s*\(us\)\s*:\s*\d+(?:\.\d+)?\s*us\s*:\s*({_RT})\s*$", re.I),
     re.compile(rf"\blayer\b.*?\bruntime\s*[:=]?\s*({_RT})\b", re.I),
 ]
 # Any of these anywhere in the evidence -> not verified, whatever else appears (deliberately broad).
