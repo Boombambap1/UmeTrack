@@ -521,3 +521,12 @@ def test_main_records_link_name_target_and_target_sha(tmp_path):
         {"name": "SNPEDiag_0.log", "sha256": digest}]
     md = (tmp_path / "summary" / "summary.md").read_text()
     assert "`SNPEDiag.log` -> `SNPEDiag_0.log`" in md and f"`SNPEDiag_0.log` sha256 `{digest}`" in md
+
+
+def test_eb5_route_b_target_is_labelled_as_eb5_not_rb5():
+    from read_snpe_outputs import target_info
+
+    t = target_info("eb5-1-route-b", "smoke")
+    assert t["title"].startswith("eb5-tester-1 CPU smoke via private glibc (route B)")
+    assert "Not the RB5 board" in t["note"]
+    assert target_info("eb5-1-route-b", "formal")["title"].startswith("eb5-tester-1 CPU formal set via private glibc")

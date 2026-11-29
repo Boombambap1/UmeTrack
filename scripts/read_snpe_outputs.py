@@ -265,6 +265,15 @@ def verdict_line(s: dict) -> str:
 
 TARGETS = {
     "rb5": {"title": "D6 — RB5 vs ONNX Runtime encoder features", "who": "Board", "note": None},
+    # eb5-tester-1, route B: our SNPE 2.33.2 aarch64-ubuntu-gcc9.4 runtime through a private focal glibc 2.31 loader
+    # (docs/eb5-1-readiness.md). Used with --purpose smoke|formal and --reference-raw-dir (Part A's references).
+    "eb5-1-route-b": {
+        "title": "eb5-tester-1 CPU smoke via private glibc (route B) — snpe-net-run vs Part A's reference features",
+        "who": "Board",
+        "note": "eb5-tester-1 CPU smoke via private glibc (route B): SNPE 2.33.2 aarch64-ubuntu-gcc9.4 runtime started "
+                "through a private Ubuntu focal glibc 2.31 loader on the board's glibc 2.27 image, Part A's frozen crops "
+                "and reference features. Not the RB5 board.",
+    },
     "conversion-host": {
         "title": "Development check on the conversion host — x86_64 snpe-net-run vs ONNX Runtime encoder features",
         "who": "Host",
@@ -282,6 +291,11 @@ HOST_CANONICAL = {
 
 
 def target_info(target: str, purpose: str) -> dict:
+    if target == "eb5-1-route-b" and purpose == "formal":
+        t = dict(TARGETS[target])
+        t["title"] = t["title"].replace("CPU smoke", "CPU formal set")
+        t["note"] = t["note"].replace("CPU smoke", "CPU formal set")
+        return t
     if target == "conversion-host" and purpose != "dev":
         t = dict(HOST_CANONICAL)
         if purpose == "formal":
