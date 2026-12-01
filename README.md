@@ -6,7 +6,7 @@ Steven leads the Mac reference and replay and the board CPU and GPU experiments.
 
 ## Evidence and status
 
-Updated December 1, 2026. EB5 CPU correctness and encoder timing are complete. Both EB5 accelerators executed the encoder. The tested GPU mode failed the smoke feature limits and the tested DSP INT8 model failed the formal pose limit.
+Updated December 1, 2026. EB5 CPU validation and timing are complete. Hybrid GPU passed the paired pose criterion and completed encoder timing. The original GPU feature-parity limits were exceeded. The tested DSP INT8 model exceeded its paired pose limit.
 
 | Experiment | Recorded result |
 | --- | --- |
@@ -17,11 +17,13 @@ Updated December 1, 2026. EB5 CPU correctness and encoder timing are complete. B
 | RB5 CPU, historical | All 335 crops passed and all 67 layers ran on CPU. Encoder timing was 20.779 ms/crop median and 27.088 ms/crop p95. [Correctness](results/rb5-cpu-correctness-2026-11-28.json) · [Timing](results/rb5-cpu-timing-2026-11-28.json) |
 | EB5 float CPU, monado-dev container | All seven smoke and 335 formal crops passed. All 67 layers ran on CPU. Paired MPJPE changed by 7.375e-7 mm. [Summary](results/eb5-1/container-validation.json) |
 | EB5 float CPU timing, monado-dev container | 25.445 ms/crop median and 46.850 ms/crop p95 across 1,005 individual SDK execution samples after 30 warm-ups. [Summary](results/eb5-1/container-validation.json) |
-| EB5 float GPU, monado-dev container | All 42 reported layers per crop ran on GPU. All seven crops failed both feature limits. The installed SDK describes the selected mode as FP32 math with FP16 storage. [Summary](results/eb5-1/container-validation.json) |
+| EB5 GPU precision smoke, monado-dev container | Both tested modes ran all 42 reported layers per crop on GPU. All seven crops exceeded both feature limits in each mode. [Hybrid smoke](results/eb5-1/container-validation.json) · [FP16 smoke](results/eb5-1/gpu-hybrid-validation.json) |
+| EB5 hybrid GPU pose, monado-dev container | All 335 crops ran on GPU and exceeded both original feature limits. On the same 200 scored pairs across 100 frames, MPJPE changed from 8.961398 mm to 8.913647 mm. The absolute change of 0.047751 mm passed the strict 0.1 mm limit. [Summary](results/eb5-1/gpu-hybrid-validation.json) |
+| EB5 hybrid GPU timing, monado-dev container | 9.980 ms/crop median and 10.117 ms/crop p95 across 1,005 measured calls after 30 excluded warm-ups. The CPU baseline took 2.55× as long at the median and 4.63× as long at p95. [Summary](results/eb5-1/gpu-hybrid-validation.json) |
 | EB5 float CPU, Route B with private glibc | Seven-crop smoke passed with all 67 layers on CPU. [Summary](results/eb5-1/route_b/cpu_float_smoke/summary.md) |
 | EB5 INT8 DSP, Route B with private glibc | All 67 layers per crop ran on DSP. Seven smoke and 335 formal crops passed the feature limits. Paired MPJPE rose by 1.172583 mm, exceeding the strict 0.5 mm limit. [Smoke](results/eb5-1/route_b/dsp_int8_smoke/summary.json) · [Formal](results/eb5-1/route_b/dsp_int8_formal/summary.json) |
 
-These are offline experiments with known hand geometry and ground-truth-assisted crops. Timing covers encoder execution in the recorded environment. Live camera input, hand detection and headset latency remain outside the measurements. This repository tracks code, manifests and small summaries. The experiment archives are managed separately.
+The installed SDK documents hybrid mode as FP32 math with FP16 storage. The GPU benchmark verified every output against the pose-accepted run byte for byte. CPU and GPU timing use the same SDK execution event in separate runs and exclude model loading and file I/O. These are offline experiments with known hand geometry and ground-truth-assisted crops. Live camera input, hand detection and headset latency remain outside the measurements. This repository tracks code, manifests and small summaries. The experiment archives are managed separately.
 
 ## Repository map
 
@@ -86,9 +88,9 @@ The raw exchange check deliberately uses saved Mac features; it is not an RB5 si
 
 ## Remaining experiments
 
-1. For GPU, identify an alternative supported precision mode or agree on precision-appropriate acceptance criteria before repeating the seven-crop smoke. After a pass, run the 335-crop comparison and paired Mac pose replay.
-2. For DSP, select a new INT8 candidate on a separate training-user holdout. Freeze its identity and criteria before rerunning the seven-crop smoke and formal comparison under the [agreed limits](docs/int8-acceptance-proposal.md).
-3. Benchmark accepted accelerator configurations with individual SDK execution samples, then consolidate the results and remaining limits for the hand-tracking task.
+1. Select a replacement INT8 candidate using training-user holdout crops from users disjoint from calibration and all test splits. Freeze its DLC, hash, conversion settings and holdout results before running the frozen evaluation crops.
+2. Run the seven-crop DSP smoke on EB5 Route B, then all 335 crops and the paired Mac replay. Require DSP evidence on every layer, feature errors within the agreed limits, and an absolute paired MPJPE change strictly below 0.5 mm on the same 200 scored pairs. [Agreed criteria](docs/int8-acceptance-proposal.md)
+3. If the candidate passes, benchmark DSP with individual SDK execution samples and consolidate the backend comparison for the hand-tracking task.
 
 The candidate input archive is available locally at `artifacts/qualcomm-inputs.zip` and staged on the RB5 as recorded in `manifests/board-artifact-handoff.json`; its hashes/specification are in `manifests/qualcomm-input-package.json`. It contains no DLC or SDK. Its NHWC mapping was confirmed against the converted model and actual CPU outputs. A separate early exchange archive, `artifacts/qualcomm-smoke-2026-11-21.zip`, now includes first-frame crops from both clips and their expected NCHW features; its manifest is `manifests/smoke-exchange.json`. It is not a full pose-replay package. See [the handoff runbook](docs/qualcomm-handoff.md) for import/replay commands and output limitations.
 

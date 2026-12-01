@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-01",
+  "target": "eb5-tester-1",
+  "deployment": "monado-dev container",
+  "source_commit": "9964a0ba5df1f0327eecfe20c6d73c5bfe9dad25",
+  "image_id": "sha256:f806c6d3f57cc6e0d364d39eb9d2b3e157b3695f4b02bb16b70930f69fcd1dbe",
+  "sdk_build": "2.33.2.250410134701_117956",
+  "float_dlc_sha256": "d0342d35a65f9de43967ffc1d2f6bfb2356e92b80b3dacd35bf57e5bf1572f7e",
+  "frozen_package_sha256": "7eab946c7430eb2492af4ea567013e2250ac76eece746345f676cf5997ef9ca8",
+  "frozen_input_list_sha256": "2802575e76f6c8aee26d619866b345df3f44f3086ab3830e5c8a01caece9fb74",
+  "hybrid_mode": {
+    "runtime_order": "gpu",
+    "sdk_documented_math": "float32",
+    "sdk_documented_storage": "float16",
+    "runtime_diagnostics_evidence": "GPU execution on all reported layers"
+  },
+  "fp16_smoke": {
+    "status": "failed_feature_acceptance",
+    "runtime_order": "gpu_float16",
+    "crops": 7,
+    "gpu_layer_records": 294,
+    "feature_checks": {
+      "max_abs": {
+        "limit": 0.001,
+        "worst": 0.010709643363952637,
+        "pass": false
+      },
+      "rel_l2_per_crop": {
+        "limit": 0.0001,
+        "worst": 0.002912650335576251,
+        "pass": false,
+        "n_crops_over": 7
+      }
+    },
+    "evidence_summary_sha256": "d8c18cc7d286c7f783b39fede7ab798a4ca67c79a60afcb8cb2bd5dc269e453d",
+    "raw_archive_sha256": "3364467b70a4ed7e4d835e7cde0833c37320c919ae090d6f2b827c23f63e704d"
+  },
+  "hybrid_formal": {
+    "status": "passed_pose_acceptance",
+    "pose_frames": 100,
+    "feature_limits_gate_pose_replay": false,
+    "accuracy": {
+      "crops": 335,
+      "gpu_layers_per_crop": 42,
+      "gpu_layer_records": 14070,
+      "gpu_subnets": 335,
+      "fallback_or_error_evidence": false,
+      "crop_order_verified": true,
+      "all_outputs_finite": true,
+      "feature_parity_passed": false,
+      "feature_checks": {
+        "max_abs": {
+          "limit": 0.001,
+          "worst": 0.005418181419372559,
+          "pass": false
+        },
+        "rel_l2_per_crop": {
+          "limit": 0.0001,
+          "worst": 0.001880249656051781,
+          "pass": false,
+          "n_crops_over": 335
+        }
+      },
+      "crops_over_max_abs": 335,
+      "crops_over_rel_l2": 335,
+      "output_layout_conversion": "NHWC to NCHW"
+    },
+    "pose": {
+      "execution_kind": "board",
+      "tracked_hand_frames": 200,
+      "reference_mpjpe_mm": 8.961397993859494,
+      "imported_mpjpe_mm": 8.913646808136644,
+      "absolute_mpjpe_change_mm": 0.04775118572285031,
+      "mean_joint_displacement_mm": 0.14793650918598844,
+      "p95_joint_displacement_mm": 0.22104214640530293,
+      "max_joint_displacement_mm": 0.3698938722106241,
+      "masks_and_ground_truth_match": true,
+      "signed_mpjpe_change_mm": -0.04775118572285031,
+      "pose_acceptance_passed": true,
+      "applied_strict_pose_limit_mm": 0.1,
+      "verified_reference_files_unchanged": 105,
+      "source_replay_summary_sha256": "3253dae7ae3ff8ddbf9dceb3741d57cd1485582eccd5de39ed6f6983e5ac02ac"
+    },
+    "evidence_summary_sha256": "87e4ee54ad8f8468ada55f6a5a42024fb867f593cd8ff6c7000722f536d8b26d",
+    "raw_archive_sha256": "ae8d9530cf6f9183141543a9b603014ae7a643c1fd30389d2e2485cd19dddb1c"
+  },
+  "hybrid_timing": {
+    "status": "passed",
+    "method": {
+      "tool": "snpe-diagview --output <file> --csv_format_version 2",
+      "primary_event": "TOTAL_INFERENCE_TIME",
+      "unit": "us, converted to milliseconds by division by 1000",
+      "excluded_events": [
+        "AVG_TOTAL_INFERENCE_TIME",
+        "LOAD",
+        "DESERIALIZE",
+        "CREATE",
+        "INIT",
+        "DE-INIT"
+      ],
+      "boundary": "SNPE internal total execution duration, including SDK dispatch/runtime overhead. App-level input-file reading/output-file serialization, model load/init, SSH transfer, observer snapshots and output validation are outside this timer.",
+      "input_preload": "All 335 raw files pre-read and hash-verified to warm the page cache. CLI still reads files outside SDK execution; direct preloaded ITensor buffers are not available through the selected CLI.",
+      "model_lifecycle": "One snpe-net-run process loads the model once and processes the complete 1035-entry schedule.",
+      "profiling_level": "detailed",
+      "performance_profile": "system_settings",
+      "profiling_caveat": "Detailed per-layer instrumentation adds overhead; this is instrumented SDK execution latency, not an uninstrumented kernel-only result.",
+      "sample_mapping": "Ordered CSV execution blocks matched one-to-one to the separate schedule and the observed ordered input announcements. CSV Msg Timestamp is not used as a per-call timestamp.",
+      "thermal_alignment": "Observed crop announcements can be buffered. Thermal snapshots are approximate at pass boundaries."
+    },
+    "warmup_calls_excluded": 30,
+    "model_processes": 1,
+    "statistics": {
+      "samples": 1005,
+      "median_ms_per_crop": 9.98,
+      "p95_ms_per_crop": 10.116800000000001,
+      "mean_ms_per_crop": 10.026507462686567,
+      "min_ms_per_crop": 9.857,
+      "max_ms_per_crop": 19.679
+    },
+    "per_pass": [
+      {
+        "pass": 1,
+        "samples": 335,
+        "median_ms_per_crop": 9.975,
+        "p95_ms_per_crop": 10.117,
+        "mean_ms_per_crop": 10.013516417910449,
+        "min_ms_per_crop": 9.867,
+        "max_ms_per_crop": 16.769
+      },
+      {
+        "pass": 2,
+        "samples": 335,
+        "median_ms_per_crop": 9.993,
+        "p95_ms_per_crop": 10.1075,
+        "mean_ms_per_crop": 10.021382089552239,
+        "min_ms_per_crop": 9.857,
+        "max_ms_per_crop": 16.268
+      },
+      {
+        "pass": 3,
+        "samples": 335,
+        "median_ms_per_crop": 9.974,
+        "p95_ms_per_crop": 10.1193,
+        "mean_ms_per_crop": 10.044623880597015,
+        "min_ms_per_crop": 9.857,
+        "max_ms_per_crop": 19.679
+      }
+    ],
+    "backend": {
+      "complete_gpu_blocks": 1035,
+      "gpu_layers_per_block": 42,
+      "verified_gpu_layer_records": 43470,
+      "fallback_or_error_evidence": false
+    },
+    "output_validation": {
+      "bitwise_matches_to_pose_accepted_formal_run": 1035,
+      "all_timing_outputs_verified": true
+    },
+    "comparison_scope": "Same EB5 target, model, container, inputs, schedule and SDK event. Separate runs with independently observed workload and thermal conditions.",
+    "compared_eb5_cpu_summary_sha256": "9dce44b6ee0494afb3a655e88d511885ed36887e97a1043b640f58e3a197055b",
+    "median_speedup_vs_eb5_cpu": 2.5495991983967934,
+    "p95_speedup_vs_eb5_cpu": 4.630950498181242,
+    "conditions": {
+      "threads": [
+        4
+      ],
+      "thread_affinity": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "gpu_clock_hz_observed": [
+        305000000,
+        490000000
+      ],
+      "gpu_governors_observed": [
+        "msm-adreno-tz"
+      ],
+      "preflight_busy_fraction": 0.0145102781136639,
+      "contention_observed": false,
+      "thermal_alignment": "Observed crop announcements can be buffered. Thermal snapshots are approximate at pass boundaries."
+    },
+    "evidence_summary_sha256": "ac9098d8484ea9ed2ce774729690eedfcf0616f718af20b9245c31b61c3d259d",
+    "raw_archive_sha256": "75222014c530d1bb09bd09847a99ac3e226aa3bcb39af1c61ab69413b4ae5227"
+  }
+}
