@@ -29,6 +29,7 @@ confirmed on the conversion host's x86_64 log; it and the stdout patterns must b
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -54,10 +55,19 @@ RUNTIME_PATTERNS = [
 # host's x86_64 log results/raw/conversion/host_dev/diag.txt; re-confirm on the first RB5 log:
 #     "    0: _node_Conv_102 : 1919 us : CPU"
 # The runtime must be the whole last field of the line. The earlier generic form is kept as a fallback.
+# DSP-runtime form (QAIRT 2.33.2 snpe-diagview of an eb5-1 V66 DSP run, tests/part_b/fixtures/eb5_1_dsp_int8_diag.txt):
+#     "    0: node_Conv_102:OpId_0 (us) : 0 us : DSP"
 DIAG_LAYER_PATTERNS = [
     re.compile(rf"^\s*\d+:\s*\S+\s*:\s*\d+(?:\.\d+)?\s*us\s*:\s*({_RT})\s*$", re.I),
+    re.compile(rf"^\s*\d+:\s*\S+:OpId_\d+\s*\(us\)\s*:\s*\d+(?:\.\d+)?\s*us\s*:\s*({_RT})\s*$", re.I),
     re.compile(rf"\blayer\b.*?\bruntime\s*[:=]?\s*({_RT})\b", re.I),
 ]
+ROUTE_B_DSP_LAYER = re.compile(
+    r"^\s*(\d+):\s*(\S+):OpId_(\d+)\s*\(us\)\s*:\s*\d+(?:\.\d+)?\s*us\s*:\s*(\S+)\s*$",
+    re.I,
+)
+ROUTE_B_DSP_LAYER_IDS = list(range(67))
+ROUTE_B_PD_NOTE = "DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP"
 # Any of these anywhere in the evidence -> not verified, whatever else appears (deliberately broad).
 NEGATIVE_PATTERN = re.compile(
     r"fall(?:ing|s)?[\s_-]*back|unavailable|not available|not supported|unsupported|"
@@ -142,6 +152,34 @@ def backend_check(run_log: Path, requested: str, diag_log: Path = None):
     return {**out, "backend_verified": True, "reason": f"{out['source']} runtime matches request"}
 
 
+def route_b_dsp_check(run_log: Path, diag_log: Path):
+    """Verify the pinned Route B graph's complete layer table before considering a PD note."""
+    result = backend_check(run_log, "dsp", diag_log)
+    result["pd_mode"] = "unverified"
+    if not run_log.is_file() or diag_log is None or not diag_log.is_file():
+        return {**result, "backend_verified": False, "reason": "Route B DSP requires runner and diagnostic logs"}
+
+    diag_text = diag_log.read_text(errors="replace")
+    header = "Per-Layer Execution Times:"
+    _, _, table = diag_text.partition(header)
+    rows = [ROUTE_B_DSP_LAYER.fullmatch(line) for line in table.splitlines() if line.strip(" -\t")]
+    if (diag_text.count(header) != 1 or len(rows) != len(ROUTE_B_DSP_LAYER_IDS)
+            or any(row is None for row in rows)
+            or [int(row.group(1)) for row in rows] != ROUTE_B_DSP_LAYER_IDS
+            or [int(row.group(3)) for row in rows] != ROUTE_B_DSP_LAYER_IDS
+            or len({row.group(2) for row in rows}) != len(ROUTE_B_DSP_LAYER_IDS)):
+        return {**result, "backend_verified": False, "actual_runtime": None,
+                "reason": "Route B DSP layer table is incomplete, malformed, or has duplicate layer IDs or names"}
+    if any(row.group(4).upper() != "DSP" for row in rows) or result["actual_runtime"] != "DSP":
+        return {**result, "backend_verified": False, "reason": "Route B requires DSP evidence for every layer"}
+
+    run_lines = [line.strip() for line in run_log.read_text(errors="replace").splitlines()]
+    if result["negative"] == [ROUTE_B_PD_NOTE] and run_lines.count(ROUTE_B_PD_NOTE) == 1:
+        result.update(backend_verified=True, negative=[], pd_note=ROUTE_B_PD_NOTE,
+                      reason="complete Route B DSP layer table, exact PD-mode note recorded")
+    return result
+
+
 def to_nchw(arr: np.ndarray, layout: str) -> np.ndarray:
     if layout == "NCHW":
         return np.ascontiguousarray(arr)
@@ -153,18 +191,49 @@ def to_nchw(arr: np.ndarray, layout: str) -> np.ndarray:
 SNPE_DIAG_LOG = re.compile(r"^SNPEDiag[^/]*\.log$")
 
 
-def snpe_diag_logs(outputs_dir: Path) -> list:
-    """snpe-net-run's own SNPEDiag*.log files at the TOP LEVEL of the outputs dir (regular files only).
+SNPE_DIAG_LINK = "SNPEDiag.log"
+SNPE_DIAG_LINK_TARGET = re.compile(r"^SNPEDiag_[0-9]+\.log$")
 
-    These are written by snpe-net-run into every --output_dir; they are tolerated there, never read for the
-    numeric checks, and recorded (name + sha256) in the summary. Nothing else is tolerated."""
+
+def _diag_link_target(p: Path):
+    """The ONE tolerated symlink: top-level 'SNPEDiag.log' -> relative same-folder regular 'SNPEDiag_<digits>.log'.
+
+    snpe-net-run (x86_64 host and RB5 runner alike) writes SNPEDiag_0.log and links SNPEDiag.log to it.
+    Returns the target name, or None for every other symlink: absolute or '..'/'/' targets, a missing target,
+    a target not named SNPEDiag_<digits>.log, or a target that is itself a symlink (chain)."""
+    if p.name != SNPE_DIAG_LINK or not p.is_symlink():
+        return None
+    target = os.readlink(p)
+    if os.path.isabs(target) or "/" in target or "\\" in target or target in (".", ".."):
+        return None
+    if not SNPE_DIAG_LINK_TARGET.match(target):
+        return None
+    t = p.parent / target
+    if t.is_symlink() or not t.is_file():
+        return None
+    return target
+
+
+def snpe_diag_logs(outputs_dir: Path) -> list:
+    """snpe-net-run's own SNPEDiag*.log files at the TOP LEVEL of the outputs dir.
+
+    Tolerated: regular files named SNPEDiag*.log, plus exactly one symlink pattern, SNPEDiag.log ->
+    SNPEDiag_<digits>.log (relative, same folder, regular-file target; see _diag_link_target). They are never
+    read for the numeric checks and are recorded in the summary (name, sha256, and for the link its target and
+    the target's sha256). Every other entry, including any other symlink, is refused by read_outputs."""
     if not outputs_dir.is_dir():
         return []
-    return [
-        {"name": p.name, "sha256": sha256_file(p)}
-        for p in sorted(outputs_dir.iterdir())
-        if SNPE_DIAG_LOG.match(p.name) and p.is_file() and not p.is_symlink()
-    ]
+    out = []
+    for p in sorted(outputs_dir.iterdir()):
+        if not SNPE_DIAG_LOG.match(p.name):
+            continue
+        if p.is_symlink():
+            target = _diag_link_target(p)
+            if target is not None:
+                out.append({"name": p.name, "symlink_to": target, "sha256": sha256_file(p.parent / target)})
+        elif p.is_file():
+            out.append({"name": p.name, "sha256": sha256_file(p)})
+    return out
 
 
 def read_outputs(outputs_dir: Path, n: int, output_file: str, dims, layout: str) -> np.ndarray:
@@ -172,7 +241,8 @@ def read_outputs(outputs_dir: Path, n: int, output_file: str, dims, layout: str)
 
     Rejects: a missing or extra Result_* directory, any other entry in the outputs dir or a Result dir,
     and any output whose byte size is not exactly prod(dims) * 4. The only tolerated extra entries are
-    snpe-net-run's SNPEDiag*.log regular files at the top level (see snpe_diag_logs); they are not read here.
+    snpe-net-run's SNPEDiag*.log regular files at the top level and the SNPEDiag.log -> SNPEDiag_<digits>.log
+    link (see snpe_diag_logs); they are not read here.
     """
     expected_bytes = int(np.prod(dims)) * 4
     want_dirs = {f"Result_{i}" for i in range(n)}
@@ -234,6 +304,15 @@ def verdict_line(s: dict) -> str:
 
 TARGETS = {
     "rb5": {"title": "D6 — RB5 vs ONNX Runtime encoder features", "who": "Board", "note": None},
+    # eb5-tester-1, route B: our SNPE 2.33.2 aarch64-ubuntu-gcc9.4 runtime through a private focal glibc 2.31 loader
+    # (docs/eb5-1-readiness.md). Used with --purpose smoke|formal and --reference-raw-dir (Part A's references).
+    "eb5-1-route-b": {
+        "title": "eb5-tester-1 CPU smoke via private glibc (route B) — snpe-net-run vs Part A's reference features",
+        "who": "Board",
+        "note": "eb5-tester-1 CPU smoke via private glibc (route B): SNPE 2.33.2 aarch64-ubuntu-gcc9.4 runtime started "
+                "through a private Ubuntu focal glibc 2.31 loader on the board's glibc 2.27 image, Part A's frozen crops "
+                "and reference features. Not the RB5 board.",
+    },
     "conversion-host": {
         "title": "Development check on the conversion host — x86_64 snpe-net-run vs ONNX Runtime encoder features",
         "who": "Host",
@@ -250,7 +329,13 @@ HOST_CANONICAL = {
 }
 
 
-def target_info(target: str, purpose: str) -> dict:
+def target_info(target: str, purpose: str, runtime: str = "CPU") -> dict:
+    if target == "eb5-1-route-b":
+        label = {"formal": "formal set", "smoke": "smoke", "dev": "development check"}[purpose]
+        t = dict(TARGETS[target])
+        t["title"] = t["title"].replace("CPU smoke", f"{runtime.upper()} {label}")
+        t["note"] = t["note"].replace("CPU smoke", f"{runtime.upper()} {label}")
+        return t
     if target == "conversion-host" and purpose != "dev":
         t = dict(HOST_CANONICAL)
         if purpose == "formal":
@@ -262,7 +347,7 @@ def target_info(target: str, purpose: str) -> dict:
 
 def _markdown(s: dict) -> str:
     c, o, b = s["checks"], s["overall"], s["backend"]
-    t = target_info(s["target"], s["purpose"])
+    t = target_info(s["target"], s["purpose"], s["requested_runtime"])
     lines = [
         f"# {t['title']}",
         "",
@@ -274,6 +359,8 @@ def _markdown(s: dict) -> str:
         f"- numeric_match: **{s['numeric_match']}** (tolerances `tolerances.{s['tolerance_key']}`, declared before this run, unchanged)",
         f"- backend_verified: **{s['backend_verified']}** — requested `{s['requested_runtime']}`, "
         f"actual from log `{b['actual_runtime']}` ({b['reason']})",
+        *([f"- DSP process-domain mode: {b['pd_mode']}."] if "pd_mode" in b else []),
+        *([f"- DSP process-domain note: `{b['pd_note']}`"] if b.get("pd_note") else []),
         "",
         "| Check | Limit | Measured (worst) | Within |",
         "| --- | --- | --- | --- |",
@@ -293,7 +380,8 @@ def _markdown(s: dict) -> str:
          if s.get("reference_files") else f"Reference: `{s['reference']}` sha256 `{s['reference_sha256']}`."),
         f"Run log: `{s['run_log']}` sha256 `{s['run_log_sha256']}`.",
         "snpe-net-run SNPEDiag*.log in the outputs dir (tolerated, not used for numeric checks): "
-        + ("; ".join(f"`{d['name']}` sha256 `{d['sha256']}`" for d in s.get("snpe_diag_logs_in_outputs_dir") or []) or "none"),
+        + ("; ".join((f"`{d['name']}` -> `{d['symlink_to']}` (target sha256 `{d['sha256']}`)" if d.get("symlink_to")
+                      else f"`{d['name']}` sha256 `{d['sha256']}`") for d in s.get("snpe_diag_logs_in_outputs_dir") or []) or "none"),
         f"Runtime evidence (source: {b['source']}): " + ("; ".join(f"`{e}`" for e in b["evidence"][:5]) if b["evidence"] else "none"),
         "Negative lines: " + ("; ".join(f"`{e}`" for e in b["negative"][:5]) if b["negative"] else "none"),
         "",
@@ -423,7 +511,11 @@ def main():
         }
     run_log = REPO / args.run_log
     diag_log = REPO / args.diag_log if args.diag_log else None
-    backend = backend_check(run_log, args.requested_runtime, diag_log)
+    if args.target == "eb5-1-route-b" and args.requested_runtime.upper() == "DSP":
+        backend = route_b_dsp_check(run_log, diag_log)
+    else:
+        backend = backend_check(run_log, args.requested_runtime, diag_log)
+    target = target_info(args.target, args.purpose, args.requested_runtime)
     numeric_match = bool(result["pass"])
     summary = {
         "pass": numeric_match and backend["backend_verified"],
@@ -449,7 +541,7 @@ def main():
         "diag_log": rel(diag_log) if diag_log else None,
         "diag_log_sha256": sha256_file(diag_log) if diag_log and diag_log.exists() else None,
         "target": args.target,
-        "target_note": target_info(args.target, args.purpose)["note"],
+        "target_note": target["note"],
         "tolerance_key": args.tolerance_key,
         "tolerances": tol,
         "vs_torch": vs_torch,
@@ -469,8 +561,8 @@ def main():
     np.save(feats, board)
 
     c, o = result["checks"], result["overall"]
-    if target_info(args.target, args.purpose)["note"]:
-        print(f"[board] {target_info(args.target, args.purpose)['note']}")
+    if target["note"]:
+        print(f"[board] {target['note']}")
     print(f"[board] purpose: {purpose_label}")
     print(f"[board] {verdict_line(summary)}: {len(ids)} crops")
     print(f"[board] numeric_match {numeric_match}: max_abs worst {c['max_abs']['worst']:.3e} (limit {c['max_abs']['limit']:.1e}); "

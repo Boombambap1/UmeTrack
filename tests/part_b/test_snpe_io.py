@@ -433,6 +433,213 @@ def test_snpe_diag_name_rule_is_exact_and_case_sensitive():
         assert not SNPE_DIAG_LOG.match(bad)
 
 
+# --- the ONE tolerated symlink: SNPEDiag.log -> SNPEDiag_<digits>.log (x86_64 host and RB5 runner both write it) ---
+
+def _read(d):
+    return read_outputs(d, 2, "features.raw", parse_dims("1,6,6,72"), "NHWC")
+
+
+def test_snpe_diag_link_to_same_folder_numbered_log_accepted(tmp_path):
+    import hashlib
+    import os
+
+    from read_snpe_outputs import snpe_diag_logs
+
+    feats = _two_results(tmp_path)
+    (tmp_path / "SNPEDiag_0.log").write_bytes(b"diag-zero")
+    os.symlink("SNPEDiag_0.log", tmp_path / "SNPEDiag.log")
+    assert np.array_equal(_read(tmp_path), feats)
+    digest = hashlib.sha256(b"diag-zero").hexdigest()
+    assert snpe_diag_logs(tmp_path) == [
+        {"name": "SNPEDiag.log", "symlink_to": "SNPEDiag_0.log", "sha256": digest},
+        {"name": "SNPEDiag_0.log", "sha256": digest},
+    ]
+
+
+def _link_case(tmp_path, case):
+    """Build one refused symlink layout next to two valid Result dirs."""
+    import os
+
+    _two_results(tmp_path)
+    (tmp_path / "SNPEDiag_0.log").write_bytes(b"diag")
+    if case == "absolute":
+        os.symlink(str((tmp_path / "SNPEDiag_0.log").resolve()), tmp_path / "SNPEDiag.log")
+    elif case == "dotdot":
+        (tmp_path.parent / "SNPEDiag_9.log").write_bytes(b"outside")
+        os.symlink("../SNPEDiag_9.log", tmp_path / "SNPEDiag.log")
+    elif case == "subdir_target":
+        (tmp_path / "Result_0" / "SNPEDiag_1.log").write_bytes(b"x")
+        os.symlink("Result_0/SNPEDiag_1.log", tmp_path / "SNPEDiag.log")
+    elif case == "missing_target":
+        os.symlink("SNPEDiag_7.log", tmp_path / "SNPEDiag.log")
+    elif case == "non_snpediag_target":
+        (tmp_path / "notes.log").write_bytes(b"x")
+        os.symlink("notes.log", tmp_path / "SNPEDiag.log")
+    elif case == "unnumbered_target":
+        (tmp_path / "SNPEDiag_x.log").write_bytes(b"x")
+        os.symlink("SNPEDiag_x.log", tmp_path / "SNPEDiag.log")
+    elif case == "chain":
+        (tmp_path / "SNPEDiag_1.log").unlink(missing_ok=True)
+        os.symlink("SNPEDiag_0.log", tmp_path / "SNPEDiag_1.log")
+        os.symlink("SNPEDiag_1.log", tmp_path / "SNPEDiag.log")
+    elif case == "target_is_dir":
+        (tmp_path / "SNPEDiag_2.log").mkdir()
+        os.symlink("SNPEDiag_2.log", tmp_path / "SNPEDiag.log")
+    elif case == "other_link_name":
+        os.symlink("SNPEDiag_0.log", tmp_path / "SNPEDiag_5.log")
+    elif case == "nested_link":
+        os.symlink("../SNPEDiag_0.log", tmp_path / "Result_0" / "SNPEDiag.log")
+    elif case == "non_diag_link":
+        os.symlink("SNPEDiag_0.log", tmp_path / "extra.log")
+    else:
+        raise AssertionError(case)
+
+
+@pytest.mark.parametrize("case", ["absolute", "dotdot", "subdir_target", "missing_target", "non_snpediag_target",
+                                  "unnumbered_target", "chain", "target_is_dir", "other_link_name", "nested_link",
+                                  "non_diag_link"])
+def test_every_other_symlink_refused(tmp_path, case):
+    from read_snpe_outputs import snpe_diag_logs
+
+    _link_case(tmp_path, case)
+    with pytest.raises(SystemExit, match="unexpected|expected only features.raw"):
+        _read(tmp_path)
+    assert not any(d.get("symlink_to") for d in snpe_diag_logs(tmp_path))
+
+
+def test_main_records_link_name_target_and_target_sha(tmp_path):
+    import hashlib
+    import os
+
+    (tmp_path / "out").mkdir()
+    (tmp_path / "out" / "SNPEDiag_0.log").write_bytes(b"diag-bytes")
+    os.symlink("SNPEDiag_0.log", tmp_path / "out" / "SNPEDiag.log")
+    _, s = _synthetic_run(tmp_path, log_text="Runtime: CPU\n")
+    digest = hashlib.sha256(b"diag-bytes").hexdigest()
+    assert s["pass"] and s["snpe_diag_logs_in_outputs_dir"] == [
+        {"name": "SNPEDiag.log", "symlink_to": "SNPEDiag_0.log", "sha256": digest},
+        {"name": "SNPEDiag_0.log", "sha256": digest}]
+    md = (tmp_path / "summary" / "summary.md").read_text()
+    assert "`SNPEDiag.log` -> `SNPEDiag_0.log`" in md and f"`SNPEDiag_0.log` sha256 `{digest}`" in md
+
+
+def test_eb5_route_b_target_is_labelled_as_eb5_not_rb5():
+    from read_snpe_outputs import target_info
+
+    t = target_info("eb5-1-route-b", "smoke")
+    assert t["title"].startswith("eb5-tester-1 CPU smoke via private glibc (route B)")
+    assert "Not the RB5 board" in t["note"]
+    assert target_info("eb5-1-route-b", "formal")["title"].startswith("eb5-tester-1 CPU formal set via private glibc")
+
+
+# --- DSP-runtime diag format, from the real eb5-1 INT8 DSP diagnostic run (QAIRT 2.33.2 snpe-diagview) -----------
+
+EB5_DSP_DIAG = Path(__file__).resolve().parent / "fixtures" / "eb5_1_dsp_int8_diag.txt"
+CLEAN_DSP_LOG = "Processing graph : encoder_float\nSuccessfully executed graph encoder_float\n"
+
+
+def _dsp_case(tmp_path, diag_text, log_text=CLEAN_DSP_LOG):
+    from read_snpe_outputs import backend_check
+
+    (tmp_path / "net_run.log").write_text(log_text)
+    (tmp_path / "diag.txt").write_text(diag_text)
+    return backend_check(tmp_path / "net_run.log", "dsp", tmp_path / "diag.txt")
+
+
+def test_real_dsp_diag_format_parsed_all_67_layers():
+    from read_snpe_outputs import parse_diag
+
+    runtime, evidence = parse_diag(EB5_DSP_DIAG.read_text())
+    assert runtime == "DSP" and len(evidence) == 67
+    assert evidence[0] == "0: node_Conv_102:OpId_0 (us) : 0 us : DSP"
+
+
+def test_all_dsp_layers_verified(tmp_path):
+    b = _dsp_case(tmp_path, EB5_DSP_DIAG.read_text())
+    assert b["backend_verified"] is True and b["actual_runtime"] == "DSP"
+
+
+def test_one_layer_on_cpu_is_not_verified(tmp_path):
+    text = EB5_DSP_DIAG.read_text().replace(
+        "5: node_Conv_106:OpId_5 (us) : 43 us : DSP", "5: node_Conv_106:OpId_5 (us) : 43 us : CPU")
+    assert "OpId_5 (us) : 43 us : CPU" in text
+    b = _dsp_case(tmp_path, text)
+    assert b["backend_verified"] is False and b["actual_runtime"] is None
+
+
+def test_dsp_layers_plus_fallback_line_is_not_verified(tmp_path):
+    b = _dsp_case(tmp_path, EB5_DSP_DIAG.read_text(),
+                  CLEAN_DSP_LOG + "Falling back to CPU runtime for layer node_add_3\n")
+    assert b["backend_verified"] is False and b["negative"]
+
+
+def test_unsigned_pd_line_still_negates_until_a_rule_is_agreed(tmp_path):
+    """Current rule (unchanged): the real run's unsigned-PD line matches the negative pattern.
+    A narrower exact-match rule is PROPOSED in docs/eb5-1-route-b.md and not implemented."""
+    line = "DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP"
+    b = _dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + line + "\n")
+    assert b["backend_verified"] is False and b["negative"] == [line]
+
+
+def _route_b_dsp_case(tmp_path, diag_text, log_text):
+    from read_snpe_outputs import route_b_dsp_check
+
+    run_log = tmp_path / "run.log"
+    diag_log = tmp_path / "dsp-diag.txt"
+    run_log.write_text(log_text)
+    diag_log.write_text(diag_text)
+    return route_b_dsp_check(run_log, diag_log)
+
+
+def test_route_b_exact_pd_line_is_retained_as_a_note(tmp_path):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE, target_info
+
+    result = _route_b_dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + ROUTE_B_PD_NOTE + "\n")
+    assert result["backend_verified"] and result["actual_runtime"] == "DSP"
+    assert result["pd_note"] == ROUTE_B_PD_NOTE and result["pd_mode"] == "unverified"
+    assert result["negative"] == []
+    assert "DSP smoke" in target_info("eb5-1-route-b", "smoke", "DSP")["title"]
+    assert "DSP formal set" in target_info("eb5-1-route-b", "formal", "dsp")["note"]
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "unknown_runtime", "cpu_layer", "wrong_opid"])
+def test_route_b_pd_exception_requires_complete_dsp_table(tmp_path, fault):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE
+
+    diag = EB5_DSP_DIAG.read_text()
+    layer = "    5: node_Conv_106:OpId_5 (us) : 43 us : DSP\n"
+    changes = {
+        "missing": "",
+        "duplicate": "    4: node_relu_1:OpId_4 (us) : 65 us : DSP\n",
+        "unknown_runtime": layer.replace("DSP", "UNKNOWN"),
+        "cpu_layer": layer.replace("DSP", "CPU"),
+        "wrong_opid": layer.replace("OpId_5", "OpId_4"),
+    }
+    assert layer in diag
+    result = _route_b_dsp_case(tmp_path, diag.replace(layer, changes[fault]), CLEAN_DSP_LOG + ROUTE_B_PD_NOTE + "\n")
+    assert not result["backend_verified"] and "pd_note" not in result
+    assert ROUTE_B_PD_NOTE in result["negative"]
+
+
+@pytest.mark.parametrize("fault", [
+    "Falling back to CPU runtime\n",
+    "another feature is not supported\n",
+    "DSP runtime error\n",
+])
+def test_route_b_other_negative_lines_still_fail(tmp_path, fault):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE
+
+    result = _route_b_dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + ROUTE_B_PD_NOTE + "\n" + fault)
+    assert not result["backend_verified"] and "pd_note" not in result
+
+
+def test_route_b_pd_exception_requires_whole_line(tmp_path):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE
+
+    result = _route_b_dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + "additional failure: " + ROUTE_B_PD_NOTE + "\n")
+    assert not result["backend_verified"] and "pd_note" not in result
+
+
 @pytest.mark.parametrize("kind", ["missing", "duplicate", "mixed", "unknown", "fallback"])
 def test_board_protocol_refuses_incomplete_layer_evidence(tmp_path, kind):
     from board_return import verify_layers

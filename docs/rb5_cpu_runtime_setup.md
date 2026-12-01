@@ -104,9 +104,16 @@ i of the list.
 **Where things appear** (all under `$RUN`):
 - `output/Result_0` … `output/Result_6`, each containing only `features.raw`: NHWC `[1,6,6,72]`, little-endian
   float32, 10,368 bytes.
-- `output/SNPEDiag.log` (and `output/SNPEDiag_0.log`), written by `snpe-net-run` at the top level of
-  `output/`. Part B's reader accepts only these `SNPEDiag*.log` files there, records their sha256 and never uses
-  them for the numbers; anything else extra in `output/` is refused.
+- `output/SNPEDiag_0.log` and `output/SNPEDiag.log`, written by `snpe-net-run` at the top level of `output/`.
+  `SNPEDiag.log` is a **symlink** to `SNPEDiag_0.log`; both the x86_64 host runner and the RB5 runner write it
+  this way (seen 2026-11-28).
+- Part B's reader accepts only these top-level `SNPEDiag*.log` regular files, plus exactly one symlink: a
+  top-level `SNPEDiag.log` whose target is a relative, same-folder, regular file named `SNPEDiag_<digits>.log`.
+  It records both names, the link target and the target's sha256, and never uses them for the numbers.
+- Every other symlink is refused: an absolute target, `..` or any `/` in the target, a missing target, a
+  non-`SNPEDiag_<digits>.log` target, a chain, a link inside `Result_*`, or a link under any other name. Anything
+  else extra in `output/` is also refused. Leave `output/` exactly as `snpe-net-run` wrote it; there's no need to
+  replace the link with a copy.
 - `net_run.log`, `net_run.exit` and `diag.txt` next to `output/`.
 
 Return all of `output/`, `net_run.log`, `net_run.exit`, `diag.txt`, the `snpe-net-run --version` output and the

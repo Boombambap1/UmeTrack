@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "target": "eb5-tester-1",
+  "deployment": "Route B with private glibc 2.31",
+  "sdk": "2.33.2.250410134701_117956 aarch64-ubuntu-gcc9.4",
+  "model_sha256": "c56fd53866eed2eef2bd5ed7515289d5d55f19f523408da67a809bf7f9cffcff",
+  "experiment_pr_head": "e013b453d7f268f0522d618c1bc31f27b1209c88",
+  "parser_patch_sha256": "0cc6806bd5986fed1d925519463e0ae5b52a5fc22e87885f250a2b7aa4b9c44f",
+  "runtime_manifest_sha256": "5c10e9d345278c16bf8aba53f0ecfb94e614001eece75f926539d1d37d4e06de",
+  "private_loader_manifest_sha256": "215939de715b3cd78c0c45b5df7307862c2ae0228df49fbdfddd01e70442cf48",
+  "backend": "DSP",
+  "layers_per_crop": 67,
+  "cpu_fallback": false,
+  "pd_mode": "unverified",
+  "pd_note": "DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP",
+  "dedicated_timing": "not performed",
+  "status": "passed",
+  "crops": 7,
+  "verified_dsp_layer_records": 469,
+  "frozen_crop_manifest_sha256": "cc0f5ca73df17a85e7ef660da8c0c6fb07e66cc5da16c6cc21b45d07bc826fb5",
+  "feature_acceptance": {
+    "max_abs": {
+      "limit": 0.5,
+      "worst": 0.13614237308502197,
+      "pass": true
+    },
+    "rel_l2_per_crop": {
+      "limit": 0.1,
+      "worst": 0.04854769713499278,
+      "pass": true,
+      "n_crops_over": 0
+    }
+  },
+  "evidence_summary_sha256": "8ace1ca12d8fc7a9dd3b68aa537c172616a62d5cc7d883e6f99c0bcb2b7e63e2",
+  "raw_archive_sha256": "693dd9c8da87cd323570506e6408060868384223b8bd006a87a2ec60a2f2f66f"
+}
