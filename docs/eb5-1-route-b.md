@@ -60,7 +60,7 @@ Command: `snpe-platform-validator --runtime dsp --coreVersion --libVersion --tes
   - The agreed gross limits for Step 7 (`dsp_int8_vs_reference`) are max_abs ≤ 0.5 and per-crop rel_l2 ≤ 0.10.
 - **One log line:** `DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP`.
   - [I] The session probably went on in a signed PD; the image has `fastrpc_shell_3`. [?] Not confirmed.
-  - Under the current reader rule this line is negative ("not supported"), so backend_verified is **false** for
+  - The initial reader treated this line as negative ("not supported"), so it marked backend_verified **false** for
     this run.
 
 **Reader change:** `read_snpe_outputs.py` now also parses the DSP-runtime per-layer format from `snpe-diagview`
@@ -69,36 +69,37 @@ Command: `snpe-platform-validator --runtime dsp --coreVersion --libVersion --tes
 - all 67 layers DSP → verified;
 - one layer changed to CPU → not verified;
 - DSP layers plus a fallback line → not verified;
-- the unsigned-PD line → still not verified (current rule).
+- the unsigned-PD line without the Route B checks → unverified.
 
 The negative patterns are unchanged.
 
-## PROPOSED rule for the unsigned-PD line (pending Steven's agreement before Step 7)
+## Exact DSP process-domain note for Step 7
 
-**Status: proposed, not implemented.** Until it's agreed, the reader keeps treating this line as negative.
+Apply this rule only to the Route B DSP test. Preserve this exact runner line verbatim:
 
-> The single, exact line
->
-> `DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP`
->
-> is recorded as a **PD-mode note**, and by itself does not negate DSP execution, **only if** both of these hold:
-> 1. every per-layer line in the `snpe-diagview` output reports `DSP`, with the layer count equal to the DLC's
->    layer count (67), and
-> 2. no other line in the run log or diag output matches the negative pattern (fallback, unavailable, not
->    supported, failed to create/init/load, error).
->
-> If either condition fails, the line counts as negative as it does today. Matching is exact, on the whole stripped
-> line; any other wording, or the same text inside a longer line, stays negative. The summary records the note
-> verbatim, with a statement that the PD mode (signed vs unsigned) was not confirmed.
+`DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP`
 
-Why it's safe:
-- The per-layer DSP evidence is required anyway, so a real fallback still fails.
-- Only this one exact message is exempted, and only when nothing else negative appears.
+The reader accepts it as a process-domain note when the pinned graph has a single complete diagnostic table,
+all 67 rows report DSP, layer IDs and OpIds match 0–66 in order, and each layer name is unique. Any other
+negative log line, a variant of the message, or incomplete or mixed runtime evidence fails verification.
+The signed or unsigned process-domain mode remains unverified.
 
-Open question to record alongside it: whether the image runs unsigned or signed PDs, and whether that matters for
-the experiment (Vincent / Steven).
+Step 7 uses all seven frozen crops under `dsp_int8_vs_reference`, with outputs verified in crop order.
 
-## Next
+## DSP smoke and formal results
 
-Step 7, the INT8 DSP smoke on 7 crops under `dsp_int8_vs_reference`, waits for Steven's answer on the proposed
-rule.
+The same pinned INT8 DLC ran on EB5 tester 1 through Route B. SDK diagnostics verified all
+67 layers on DSP for every crop. The reader recorded the exact process-domain warning and
+left signed or unsigned process-domain mode unverified.
+
+| Run | Crops | Worst max_abs | Worst per-crop rel_l2 | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| [Step 7 smoke](../results/eb5-1/route_b/dsp_int8_smoke/summary.json) | 7 | 0.13614 | 0.04855 | Passed feature checks |
+| [Formal comparison](../results/eb5-1/route_b/dsp_int8_formal/summary.json) | 335 | 0.18604 | 0.06391 | Passed feature checks, failed pose acceptance |
+
+All crops passed the [agreed feature limits](int8-acceptance-proposal.md) of max_abs ≤ 0.5 and
+per-crop rel_l2 ≤ 0.10. On the same 200 scored hand-frame pairs in the 100-frame Mac replay,
+MPJPE rose from 8.961398 mm to 10.133981 mm. The 1.172583 mm increase exceeds the strict
+0.5 mm limit. Dedicated DSP timing is pending. Any replacement INT8 candidate should be
+selected on a disjoint training-user holdout and frozen before the smoke and formal sets
+are evaluated again.

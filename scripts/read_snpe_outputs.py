@@ -60,6 +60,12 @@ DIAG_LAYER_PATTERNS = [
     re.compile(rf"^\s*\d+:\s*\S+:OpId_\d+\s*\(us\)\s*:\s*\d+(?:\.\d+)?\s*us\s*:\s*({_RT})\s*$", re.I),
     re.compile(rf"\blayer\b.*?\bruntime\s*[:=]?\s*({_RT})\b", re.I),
 ]
+ROUTE_B_DSP_LAYER = re.compile(
+    r"^\s*(\d+):\s*(\S+):OpId_(\d+)\s*\(us\)\s*:\s*\d+(?:\.\d+)?\s*us\s*:\s*(\S+)\s*$",
+    re.I,
+)
+ROUTE_B_DSP_LAYER_IDS = list(range(67))
+ROUTE_B_PD_NOTE = "DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP"
 # Any of these anywhere in the evidence -> not verified, whatever else appears (deliberately broad).
 NEGATIVE_PATTERN = re.compile(
     r"fall(?:ing|s)?[\s_-]*back|unavailable|not available|not supported|unsupported|"
@@ -142,6 +148,34 @@ def backend_check(run_log: Path, requested: str, diag_log: Path = None):
     if runtime != requested.upper():
         return {**out, "reason": f"requested {requested.upper()}, {out['source']} says {runtime}"}
     return {**out, "backend_verified": True, "reason": f"{out['source']} runtime matches request"}
+
+
+def route_b_dsp_check(run_log: Path, diag_log: Path):
+    """Verify the pinned Route B graph's complete layer table before considering a PD note."""
+    result = backend_check(run_log, "dsp", diag_log)
+    result["pd_mode"] = "unverified"
+    if not run_log.is_file() or diag_log is None or not diag_log.is_file():
+        return {**result, "backend_verified": False, "reason": "Route B DSP requires runner and diagnostic logs"}
+
+    diag_text = diag_log.read_text(errors="replace")
+    header = "Per-Layer Execution Times:"
+    _, _, table = diag_text.partition(header)
+    rows = [ROUTE_B_DSP_LAYER.fullmatch(line) for line in table.splitlines() if line.strip(" -\t")]
+    if (diag_text.count(header) != 1 or len(rows) != len(ROUTE_B_DSP_LAYER_IDS)
+            or any(row is None for row in rows)
+            or [int(row.group(1)) for row in rows] != ROUTE_B_DSP_LAYER_IDS
+            or [int(row.group(3)) for row in rows] != ROUTE_B_DSP_LAYER_IDS
+            or len({row.group(2) for row in rows}) != len(ROUTE_B_DSP_LAYER_IDS)):
+        return {**result, "backend_verified": False, "actual_runtime": None,
+                "reason": "Route B DSP layer table is incomplete, malformed, or has duplicate layer IDs or names"}
+    if any(row.group(4).upper() != "DSP" for row in rows) or result["actual_runtime"] != "DSP":
+        return {**result, "backend_verified": False, "reason": "Route B requires DSP evidence for every layer"}
+
+    run_lines = [line.strip() for line in run_log.read_text(errors="replace").splitlines()]
+    if result["negative"] == [ROUTE_B_PD_NOTE] and run_lines.count(ROUTE_B_PD_NOTE) == 1:
+        result.update(backend_verified=True, negative=[], pd_note=ROUTE_B_PD_NOTE,
+                      reason="complete Route B DSP layer table, exact PD-mode note recorded")
+    return result
 
 
 def to_nchw(arr: np.ndarray, layout: str) -> np.ndarray:
@@ -293,11 +327,12 @@ HOST_CANONICAL = {
 }
 
 
-def target_info(target: str, purpose: str) -> dict:
-    if target == "eb5-1-route-b" and purpose == "formal":
+def target_info(target: str, purpose: str, runtime: str = "CPU") -> dict:
+    if target == "eb5-1-route-b":
+        label = {"formal": "formal set", "smoke": "smoke", "dev": "development check"}[purpose]
         t = dict(TARGETS[target])
-        t["title"] = t["title"].replace("CPU smoke", "CPU formal set")
-        t["note"] = t["note"].replace("CPU smoke", "CPU formal set")
+        t["title"] = t["title"].replace("CPU smoke", f"{runtime.upper()} {label}")
+        t["note"] = t["note"].replace("CPU smoke", f"{runtime.upper()} {label}")
         return t
     if target == "conversion-host" and purpose != "dev":
         t = dict(HOST_CANONICAL)
@@ -310,7 +345,7 @@ def target_info(target: str, purpose: str) -> dict:
 
 def _markdown(s: dict) -> str:
     c, o, b = s["checks"], s["overall"], s["backend"]
-    t = target_info(s["target"], s["purpose"])
+    t = target_info(s["target"], s["purpose"], s["requested_runtime"])
     lines = [
         f"# {t['title']}",
         "",
@@ -322,6 +357,8 @@ def _markdown(s: dict) -> str:
         f"- numeric_match: **{s['numeric_match']}** (tolerances `tolerances.{s['tolerance_key']}`, declared before this run, unchanged)",
         f"- backend_verified: **{s['backend_verified']}** — requested `{s['requested_runtime']}`, "
         f"actual from log `{b['actual_runtime']}` ({b['reason']})",
+        *([f"- DSP process-domain mode: {b['pd_mode']}."] if "pd_mode" in b else []),
+        *([f"- DSP process-domain note: `{b['pd_note']}`"] if b.get("pd_note") else []),
         "",
         "| Check | Limit | Measured (worst) | Within |",
         "| --- | --- | --- | --- |",
@@ -445,7 +482,11 @@ def main():
         }
     run_log = REPO / args.run_log
     diag_log = REPO / args.diag_log if args.diag_log else None
-    backend = backend_check(run_log, args.requested_runtime, diag_log)
+    if args.target == "eb5-1-route-b" and args.requested_runtime.upper() == "DSP":
+        backend = route_b_dsp_check(run_log, diag_log)
+    else:
+        backend = backend_check(run_log, args.requested_runtime, diag_log)
+    target = target_info(args.target, args.purpose, args.requested_runtime)
     numeric_match = bool(result["pass"])
     summary = {
         "pass": numeric_match and backend["backend_verified"],
@@ -471,7 +512,7 @@ def main():
         "diag_log": rel(diag_log) if diag_log else None,
         "diag_log_sha256": sha256_file(diag_log) if diag_log and diag_log.exists() else None,
         "target": args.target,
-        "target_note": target_info(args.target, args.purpose)["note"],
+        "target_note": target["note"],
         "tolerance_key": args.tolerance_key,
         "tolerances": tol,
         "vs_torch": vs_torch,
@@ -491,8 +532,8 @@ def main():
     np.save(feats, board)
 
     c, o = result["checks"], result["overall"]
-    if target_info(args.target, args.purpose)["note"]:
-        print(f"[board] {target_info(args.target, args.purpose)['note']}")
+    if target["note"]:
+        print(f"[board] {target['note']}")
     print(f"[board] purpose: {purpose_label}")
     print(f"[board] {verdict_line(summary)}: {len(ids)} crops")
     print(f"[board] numeric_match {numeric_match}: max_abs worst {c['max_abs']['worst']:.3e} (limit {c['max_abs']['limit']:.1e}); "

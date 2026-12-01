@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-28",
+  "target": "eb5-tester-1",
+  "deployment": "Route B with private glibc 2.31",
+  "sdk": "2.33.2.250410134701_117956 aarch64-ubuntu-gcc9.4",
+  "model_sha256": "c56fd53866eed2eef2bd5ed7515289d5d55f19f523408da67a809bf7f9cffcff",
+  "experiment_pr_head": "e013b453d7f268f0522d618c1bc31f27b1209c88",
+  "parser_patch_sha256": "0cc6806bd5986fed1d925519463e0ae5b52a5fc22e87885f250a2b7aa4b9c44f",
+  "runtime_manifest_sha256": "5c10e9d345278c16bf8aba53f0ecfb94e614001eece75f926539d1d37d4e06de",
+  "private_loader_manifest_sha256": "215939de715b3cd78c0c45b5df7307862c2ae0228df49fbdfddd01e70442cf48",
+  "backend": "DSP",
+  "layers_per_crop": 67,
+  "cpu_fallback": false,
+  "pd_mode": "unverified",
+  "pd_note": "DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP",
+  "dedicated_timing": "not performed",
+  "status": "failed_pose_acceptance",
+  "crops": 335,
+  "verified_dsp_layer_records": 22445,
+  "frozen_crop_manifest_sha256": "7eab946c7430eb2492af4ea567013e2250ac76eece746345f676cf5997ef9ca8",
+  "feature_acceptance": {
+    "max_abs": {
+      "limit": 0.5,
+      "worst": 0.18604183197021484,
+      "pass": true
+    },
+    "rel_l2_per_crop": {
+      "limit": 0.1,
+      "worst": 0.06391322045543595,
+      "pass": true,
+      "n_crops_over": 0
+    }
+  },
+  "pose": {
+    "execution_kind": "board",
+    "tracked_hand_frames": 200,
+    "reference_mpjpe_mm": 8.961397993859494,
+    "imported_mpjpe_mm": 10.133980789331053,
+    "absolute_mpjpe_change_mm": 1.172582795471559,
+    "mean_joint_displacement_mm": 2.736573348056876,
+    "p95_joint_displacement_mm": 5.645661496913784,
+    "max_joint_displacement_mm": 12.919188257324569,
+    "masks_and_ground_truth_match": true
+  },
+  "pose_criteria": {
+    "identical_scored_hand_frame_pairs": true,
+    "absolute_mpjpe_change_mm_lt": 0.5,
+    "pass": false,
+    "frames": 100
+  },
+  "reference_files_unchanged": 105,
+  "evidence_summary_sha256": "d6a5e5653275efb6247b235c189062b6c16713de72addac47b86379863441514",
+  "raw_archive_sha256": "1ef908649f3e5b545a9275ff01a116f5db49649420ac32820fd04a76cd9d4aea"
+}

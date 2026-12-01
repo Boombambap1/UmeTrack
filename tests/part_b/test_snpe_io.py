@@ -579,3 +579,62 @@ def test_unsigned_pd_line_still_negates_until_a_rule_is_agreed(tmp_path):
     line = "DspTransport.createUnsignedPD unsigned PD or DSPRPC_GET_DSP_INFO not supported by DSP"
     b = _dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + line + "\n")
     assert b["backend_verified"] is False and b["negative"] == [line]
+
+
+def _route_b_dsp_case(tmp_path, diag_text, log_text):
+    from read_snpe_outputs import route_b_dsp_check
+
+    run_log = tmp_path / "run.log"
+    diag_log = tmp_path / "dsp-diag.txt"
+    run_log.write_text(log_text)
+    diag_log.write_text(diag_text)
+    return route_b_dsp_check(run_log, diag_log)
+
+
+def test_route_b_exact_pd_line_is_retained_as_a_note(tmp_path):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE, target_info
+
+    result = _route_b_dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + ROUTE_B_PD_NOTE + "\n")
+    assert result["backend_verified"] and result["actual_runtime"] == "DSP"
+    assert result["pd_note"] == ROUTE_B_PD_NOTE and result["pd_mode"] == "unverified"
+    assert result["negative"] == []
+    assert "DSP smoke" in target_info("eb5-1-route-b", "smoke", "DSP")["title"]
+    assert "DSP formal set" in target_info("eb5-1-route-b", "formal", "dsp")["note"]
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "unknown_runtime", "cpu_layer", "wrong_opid"])
+def test_route_b_pd_exception_requires_complete_dsp_table(tmp_path, fault):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE
+
+    diag = EB5_DSP_DIAG.read_text()
+    layer = "    5: node_Conv_106:OpId_5 (us) : 43 us : DSP\n"
+    changes = {
+        "missing": "",
+        "duplicate": "    4: node_relu_1:OpId_4 (us) : 65 us : DSP\n",
+        "unknown_runtime": layer.replace("DSP", "UNKNOWN"),
+        "cpu_layer": layer.replace("DSP", "CPU"),
+        "wrong_opid": layer.replace("OpId_5", "OpId_4"),
+    }
+    assert layer in diag
+    result = _route_b_dsp_case(tmp_path, diag.replace(layer, changes[fault]), CLEAN_DSP_LOG + ROUTE_B_PD_NOTE + "\n")
+    assert not result["backend_verified"] and "pd_note" not in result
+    assert ROUTE_B_PD_NOTE in result["negative"]
+
+
+@pytest.mark.parametrize("fault", [
+    "Falling back to CPU runtime\n",
+    "another feature is not supported\n",
+    "DSP runtime error\n",
+])
+def test_route_b_other_negative_lines_still_fail(tmp_path, fault):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE
+
+    result = _route_b_dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + ROUTE_B_PD_NOTE + "\n" + fault)
+    assert not result["backend_verified"] and "pd_note" not in result
+
+
+def test_route_b_pd_exception_requires_whole_line(tmp_path):
+    from read_snpe_outputs import ROUTE_B_PD_NOTE
+
+    result = _route_b_dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + "additional failure: " + ROUTE_B_PD_NOTE + "\n")
+    assert not result["backend_verified"] and "pd_note" not in result
