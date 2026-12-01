@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-28",
+  "target": "eb5-tester-1",
+  "deployment": "monado-dev container",
+  "image_id": "sha256:f806c6d3f57cc6e0d364d39eb9d2b3e157b3695f4b02bb16b70930f69fcd1dbe",
+  "snpe_build": "2.33.2.250410134701_117956",
+  "float_dlc_sha256": "d0342d35a65f9de43967ffc1d2f6bfb2356e92b80b3dacd35bf57e5bf1572f7e",
+  "cpu_correctness": {
+    "status": "passed",
+    "runs": {
+      "smoke": {
+        "crops": 7,
+        "cpu_layers": 67,
+        "max_abs": 1.430511474609375e-06,
+        "worst_per_crop_rel_l2": 4.266708836631227e-07,
+        "return_archive_sha256": "05ed16b7a28bbfd5a89a131fe7a458eecd8b7cdc7da83f66257368b547144634",
+        "diagnostic_alias_preserved": true
+      },
+      "formal": {
+        "crops": 335,
+        "cpu_layers": 67,
+        "max_abs": 2.384185791015625e-06,
+        "worst_per_crop_rel_l2": 6.016658148779779e-07,
+        "return_archive_sha256": "d8717bc4934e7caba20a98964839846e51b4999d3ed6698baa965b3a5d44f33f",
+        "diagnostic_alias_preserved": true
+      }
+    },
+    "pose_frames": 100,
+    "pose": {
+      "execution_kind": "board",
+      "tracked_hand_frames": 200,
+      "reference_mpjpe_mm": 8.961397993859494,
+      "imported_mpjpe_mm": 8.961397256396568,
+      "absolute_mpjpe_change_mm": 7.37462926281296e-07,
+      "mean_joint_displacement_mm": 5.6431770650824604e-05,
+      "p95_joint_displacement_mm": 0.0001078993028827564,
+      "max_joint_displacement_mm": 0.00017925018500474136,
+      "masks_and_ground_truth_match": true
+    },
+    "unchanged_reference_files": 105,
+    "evidence_summary_sha256": "f0d127456fb2b8a7ad80208b25a66e2e9777955d1ce75ada8b4511eef3f12f26"
+  },
+  "cpu_timing": {
+    "status": "passed",
+    "statistics": {
+      "samples": 1005,
+      "median_ms_per_crop": 25.445,
+      "p95_ms_per_crop": 46.8504,
+      "mean_ms_per_crop": 28.11328358208955,
+      "min_ms_per_crop": 15.438,
+      "max_ms_per_crop": 63.868
+    },
+    "per_pass": [
+      {
+        "pass": 1,
+        "samples": 335,
+        "median_ms_per_crop": 25.745,
+        "p95_ms_per_crop": 46.368300000000005,
+        "mean_ms_per_crop": 28.516089552238803,
+        "min_ms_per_crop": 15.741,
+        "max_ms_per_crop": 54.436
+      },
+      {
+        "pass": 2,
+        "samples": 335,
+        "median_ms_per_crop": 26.673,
+        "p95_ms_per_crop": 46.4626,
+        "mean_ms_per_crop": 28.57649253731343,
+        "min_ms_per_crop": 15.438,
+        "max_ms_per_crop": 58.995
+      },
+      {
+        "pass": 3,
+        "samples": 335,
+        "median_ms_per_crop": 23.785,
+        "p95_ms_per_crop": 48.932900000000004,
+        "mean_ms_per_crop": 27.247268656716415,
+        "min_ms_per_crop": 18.197,
+        "max_ms_per_crop": 63.868
+      }
+    ],
+    "warmup_calls_excluded": 30,
+    "timing_event": "TOTAL_INFERENCE_TIME",
+    "boundary": "SNPE internal total execution duration, including SDK dispatch/runtime overhead. App-level input-file reading/output-file serialization, model load/init, SSH transfer, observer snapshots and output validation are outside this timer.",
+    "cpu_backend": {
+      "complete_blocks": 1035,
+      "layers_per_block": 67,
+      "verified_layer_records": 69345,
+      "fallback_or_error": false
+    },
+    "conditions": {
+      "threads": [
+        10
+      ],
+      "thread_affinity": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "governors": [
+        "performance"
+      ],
+      "contention_threshold_triggered": false,
+      "thermal_alignment": "Host-observed snapshots around possibly buffered stdout announcements. SDK boundary synchronization unavailable."
+    },
+    "feature_validation": {
+      "crops": 1035,
+      "three_measured_passes": true,
+      "max_abs": 2.384185791015625e-06,
+      "worst_per_crop_rel_l2": 6.016658148779779e-07,
+      "thresholds": {
+        "max_abs": 0.001,
+        "rel_l2": 0.0001
+      },
+      "output_layout_mapping": "NHWC to NCHW",
+      "unchanged_reference_files": 105
+    },
+    "evidence_summary_sha256": "9dce44b6ee0494afb3a655e88d511885ed36887e97a1043b640f58e3a197055b",
+    "raw_archive_sha256": "c52b590aa83909b5c19f682271a88bc63ce4370eda873fa45c9e705f1faca8a0"
+  },
+  "gpu_smoke": {
+    "status": "failed_feature_acceptance",
+    "crops": 7,
+    "gpu_backend_verified": true,
+    "reported_gpu_layers_per_crop": 42,
+    "runtime_layer_counts": {
+      "GPU": 294
+    },
+    "precision_evidence": "Installed SNPE help maps gpu to gpu_float32_16_hybrid (float32 math and float16 storage). Runtime diagnostics reported GPU and did not independently report storage or math widths.",
+    "worst_max_abs": 0.0039937496185302734,
+    "worst_per_crop_rel_l2": 0.0016045129484055555,
+    "thresholds": {
+      "max_abs": 0.001,
+      "per_crop_rel_l2": 0.0001
+    },
+    "failing_crops": {
+      "max_abs": 7,
+      "rel_l2": 7
+    },
+    "all_outputs_finite": true,
+    "input_order_verified": true,
+    "formal_comparison": "not performed",
+    "dedicated_timing": "not performed",
+    "evidence_summary_sha256": "e50f757d081e97d989c0cf60b307d0cc0655f0dd067b48324e7763c43f1feb0b",
+    "raw_archive_sha256": "d50c90807efe1ab90d05054e7f3c53f4549f73430eac4bd6842ddd5465e223f7"
+  }
+}

@@ -1,28 +1,27 @@
-# UmeTrack encoder evaluation on RB5
+# UmeTrack encoder evaluation on EB5
 
-Evaluate whether the pretrained UmeTrack image encoder can execute on the Project Standalone RB5 system while preserving downstream hand-pose accuracy. The Mac runs the reference and remaining tracker; the board will run only the converted encoder. Tailscale/SSH provide access and transfer, separately from conversion and inference.
+We evaluate whether the pretrained UmeTrack image encoder can run on a Qualcomm board while preserving hand-pose accuracy. The board runs the converted encoder. The Mac runs the reference and replays the board's features through the remaining tracker. Tailscale and SSH provide access and artifact transfer. Experiments began on RB5 and moved to EB5 tester 1.
 
-Task: [Hand tracking research — Steven and Ali](https://app.notion.com/p/3e6bc072402f80f984a1f73bc57c50dc). Steven owns Part A: Mac reference/replay and RB5 CPU/GPU experiments. Part B covers export/conversion, SDK setup, and DSP quantization/experiments.
+Steven leads the Mac reference and replay and the board CPU and GPU experiments. Ali leads model conversion, SDK setup and DSP quantization and experiments. [Hand tracking research task](https://app.notion.com/p/3e6bc072402f80f984a1f73bc57c50dc)
 
 ## Evidence and status
 
-Updated November 28, 2026: the full Mac baseline and replay, float conversion handoff, actual RB5 CPU correctness, and dedicated CPU timing are complete. GPU readiness is blocked because the current OpenCL environment exposes zero platforms; no GPU encoder run has occurred. DSP board results remain pending in the available evidence. See the [consolidated progress report](docs/status-report-2026-11-28.md) for results, limits, ownership and publication steps. This repository versions implementation, documentation, manifests and small summaries; large experiment artifacts are managed separately.
+Updated December 1, 2026. EB5 CPU correctness and encoder timing are complete. Both EB5 accelerators executed the encoder. The tested GPU mode failed the smoke feature limits and the tested DSP INT8 model failed the formal pose limit.
 
-| Experiment | Recorded result | Meaning |
-| --- | --- | --- |
-| Full known-skeleton/separate-hand baseline | 143 recordings, 63,798 frames; 9.425145 mm MPJPE | Reproduces the task's 9.3–9.5 mm reference band |
-| Fixed paired subset | 100 frames, 335 crops, 200 valid hand-frame instances; 8.961398 mm | Reference denominator for future board comparisons |
-| Original/capture/replay comparison | Exact equality; maximum pose difference 0 mm | Local adapter preserves selected reference outputs |
-| Mac batch-one encoder | 3.944 ms/crop median; 4.147 ms/crop p95; 1,005 calls | Warm CPU compute on 335 fixed crops; features exactly match reference |
-| Mac serial profile | Encoder median 12.232 ms/frame batch; total 29.960 ms/frame | Sampled offline CPU workload, not batch-one or headset latency |
-| Raw export/import/replay | Exact equality for NCHW and NHWC using Mac fixtures | File exchange checks; no Qualcomm inference |
-| Canonical ONNX CPU validation on Mac | 335 frozen crops; maximum feature difference 4.053e-6; paired MPJPE change 8.126e-7 mm | Export/replay evidence from November 21, not Qualcomm inference; [summary](results/canonical-onnx-validation.json) |
-| RB5 CPU correctness | All seven smoke and 335 formal crops passed; paired MPJPE change 7.375e-7 mm | All 67 layers verified on CPU; downstream tracker remains on Mac; [summary](results/rb5-cpu-correctness-2026-11-28.json) |
-| RB5 CPU dedicated timing | 20.779 ms/crop median; 27.088 ms/crop p95; 1,005 measured calls after 30 warm-ups | Instrumented SDK execution; exact pass-boundary thermals unavailable; [summary](results/rb5-cpu-timing-2026-11-28.json) |
-| RB5 GPU readiness | OpenCL probe returned zero platforms, -1001 | Stopped before GPU model execution; [summary](results/rb5-gpu-readiness-2026-11-28.json) |
-| RB5 DSP | No verified board result in available records | Historical November 21 validation failed with missing RPC library; requires fresh partner evidence |
+| Experiment | Recorded result |
+| --- | --- |
+| Full Mac known-skeleton, separate-hand baseline | 143 recordings and 63,798 frames, 9.425145 mm MPJPE. [Summary](results/separate-hand-baseline.json) |
+| Frozen paired Mac reference | 100 frames, 335 crops and 200 scored hand-frame pairs, 8.961398 mm MPJPE. Capture and replay matched exactly. [Summary](results/reference-replay.json) |
+| Mac batch-one encoder | 3.944 ms/crop median and 4.147 ms/crop p95 over 1,005 measured calls. [Summary](results/mac-encoder-batch-one.json) |
+| Float ONNX validation | 335 crops passed on Mac CPU. Maximum feature difference was 4.053e-6 and paired MPJPE changed by 8.126e-7 mm. [Summary](results/canonical-onnx-validation.json) |
+| RB5 CPU, historical | All 335 crops passed and all 67 layers ran on CPU. Encoder timing was 20.779 ms/crop median and 27.088 ms/crop p95. [Correctness](results/rb5-cpu-correctness-2026-11-28.json) · [Timing](results/rb5-cpu-timing-2026-11-28.json) |
+| EB5 float CPU, monado-dev container | All seven smoke and 335 formal crops passed. All 67 layers ran on CPU. Paired MPJPE changed by 7.375e-7 mm. [Summary](results/eb5-1/container-validation.json) |
+| EB5 float CPU timing, monado-dev container | 25.445 ms/crop median and 46.850 ms/crop p95 across 1,005 individual SDK execution samples after 30 warm-ups. [Summary](results/eb5-1/container-validation.json) |
+| EB5 float GPU, monado-dev container | All 42 reported layers per crop ran on GPU. All seven crops failed both feature limits. The installed SDK describes the selected mode as FP32 math with FP16 storage. [Summary](results/eb5-1/container-validation.json) |
+| EB5 float CPU, Route B with private glibc | Seven-crop smoke passed with all 67 layers on CPU. [Summary](results/eb5-1/route_b/cpu_float_smoke/summary.md) |
+| EB5 INT8 DSP, Route B with private glibc | All 67 layers per crop ran on DSP. Seven smoke and 335 formal crops passed the feature limits. Paired MPJPE rose by 1.172583 mm, exceeding the strict 0.5 mm limit. [Smoke](results/eb5-1/route_b/dsp_int8_smoke/summary.json) · [Formal](results/eb5-1/route_b/dsp_int8_formal/summary.json) |
 
-The evaluation uses known hand geometry and ground-truth-assisted crops. It does not test live hand detection, camera integration, or headset readiness. CPU/GPU will use the float DLC under the selected protocol; DSP will use a separately calibrated INT8 model. Float32 output files do not establish internal FP32 arithmetic.
+These are offline experiments with known hand geometry and ground-truth-assisted crops. Timing covers encoder execution in the recorded environment. Live camera input, hand detection and headset latency remain outside the measurements. This repository tracks code, manifests and small summaries. The experiment archives are managed separately.
 
 ## Repository map
 
@@ -33,8 +32,8 @@ The evaluation uses known hand geometry and ground-truth-assisted crops. It does
 - `manifests/`: exact source revisions, dataset/crop identities, hashes, and candidate package metadata.
 - `results/`: small saved experiment summaries; see their paired documents for interpretation.
 - `docs/`: [architecture](docs/architecture.md), [tensor contract](docs/tensor-contract.md), [full baseline](docs/full-baseline.md), [replay/profile](docs/replay-and-profile.md), [Qualcomm handoff](docs/qualcomm-handoff.md), and [setup status](docs/setup-status.md).
-- [Board readiness](docs/board-readiness.md): verified access/runtime identity and GPU/DSP diagnostic failures.
-- [Current progress report](docs/status-report-2026-11-28.md): completed CPU correctness/timing, GPU infrastructure blocker and remaining work.
+- [EB5 CPU runbook](docs/eb5-cpu.md) and [Route B deployment and results](docs/eb5-1-route-b.md).
+- [Historical RB5 readiness](docs/board-readiness.md) and [November 28 RB5 progress report](docs/status-report-2026-11-28.md).
 - [CPU preparation history](docs/cpu-next-steps.md): November 23 independent checks and the historical float-DLC gate, subsequently cleared by the November 28 CPU result.
 - [Part A / Part B handoff](docs/part-a-part-b-handoff.md): parallel work, conversion delivery checklist, staged inputs, and CPU acceptance.
 - `examples/conversion-handoff.template.json`: Part B float conversion delivery checklist.
@@ -85,13 +84,11 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREAD
 
 The raw exchange check deliberately uses saved Mac features; it is not an RB5 simulation. Existing result JSON files describe recorded runs and are not automatically rewritten by these commands.
 
-## Next hardware gate
+## Remaining experiments
 
-1. Restore GPU OpenCL readiness with Vincent: the existing loader reports zero platforms. Identify an image-compatible implementation and an accessible GPU compute device before repeating SNPE GPU validation.
-2. After readiness passes, run the frozen seven-crop float GPU smoke test with explicit output layout and actual per-layer runtime evidence; reject CPU fallback as a pure GPU pass.
-3. Then execute all 335 crops, replay the same 100 frames on the Mac and report paired pose/coverage changes. Keep GPU timing separate from correctness and improve synchronized thermal/workload observations.
-4. Ali continues DSP readiness and INT8 work independently. Use a separately calibrated model and verify actual DSP execution.
-5. Consolidate all demonstrated backends and documented blockers. CPU results are already complete; benchmark completion does not establish live headset suitability.
+1. For GPU, identify an alternative supported precision mode or agree on precision-appropriate acceptance criteria before repeating the seven-crop smoke. After a pass, run the 335-crop comparison and paired Mac pose replay.
+2. For DSP, select a new INT8 candidate on a separate training-user holdout. Freeze its identity and criteria before rerunning the seven-crop smoke and formal comparison under the [agreed limits](docs/int8-acceptance-proposal.md).
+3. Benchmark accepted accelerator configurations with individual SDK execution samples, then consolidate the results and remaining limits for the hand-tracking task.
 
 The candidate input archive is available locally at `artifacts/qualcomm-inputs.zip` and staged on the RB5 as recorded in `manifests/board-artifact-handoff.json`; its hashes/specification are in `manifests/qualcomm-input-package.json`. It contains no DLC or SDK. Its NHWC mapping was confirmed against the converted model and actual CPU outputs. A separate early exchange archive, `artifacts/qualcomm-smoke-2026-11-21.zip`, now includes first-frame crops from both clips and their expected NCHW features; its manifest is `manifests/smoke-exchange.json`. It is not a full pose-replay package. See [the handoff runbook](docs/qualcomm-handoff.md) for import/replay commands and output limitations.
 
@@ -107,4 +104,4 @@ The separate warm CPU microbenchmark preloads all 335 frozen crops, validates ea
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=2 .venv/bin/python scripts/benchmark_encoder.py --output artifacts/runs/mac-encoder-batch-one-new
 ```
 
-The shared handoff directory and delivery contract are in [the reconciliation runbook](docs/part-a-part-b-handoff.md). The float DLC and matching CPU runtime delivery were verified and consumed for the November 28 CPU experiments. Earlier November 23 preparation notes remain historical. The next Part A blocker is GPU OpenCL readiness; DSP work proceeds independently.
+The shared handoff directory and delivery contract are in [the reconciliation runbook](docs/part-a-part-b-handoff.md). The float DLC and matching CPU runtime delivery were verified and consumed for the November 28 CPU experiments.
