@@ -1,0 +1,103 @@
+Log File Created: Sat Nov 28 21:52:02 2026
+Time Scale: 1e-06
+Epoch Timestamp: 1795920722846999 Steady Clock Timestamp: 566657054930
+Software library version: 2.33.2.250410134701_117956
+------------------------------------------------------------
+
+SNPE Create Statistics:
+----------------------------------------
+  Load: 36 us
+  Deserialize: 342 us
+  Create: 48769 us
+
+  Init: 52309 us
+  De-Init: 12239 us
+
+  Create Network(s): 46412 us
+  RPC Init Time: 39031 us
+  Snpe Accelerator Init Time: 38009 us
+  Accelerator Init Time: 14827 us
+
+SNPE Execute Statistics (Averaged):
+----------------------------------------
+  Total Inference Time: 3245 us
+  Forward Propagate Time: 3184 us
+  RPC Execute Time: 2523 us
+  Snpe Accelerator Time: 2211 us
+  Num times yield occurred: 0
+  Accelerator Time: 1985 us
+
+  Per-Subnet Execution Times: 
+  ------------------------------
+    Subnet 0 (DSP) : 1985 us
+
+  Per-Layer Execution Times: 
+  ------------------------------
+    0: node_Conv_102:OpId_0 (us) : 0 us : DSP
+    1: node_relu:OpId_1 (us) : 58 us : DSP
+    2: node_max_pool2d:OpId_2 (us) : 42 us : DSP
+    3: node_Conv_104:OpId_3 (us) : 0 us : DSP
+    4: node_relu_1:OpId_4 (us) : 65 us : DSP
+    5: node_Conv_106:OpId_5 (us) : 43 us : DSP
+    6: node_add:OpId_6 (us) : 0 us : DSP
+    7: node_relu_2:OpId_7 (us) : 23 us : DSP
+    8: node_Conv_108:OpId_8 (us) : 0 us : DSP
+    9: node_relu_3:OpId_9 (us) : 42 us : DSP
+    10: node_Conv_110:OpId_10 (us) : 42 us : DSP
+    11: node_add_1:OpId_11 (us) : 0 us : DSP
+    12: node_relu_4:OpId_12 (us) : 12 us : DSP
+    13: node_Conv_112:OpId_13 (us) : 0 us : DSP
+    14: node_relu_5:OpId_14 (us) : 40 us : DSP
+    15: node_Conv_114:OpId_15 (us) : 47 us : DSP
+    16: node_Conv_116:OpId_16 (us) : 27 us : DSP
+    17: node_add_2:OpId_17 (us) : 0 us : DSP
+    18: node_relu_6:OpId_18 (us) : 10 us : DSP
+    19: node_Conv_118:OpId_19 (us) : 0 us : DSP
+    20: node_relu_7:OpId_20 (us) : 45 us : DSP
+    21: node_Conv_120:OpId_21 (us) : 43 us : DSP
+    22: node_add_3:OpId_22 (us) : 0 us : DSP
+    23: node_relu_8:OpId_23 (us) : 10 us : DSP
+    24: node_Conv_122:OpId_24 (us) : 0 us : DSP
+    25: node_relu_9:OpId_25 (us) : 43 us : DSP
+    26: node_Conv_124:OpId_26 (us) : 93 us : DSP
+    27: node_add_4:OpId_27 (us) : 0 us : DSP
+    28: node_relu_10:OpId_28 (us) : 10 us : DSP
+    29: node_Conv_126:OpId_29 (us) : 0 us : DSP
+    30: node_relu_11:OpId_30 (us) : 51 us : DSP
+    31: node_Conv_128:OpId_31 (us) : 59 us : DSP
+    32: node_Conv_130:OpId_32 (us) : 38 us : DSP
+    33: node_add_5:OpId_33 (us) : 0 us : DSP
+    34: node_relu_12:OpId_34 (us) : 9 us : DSP
+    35: node_Conv_132:OpId_35 (us) : 0 us : DSP
+    36: node_relu_13:OpId_36 (us) : 58 us : DSP
+    37: node_Conv_134:OpId_37 (us) : 57 us : DSP
+    38: node_add_6:OpId_38 (us) : 0 us : DSP
+    39: node_relu_14:OpId_39 (us) : 11 us : DSP
+    40: node_Conv_136:OpId_40 (us) : 0 us : DSP
+    41: node_relu_15:OpId_41 (us) : 58 us : DSP
+    42: node_Conv_138:OpId_42 (us) : 58 us : DSP
+    43: node_add_7:OpId_43 (us) : 0 us : DSP
+    44: node_relu_16:OpId_44 (us) : 10 us : DSP
+    45: node_Conv_140:OpId_45 (us) : 0 us : DSP
+    46: node_relu_17:OpId_46 (us) : 57 us : DSP
+    47: node_Conv_142:OpId_47 (us) : 58 us : DSP
+    48: node_add_8:OpId_48 (us) : 0 us : DSP
+    49: node_relu_18:OpId_49 (us) : 9 us : DSP
+    50: node_Conv_144:OpId_50 (us) : 0 us : DSP
+    51: node_relu_19:OpId_51 (us) : 53 us : DSP
+    52: node_Conv_146:OpId_52 (us) : 53 us : DSP
+    53: node_add_9:OpId_53 (us) : 0 us : DSP
+    54: node_relu_20:OpId_54 (us) : 10 us : DSP
+    55: node_Conv_148:OpId_55 (us) : 0 us : DSP
+    56: node_relu_21:OpId_56 (us) : 84 us : DSP
+    57: node_Conv_150:OpId_57 (us) : 116 us : DSP
+    58: node_Conv_152:OpId_58 (us) : 47 us : DSP
+    59: node_add_10:OpId_59 (us) : 0 us : DSP
+    60: node_relu_22:OpId_60 (us) : 12 us : DSP
+    61: node_Conv_154:OpId_61 (us) : 0 us : DSP
+    62: node_relu_23:OpId_62 (us) : 113 us : DSP
+    63: node_Conv_156:OpId_63 (us) : 98 us : DSP
+    64: node_add_11:OpId_64 (us) : 0 us : DSP
+    65: node_relu_24:OpId_65 (us) : 14 us : DSP
+    66: node_conv2d_28:OpId_66 (us) : 26 us : DSP
+
