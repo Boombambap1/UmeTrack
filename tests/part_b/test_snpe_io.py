@@ -638,3 +638,41 @@ def test_route_b_pd_exception_requires_whole_line(tmp_path):
 
     result = _route_b_dsp_case(tmp_path, EB5_DSP_DIAG.read_text(), CLEAN_DSP_LOG + "additional failure: " + ROUTE_B_PD_NOTE + "\n")
     assert not result["backend_verified"] and "pd_note" not in result
+
+
+@pytest.mark.parametrize("kind", ["missing", "duplicate", "mixed", "unknown", "fallback"])
+def test_board_protocol_refuses_incomplete_layer_evidence(tmp_path, kind):
+    from board_return import verify_layers
+    from read_snpe_outputs import backend_check
+
+    rows = [f"{i}: conv : 1 us : CPU" for i in range(67)]
+    log = tmp_path / "net_run.log"
+    log.write_text("fallback to CPU" if kind == "fallback" else "Finished")
+    if kind == "missing":
+        rows.pop()
+    if kind == "duplicate":
+        rows[1] = rows[0]
+    if kind == "mixed":
+        rows[2] = rows[2].replace("CPU", "GPU")
+    if kind == "unknown":
+        rows.append("67: op : 1 us : UNKNOWN")
+    diag = tmp_path / "diag.txt"
+    diag.write_text("Per-Layer Execution Times:\n" + "\n".join(rows))
+    with pytest.raises(ValueError):
+        verify_layers(diag.read_text(), backend_check(log, "cpu", diag))
+
+
+def test_board_copy_preserves_known_alias_and_refuses_other_links(tmp_path):
+    from board_return import analysis_copy
+
+    output = tmp_path / "output"
+    output.mkdir()
+    (output / "SNPEDiag_0.log").write_bytes(b"real target")
+    alias = output / "SNPEDiag.log"
+    alias.symlink_to("SNPEDiag_0.log")
+    analysis_copy(output, tmp_path / "view")
+    copied = tmp_path / "view" / alias.name
+    assert alias.is_symlink() and not copied.is_symlink() and copied.read_bytes() == b"real target"
+    (output / "other").symlink_to("SNPEDiag_0.log")
+    with pytest.raises(ValueError, match="Unexpected output link"):
+        analysis_copy(output, tmp_path / "second")
