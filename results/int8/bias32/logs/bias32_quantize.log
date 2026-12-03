@@ -1,0 +1,1872 @@
+[INFO] InitializeStderr: DebugLog initialized.
+[INFO] Processed command-line arguments
+IrQuantizer: Param Quantizer should be set to symmetric for 32 bit biases. Will ignore param quantizer option: tf for biases
+[INFO] Quantized parameters
+     0.1ms [  INFO ] Inferences will run in sync mode
+Processing inference input(s):
+$HOME/umetrack_b/int8/inputs/crop_000_row0000.raw
+$HOME/umetrack_b/int8/inputs/crop_001_row0001.raw
+$HOME/umetrack_b/int8/inputs/crop_002_row0002.raw
+$HOME/umetrack_b/int8/inputs/crop_003_row0003.raw
+$HOME/umetrack_b/int8/inputs/crop_004_row0004.raw
+$HOME/umetrack_b/int8/inputs/crop_005_row0005.raw
+$HOME/umetrack_b/int8/inputs/crop_006_row0006.raw
+$HOME/umetrack_b/int8/inputs/crop_007_row0007.raw
+$HOME/umetrack_b/int8/inputs/crop_008_row0008.raw
+$HOME/umetrack_b/int8/inputs/crop_009_row0009.raw
+$HOME/umetrack_b/int8/inputs/crop_010_row0010.raw
+$HOME/umetrack_b/int8/inputs/crop_011_row0011.raw
+$HOME/umetrack_b/int8/inputs/crop_012_row0012.raw
+$HOME/umetrack_b/int8/inputs/crop_013_row0013.raw
+$HOME/umetrack_b/int8/inputs/crop_014_row0014.raw
+$HOME/umetrack_b/int8/inputs/crop_015_row0015.raw
+$HOME/umetrack_b/int8/inputs/crop_016_row0016.raw
+$HOME/umetrack_b/int8/inputs/crop_017_row0017.raw
+$HOME/umetrack_b/int8/inputs/crop_018_row0018.raw
+$HOME/umetrack_b/int8/inputs/crop_019_row0019.raw
+$HOME/umetrack_b/int8/inputs/crop_020_row0020.raw
+$HOME/umetrack_b/int8/inputs/crop_021_row0021.raw
+$HOME/umetrack_b/int8/inputs/crop_022_row0022.raw
+$HOME/umetrack_b/int8/inputs/crop_023_row0023.raw
+$HOME/umetrack_b/int8/inputs/crop_024_row0024.raw
+$HOME/umetrack_b/int8/inputs/crop_025_row0025.raw
+$HOME/umetrack_b/int8/inputs/crop_026_row0026.raw
+$HOME/umetrack_b/int8/inputs/crop_027_row0027.raw
+$HOME/umetrack_b/int8/inputs/crop_028_row0028.raw
+$HOME/umetrack_b/int8/inputs/crop_029_row0029.raw
+$HOME/umetrack_b/int8/inputs/crop_030_row0030.raw
+$HOME/umetrack_b/int8/inputs/crop_031_row0031.raw
+$HOME/umetrack_b/int8/inputs/crop_032_row0032.raw
+$HOME/umetrack_b/int8/inputs/crop_033_row0033.raw
+$HOME/umetrack_b/int8/inputs/crop_034_row0034.raw
+$HOME/umetrack_b/int8/inputs/crop_035_row0035.raw
+$HOME/umetrack_b/int8/inputs/crop_036_row0036.raw
+$HOME/umetrack_b/int8/inputs/crop_037_row0037.raw
+$HOME/umetrack_b/int8/inputs/crop_038_row0038.raw
+$HOME/umetrack_b/int8/inputs/crop_039_row0039.raw
+$HOME/umetrack_b/int8/inputs/crop_040_row0040.raw
+$HOME/umetrack_b/int8/inputs/crop_041_row0041.raw
+$HOME/umetrack_b/int8/inputs/crop_042_row0042.raw
+$HOME/umetrack_b/int8/inputs/crop_043_row0043.raw
+$HOME/umetrack_b/int8/inputs/crop_044_row0044.raw
+$HOME/umetrack_b/int8/inputs/crop_045_row0045.raw
+$HOME/umetrack_b/int8/inputs/crop_046_row0046.raw
+$HOME/umetrack_b/int8/inputs/crop_047_row0047.raw
+$HOME/umetrack_b/int8/inputs/crop_048_row0048.raw
+$HOME/umetrack_b/int8/inputs/crop_049_row0049.raw
+$HOME/umetrack_b/int8/inputs/crop_050_row0050.raw
+$HOME/umetrack_b/int8/inputs/crop_051_row0051.raw
+$HOME/umetrack_b/int8/inputs/crop_052_row0052.raw
+$HOME/umetrack_b/int8/inputs/crop_053_row0053.raw
+$HOME/umetrack_b/int8/inputs/crop_054_row0054.raw
+$HOME/umetrack_b/int8/inputs/crop_055_row0055.raw
+$HOME/umetrack_b/int8/inputs/crop_056_row0056.raw
+$HOME/umetrack_b/int8/inputs/crop_057_row0057.raw
+$HOME/umetrack_b/int8/inputs/crop_058_row0058.raw
+$HOME/umetrack_b/int8/inputs/crop_059_row0059.raw
+$HOME/umetrack_b/int8/inputs/crop_060_row0060.raw
+$HOME/umetrack_b/int8/inputs/crop_061_row0061.raw
+$HOME/umetrack_b/int8/inputs/crop_062_row0062.raw
+$HOME/umetrack_b/int8/inputs/crop_063_row0063.raw
+$HOME/umetrack_b/int8/inputs/crop_064_row0064.raw
+$HOME/umetrack_b/int8/inputs/crop_065_row0065.raw
+$HOME/umetrack_b/int8/inputs/crop_066_row0066.raw
+$HOME/umetrack_b/int8/inputs/crop_067_row0067.raw
+$HOME/umetrack_b/int8/inputs/crop_068_row0068.raw
+$HOME/umetrack_b/int8/inputs/crop_069_row0069.raw
+$HOME/umetrack_b/int8/inputs/crop_070_row0070.raw
+$HOME/umetrack_b/int8/inputs/crop_071_row0071.raw
+$HOME/umetrack_b/int8/inputs/crop_072_row0072.raw
+$HOME/umetrack_b/int8/inputs/crop_073_row0073.raw
+$HOME/umetrack_b/int8/inputs/crop_074_row0074.raw
+$HOME/umetrack_b/int8/inputs/crop_075_row0075.raw
+$HOME/umetrack_b/int8/inputs/crop_076_row0076.raw
+$HOME/umetrack_b/int8/inputs/crop_077_row0077.raw
+$HOME/umetrack_b/int8/inputs/crop_078_row0078.raw
+$HOME/umetrack_b/int8/inputs/crop_079_row0079.raw
+$HOME/umetrack_b/int8/inputs/crop_080_row0080.raw
+$HOME/umetrack_b/int8/inputs/crop_081_row0081.raw
+$HOME/umetrack_b/int8/inputs/crop_082_row0082.raw
+$HOME/umetrack_b/int8/inputs/crop_083_row0083.raw
+$HOME/umetrack_b/int8/inputs/crop_084_row0084.raw
+$HOME/umetrack_b/int8/inputs/crop_085_row0085.raw
+$HOME/umetrack_b/int8/inputs/crop_086_row0086.raw
+$HOME/umetrack_b/int8/inputs/crop_087_row0087.raw
+$HOME/umetrack_b/int8/inputs/crop_088_row0088.raw
+$HOME/umetrack_b/int8/inputs/crop_089_row0089.raw
+$HOME/umetrack_b/int8/inputs/crop_090_row0090.raw
+$HOME/umetrack_b/int8/inputs/crop_091_row0091.raw
+$HOME/umetrack_b/int8/inputs/crop_092_row0092.raw
+$HOME/umetrack_b/int8/inputs/crop_093_row0093.raw
+$HOME/umetrack_b/int8/inputs/crop_094_row0094.raw
+$HOME/umetrack_b/int8/inputs/crop_095_row0095.raw
+$HOME/umetrack_b/int8/inputs/crop_096_row0096.raw
+$HOME/umetrack_b/int8/inputs/crop_097_row0097.raw
+$HOME/umetrack_b/int8/inputs/crop_098_row0098.raw
+$HOME/umetrack_b/int8/inputs/crop_099_row0099.raw
+$HOME/umetrack_b/int8/inputs/crop_100_row0100.raw
+$HOME/umetrack_b/int8/inputs/crop_101_row0101.raw
+$HOME/umetrack_b/int8/inputs/crop_102_row0102.raw
+$HOME/umetrack_b/int8/inputs/crop_103_row0103.raw
+$HOME/umetrack_b/int8/inputs/crop_104_row0104.raw
+$HOME/umetrack_b/int8/inputs/crop_105_row0105.raw
+$HOME/umetrack_b/int8/inputs/crop_106_row0106.raw
+$HOME/umetrack_b/int8/inputs/crop_107_row0107.raw
+$HOME/umetrack_b/int8/inputs/crop_108_row0108.raw
+$HOME/umetrack_b/int8/inputs/crop_109_row0109.raw
+$HOME/umetrack_b/int8/inputs/crop_110_row0110.raw
+$HOME/umetrack_b/int8/inputs/crop_111_row0111.raw
+$HOME/umetrack_b/int8/inputs/crop_112_row0112.raw
+$HOME/umetrack_b/int8/inputs/crop_113_row0113.raw
+$HOME/umetrack_b/int8/inputs/crop_114_row0114.raw
+$HOME/umetrack_b/int8/inputs/crop_115_row0115.raw
+$HOME/umetrack_b/int8/inputs/crop_116_row0116.raw
+$HOME/umetrack_b/int8/inputs/crop_117_row0117.raw
+$HOME/umetrack_b/int8/inputs/crop_118_row0118.raw
+$HOME/umetrack_b/int8/inputs/crop_119_row0119.raw
+$HOME/umetrack_b/int8/inputs/crop_120_row0120.raw
+$HOME/umetrack_b/int8/inputs/crop_121_row0121.raw
+$HOME/umetrack_b/int8/inputs/crop_122_row0122.raw
+$HOME/umetrack_b/int8/inputs/crop_123_row0123.raw
+$HOME/umetrack_b/int8/inputs/crop_124_row0124.raw
+$HOME/umetrack_b/int8/inputs/crop_125_row0125.raw
+$HOME/umetrack_b/int8/inputs/crop_126_row0126.raw
+$HOME/umetrack_b/int8/inputs/crop_127_row0127.raw
+$HOME/umetrack_b/int8/inputs/crop_128_row0128.raw
+$HOME/umetrack_b/int8/inputs/crop_129_row0129.raw
+$HOME/umetrack_b/int8/inputs/crop_130_row0130.raw
+$HOME/umetrack_b/int8/inputs/crop_131_row0131.raw
+$HOME/umetrack_b/int8/inputs/crop_132_row0132.raw
+$HOME/umetrack_b/int8/inputs/crop_133_row0133.raw
+$HOME/umetrack_b/int8/inputs/crop_134_row0134.raw
+$HOME/umetrack_b/int8/inputs/crop_135_row0135.raw
+$HOME/umetrack_b/int8/inputs/crop_136_row0136.raw
+$HOME/umetrack_b/int8/inputs/crop_137_row0137.raw
+$HOME/umetrack_b/int8/inputs/crop_138_row0138.raw
+$HOME/umetrack_b/int8/inputs/crop_139_row0139.raw
+$HOME/umetrack_b/int8/inputs/crop_140_row0140.raw
+$HOME/umetrack_b/int8/inputs/crop_141_row0141.raw
+$HOME/umetrack_b/int8/inputs/crop_142_row0142.raw
+$HOME/umetrack_b/int8/inputs/crop_143_row0143.raw
+$HOME/umetrack_b/int8/inputs/crop_144_row0144.raw
+$HOME/umetrack_b/int8/inputs/crop_145_row0145.raw
+$HOME/umetrack_b/int8/inputs/crop_146_row0146.raw
+$HOME/umetrack_b/int8/inputs/crop_147_row0147.raw
+$HOME/umetrack_b/int8/inputs/crop_148_row0148.raw
+$HOME/umetrack_b/int8/inputs/crop_149_row0149.raw
+$HOME/umetrack_b/int8/inputs/crop_150_row0150.raw
+$HOME/umetrack_b/int8/inputs/crop_151_row0151.raw
+$HOME/umetrack_b/int8/inputs/crop_152_row0152.raw
+$HOME/umetrack_b/int8/inputs/crop_153_row0153.raw
+$HOME/umetrack_b/int8/inputs/crop_154_row0154.raw
+$HOME/umetrack_b/int8/inputs/crop_155_row0155.raw
+$HOME/umetrack_b/int8/inputs/crop_156_row0156.raw
+$HOME/umetrack_b/int8/inputs/crop_157_row0157.raw
+$HOME/umetrack_b/int8/inputs/crop_158_row0158.raw
+$HOME/umetrack_b/int8/inputs/crop_159_row0159.raw
+$HOME/umetrack_b/int8/inputs/crop_160_row0160.raw
+$HOME/umetrack_b/int8/inputs/crop_161_row0161.raw
+$HOME/umetrack_b/int8/inputs/crop_162_row0162.raw
+$HOME/umetrack_b/int8/inputs/crop_163_row0163.raw
+$HOME/umetrack_b/int8/inputs/crop_164_row0164.raw
+$HOME/umetrack_b/int8/inputs/crop_165_row0165.raw
+$HOME/umetrack_b/int8/inputs/crop_166_row0166.raw
+$HOME/umetrack_b/int8/inputs/crop_167_row0167.raw
+$HOME/umetrack_b/int8/inputs/crop_168_row0168.raw
+$HOME/umetrack_b/int8/inputs/crop_169_row0169.raw
+$HOME/umetrack_b/int8/inputs/crop_170_row0170.raw
+$HOME/umetrack_b/int8/inputs/crop_171_row0171.raw
+$HOME/umetrack_b/int8/inputs/crop_172_row0172.raw
+$HOME/umetrack_b/int8/inputs/crop_173_row0173.raw
+$HOME/umetrack_b/int8/inputs/crop_174_row0174.raw
+$HOME/umetrack_b/int8/inputs/crop_175_row0175.raw
+$HOME/umetrack_b/int8/inputs/crop_176_row0176.raw
+$HOME/umetrack_b/int8/inputs/crop_177_row0177.raw
+$HOME/umetrack_b/int8/inputs/crop_178_row0178.raw
+$HOME/umetrack_b/int8/inputs/crop_179_row0179.raw
+$HOME/umetrack_b/int8/inputs/crop_180_row0180.raw
+$HOME/umetrack_b/int8/inputs/crop_181_row0181.raw
+$HOME/umetrack_b/int8/inputs/crop_182_row0182.raw
+$HOME/umetrack_b/int8/inputs/crop_183_row0183.raw
+$HOME/umetrack_b/int8/inputs/crop_184_row0184.raw
+$HOME/umetrack_b/int8/inputs/crop_185_row0185.raw
+$HOME/umetrack_b/int8/inputs/crop_186_row0186.raw
+$HOME/umetrack_b/int8/inputs/crop_187_row0187.raw
+$HOME/umetrack_b/int8/inputs/crop_188_row0188.raw
+$HOME/umetrack_b/int8/inputs/crop_189_row0189.raw
+$HOME/umetrack_b/int8/inputs/crop_190_row0190.raw
+$HOME/umetrack_b/int8/inputs/crop_191_row0191.raw
+$HOME/umetrack_b/int8/inputs/crop_192_row0192.raw
+$HOME/umetrack_b/int8/inputs/crop_193_row0193.raw
+$HOME/umetrack_b/int8/inputs/crop_194_row0194.raw
+$HOME/umetrack_b/int8/inputs/crop_195_row0195.raw
+$HOME/umetrack_b/int8/inputs/crop_196_row0196.raw
+$HOME/umetrack_b/int8/inputs/crop_197_row0197.raw
+$HOME/umetrack_b/int8/inputs/crop_198_row0198.raw
+$HOME/umetrack_b/int8/inputs/crop_199_row0199.raw
+$HOME/umetrack_b/int8/inputs/crop_200_row0200.raw
+$HOME/umetrack_b/int8/inputs/crop_201_row0201.raw
+$HOME/umetrack_b/int8/inputs/crop_202_row0202.raw
+$HOME/umetrack_b/int8/inputs/crop_203_row0203.raw
+$HOME/umetrack_b/int8/inputs/crop_204_row0204.raw
+$HOME/umetrack_b/int8/inputs/crop_205_row0205.raw
+$HOME/umetrack_b/int8/inputs/crop_206_row0206.raw
+$HOME/umetrack_b/int8/inputs/crop_207_row0207.raw
+$HOME/umetrack_b/int8/inputs/crop_208_row0208.raw
+$HOME/umetrack_b/int8/inputs/crop_209_row0209.raw
+$HOME/umetrack_b/int8/inputs/crop_210_row0210.raw
+$HOME/umetrack_b/int8/inputs/crop_211_row0211.raw
+$HOME/umetrack_b/int8/inputs/crop_212_row0212.raw
+$HOME/umetrack_b/int8/inputs/crop_213_row0213.raw
+$HOME/umetrack_b/int8/inputs/crop_214_row0214.raw
+$HOME/umetrack_b/int8/inputs/crop_215_row0215.raw
+$HOME/umetrack_b/int8/inputs/crop_216_row0216.raw
+$HOME/umetrack_b/int8/inputs/crop_217_row0217.raw
+$HOME/umetrack_b/int8/inputs/crop_218_row0218.raw
+$HOME/umetrack_b/int8/inputs/crop_219_row0219.raw
+$HOME/umetrack_b/int8/inputs/crop_220_row0220.raw
+$HOME/umetrack_b/int8/inputs/crop_221_row0221.raw
+$HOME/umetrack_b/int8/inputs/crop_222_row0222.raw
+$HOME/umetrack_b/int8/inputs/crop_223_row0223.raw
+$HOME/umetrack_b/int8/inputs/crop_224_row0224.raw
+$HOME/umetrack_b/int8/inputs/crop_225_row0225.raw
+$HOME/umetrack_b/int8/inputs/crop_226_row0226.raw
+$HOME/umetrack_b/int8/inputs/crop_227_row0227.raw
+$HOME/umetrack_b/int8/inputs/crop_228_row0228.raw
+$HOME/umetrack_b/int8/inputs/crop_229_row0229.raw
+$HOME/umetrack_b/int8/inputs/crop_230_row0230.raw
+$HOME/umetrack_b/int8/inputs/crop_231_row0231.raw
+$HOME/umetrack_b/int8/inputs/crop_232_row0232.raw
+$HOME/umetrack_b/int8/inputs/crop_233_row0233.raw
+$HOME/umetrack_b/int8/inputs/crop_234_row0234.raw
+$HOME/umetrack_b/int8/inputs/crop_235_row0235.raw
+$HOME/umetrack_b/int8/inputs/crop_236_row0236.raw
+$HOME/umetrack_b/int8/inputs/crop_237_row0237.raw
+$HOME/umetrack_b/int8/inputs/crop_238_row0238.raw
+$HOME/umetrack_b/int8/inputs/crop_239_row0239.raw
+$HOME/umetrack_b/int8/inputs/crop_240_row0240.raw
+$HOME/umetrack_b/int8/inputs/crop_241_row0241.raw
+$HOME/umetrack_b/int8/inputs/crop_242_row0242.raw
+$HOME/umetrack_b/int8/inputs/crop_243_row0243.raw
+$HOME/umetrack_b/int8/inputs/crop_244_row0244.raw
+$HOME/umetrack_b/int8/inputs/crop_245_row0245.raw
+$HOME/umetrack_b/int8/inputs/crop_246_row0246.raw
+$HOME/umetrack_b/int8/inputs/crop_247_row0247.raw
+$HOME/umetrack_b/int8/inputs/crop_248_row0248.raw
+$HOME/umetrack_b/int8/inputs/crop_249_row0249.raw
+$HOME/umetrack_b/int8/inputs/crop_250_row0250.raw
+$HOME/umetrack_b/int8/inputs/crop_251_row0251.raw
+$HOME/umetrack_b/int8/inputs/crop_252_row0252.raw
+$HOME/umetrack_b/int8/inputs/crop_253_row0253.raw
+$HOME/umetrack_b/int8/inputs/crop_254_row0254.raw
+$HOME/umetrack_b/int8/inputs/crop_255_row0255.raw
+$HOME/umetrack_b/int8/inputs/crop_256_row0256.raw
+$HOME/umetrack_b/int8/inputs/crop_257_row0257.raw
+$HOME/umetrack_b/int8/inputs/crop_258_row0258.raw
+$HOME/umetrack_b/int8/inputs/crop_259_row0259.raw
+$HOME/umetrack_b/int8/inputs/crop_260_row0260.raw
+$HOME/umetrack_b/int8/inputs/crop_261_row0261.raw
+$HOME/umetrack_b/int8/inputs/crop_262_row0262.raw
+$HOME/umetrack_b/int8/inputs/crop_263_row0263.raw
+$HOME/umetrack_b/int8/inputs/crop_264_row0264.raw
+$HOME/umetrack_b/int8/inputs/crop_265_row0265.raw
+$HOME/umetrack_b/int8/inputs/crop_266_row0266.raw
+$HOME/umetrack_b/int8/inputs/crop_267_row0267.raw
+$HOME/umetrack_b/int8/inputs/crop_268_row0268.raw
+$HOME/umetrack_b/int8/inputs/crop_269_row0269.raw
+$HOME/umetrack_b/int8/inputs/crop_270_row0270.raw
+$HOME/umetrack_b/int8/inputs/crop_271_row0271.raw
+$HOME/umetrack_b/int8/inputs/crop_272_row0272.raw
+$HOME/umetrack_b/int8/inputs/crop_273_row0273.raw
+$HOME/umetrack_b/int8/inputs/crop_274_row0274.raw
+$HOME/umetrack_b/int8/inputs/crop_275_row0275.raw
+$HOME/umetrack_b/int8/inputs/crop_276_row0276.raw
+$HOME/umetrack_b/int8/inputs/crop_277_row0277.raw
+$HOME/umetrack_b/int8/inputs/crop_278_row0278.raw
+$HOME/umetrack_b/int8/inputs/crop_279_row0279.raw
+$HOME/umetrack_b/int8/inputs/crop_280_row0280.raw
+$HOME/umetrack_b/int8/inputs/crop_281_row0281.raw
+$HOME/umetrack_b/int8/inputs/crop_282_row0282.raw
+$HOME/umetrack_b/int8/inputs/crop_283_row0283.raw
+$HOME/umetrack_b/int8/inputs/crop_284_row0284.raw
+$HOME/umetrack_b/int8/inputs/crop_285_row0285.raw
+$HOME/umetrack_b/int8/inputs/crop_286_row0286.raw
+$HOME/umetrack_b/int8/inputs/crop_287_row0287.raw
+$HOME/umetrack_b/int8/inputs/crop_288_row0288.raw
+$HOME/umetrack_b/int8/inputs/crop_289_row0289.raw
+$HOME/umetrack_b/int8/inputs/crop_290_row0290.raw
+$HOME/umetrack_b/int8/inputs/crop_291_row0291.raw
+$HOME/umetrack_b/int8/inputs/crop_292_row0292.raw
+$HOME/umetrack_b/int8/inputs/crop_293_row0293.raw
+$HOME/umetrack_b/int8/inputs/crop_294_row0294.raw
+$HOME/umetrack_b/int8/inputs/crop_295_row0295.raw
+$HOME/umetrack_b/int8/inputs/crop_296_row0296.raw
+$HOME/umetrack_b/int8/inputs/crop_297_row0297.raw
+$HOME/umetrack_b/int8/inputs/crop_298_row0298.raw
+$HOME/umetrack_b/int8/inputs/crop_299_row0299.raw
+$HOME/umetrack_b/int8/inputs/crop_300_row0300.raw
+$HOME/umetrack_b/int8/inputs/crop_301_row0301.raw
+$HOME/umetrack_b/int8/inputs/crop_302_row0302.raw
+$HOME/umetrack_b/int8/inputs/crop_303_row0303.raw
+$HOME/umetrack_b/int8/inputs/crop_304_row0304.raw
+$HOME/umetrack_b/int8/inputs/crop_305_row0305.raw
+$HOME/umetrack_b/int8/inputs/crop_306_row0306.raw
+$HOME/umetrack_b/int8/inputs/crop_307_row0307.raw
+$HOME/umetrack_b/int8/inputs/crop_308_row0308.raw
+$HOME/umetrack_b/int8/inputs/crop_309_row0309.raw
+$HOME/umetrack_b/int8/inputs/crop_310_row0310.raw
+$HOME/umetrack_b/int8/inputs/crop_311_row0311.raw
+$HOME/umetrack_b/int8/inputs/crop_312_row0312.raw
+$HOME/umetrack_b/int8/inputs/crop_313_row0313.raw
+$HOME/umetrack_b/int8/inputs/crop_314_row0314.raw
+$HOME/umetrack_b/int8/inputs/crop_315_row0315.raw
+$HOME/umetrack_b/int8/inputs/crop_316_row0316.raw
+$HOME/umetrack_b/int8/inputs/crop_317_row0317.raw
+$HOME/umetrack_b/int8/inputs/crop_318_row0318.raw
+$HOME/umetrack_b/int8/inputs/crop_319_row0319.raw
+$HOME/umetrack_b/int8/inputs/crop_320_row0320.raw
+$HOME/umetrack_b/int8/inputs/crop_321_row0321.raw
+$HOME/umetrack_b/int8/inputs/crop_322_row0322.raw
+$HOME/umetrack_b/int8/inputs/crop_323_row0323.raw
+$HOME/umetrack_b/int8/inputs/crop_324_row0324.raw
+$HOME/umetrack_b/int8/inputs/crop_325_row0325.raw
+$HOME/umetrack_b/int8/inputs/crop_326_row0326.raw
+$HOME/umetrack_b/int8/inputs/crop_327_row0327.raw
+$HOME/umetrack_b/int8/inputs/crop_328_row0328.raw
+$HOME/umetrack_b/int8/inputs/crop_329_row0329.raw
+$HOME/umetrack_b/int8/inputs/crop_330_row0330.raw
+$HOME/umetrack_b/int8/inputs/crop_331_row0331.raw
+$HOME/umetrack_b/int8/inputs/crop_332_row0332.raw
+$HOME/umetrack_b/int8/inputs/crop_333_row0333.raw
+$HOME/umetrack_b/int8/inputs/crop_334_row0334.raw
+$HOME/umetrack_b/int8/inputs/crop_335_row0335.raw
+$HOME/umetrack_b/int8/inputs/crop_336_row0336.raw
+$HOME/umetrack_b/int8/inputs/crop_337_row0337.raw
+$HOME/umetrack_b/int8/inputs/crop_338_row0338.raw
+$HOME/umetrack_b/int8/inputs/crop_339_row0339.raw
+$HOME/umetrack_b/int8/inputs/crop_340_row0340.raw
+$HOME/umetrack_b/int8/inputs/crop_341_row0341.raw
+$HOME/umetrack_b/int8/inputs/crop_342_row0342.raw
+$HOME/umetrack_b/int8/inputs/crop_343_row0343.raw
+$HOME/umetrack_b/int8/inputs/crop_344_row0344.raw
+$HOME/umetrack_b/int8/inputs/crop_345_row0345.raw
+$HOME/umetrack_b/int8/inputs/crop_346_row0346.raw
+$HOME/umetrack_b/int8/inputs/crop_347_row0347.raw
+$HOME/umetrack_b/int8/inputs/crop_348_row0348.raw
+$HOME/umetrack_b/int8/inputs/crop_349_row0349.raw
+$HOME/umetrack_b/int8/inputs/crop_350_row0350.raw
+$HOME/umetrack_b/int8/inputs/crop_351_row0351.raw
+$HOME/umetrack_b/int8/inputs/crop_352_row0352.raw
+$HOME/umetrack_b/int8/inputs/crop_353_row0353.raw
+$HOME/umetrack_b/int8/inputs/crop_354_row0354.raw
+$HOME/umetrack_b/int8/inputs/crop_355_row0355.raw
+$HOME/umetrack_b/int8/inputs/crop_356_row0356.raw
+$HOME/umetrack_b/int8/inputs/crop_357_row0357.raw
+$HOME/umetrack_b/int8/inputs/crop_358_row0358.raw
+$HOME/umetrack_b/int8/inputs/crop_359_row0359.raw
+$HOME/umetrack_b/int8/inputs/crop_360_row0360.raw
+$HOME/umetrack_b/int8/inputs/crop_361_row0361.raw
+$HOME/umetrack_b/int8/inputs/crop_362_row0362.raw
+$HOME/umetrack_b/int8/inputs/crop_363_row0363.raw
+$HOME/umetrack_b/int8/inputs/crop_364_row0364.raw
+$HOME/umetrack_b/int8/inputs/crop_365_row0365.raw
+$HOME/umetrack_b/int8/inputs/crop_366_row0366.raw
+$HOME/umetrack_b/int8/inputs/crop_367_row0367.raw
+     2.0ms [  INFO ] Initializing logging in the backend. Callback: [0xfb8a70], Log Level: [3]
+     2.0ms [  INFO ] No BackendExtensions lib provided;initializing NetRunBackend Interface
+     0.3ms [  INFO ] [QNN_CPU] CpuBackend creation start
+     0.3ms [  INFO ] [QNN_CPU] CpuBackend creation end
+     2.3ms [WARNING] Unable to find a device with NetRunDeviceKeyDefault in Library NetRunBackendLibKeyDefault
+     2.3ms [WARNING] Profile Logger with name = defaultKey doesn't exist! Returning nullptr
+     0.3ms [  INFO ] [QNN_CPU] QnnContext create start
+     0.3ms [  INFO ] [QNN_CPU] QnnContext create end
+     3.7ms [  INFO ] Entering QuantizeRuntimeApp flow
+     3.7ms [WARNING] Profile Logger with name = defaultKey doesn't exist! Returning nullptr
+     1.8ms [  INFO ] [QNN_CPU] CpuGraph creation start
+     1.8ms [  INFO ] [QNN_CPU] CpuGraph creation end
+     1.8ms [  INFO ] [QNN_CPU] QnnGraph create end
+     9.4ms [  INFO ] [QNN_CPU] QnnGraph finalize start
+    16.5ms [  INFO ] [QNN_CPU] QnnGraph finalize end
+    17.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+    59.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+    58.1ms [  INFO ] cleaning up resources for input tensors
+    58.1ms [  INFO ] cleaning up resources for output tensors
+    60.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+    96.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+    95.0ms [  INFO ] cleaning up resources for input tensors
+    95.0ms [  INFO ] cleaning up resources for output tensors
+    96.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   134.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   132.7ms [  INFO ] cleaning up resources for input tensors
+   132.7ms [  INFO ] cleaning up resources for output tensors
+   134.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   173.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   171.5ms [  INFO ] cleaning up resources for input tensors
+   171.5ms [  INFO ] cleaning up resources for output tensors
+   173.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   212.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   210.4ms [  INFO ] cleaning up resources for input tensors
+   210.4ms [  INFO ] cleaning up resources for output tensors
+   212.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   251.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   249.6ms [  INFO ] cleaning up resources for input tensors
+   249.6ms [  INFO ] cleaning up resources for output tensors
+   251.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   290.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   288.7ms [  INFO ] cleaning up resources for input tensors
+   288.7ms [  INFO ] cleaning up resources for output tensors
+   290.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   329.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   327.7ms [  INFO ] cleaning up resources for input tensors
+   327.7ms [  INFO ] cleaning up resources for output tensors
+   329.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   368.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   366.6ms [  INFO ] cleaning up resources for input tensors
+   366.6ms [  INFO ] cleaning up resources for output tensors
+   368.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   407.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   405.6ms [  INFO ] cleaning up resources for input tensors
+   405.6ms [  INFO ] cleaning up resources for output tensors
+   407.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   446.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   444.5ms [  INFO ] cleaning up resources for input tensors
+   444.5ms [  INFO ] cleaning up resources for output tensors
+   446.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   485.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   484.0ms [  INFO ] cleaning up resources for input tensors
+   484.0ms [  INFO ] cleaning up resources for output tensors
+   485.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   525.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   523.4ms [  INFO ] cleaning up resources for input tensors
+   523.4ms [  INFO ] cleaning up resources for output tensors
+   525.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   564.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   562.3ms [  INFO ] cleaning up resources for input tensors
+   562.3ms [  INFO ] cleaning up resources for output tensors
+   564.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   603.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   601.5ms [  INFO ] cleaning up resources for input tensors
+   601.5ms [  INFO ] cleaning up resources for output tensors
+   603.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   642.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   640.3ms [  INFO ] cleaning up resources for input tensors
+   640.3ms [  INFO ] cleaning up resources for output tensors
+   642.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   681.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   679.6ms [  INFO ] cleaning up resources for input tensors
+   679.6ms [  INFO ] cleaning up resources for output tensors
+   681.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   720.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   718.5ms [  INFO ] cleaning up resources for input tensors
+   718.5ms [  INFO ] cleaning up resources for output tensors
+   720.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   758.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   757.1ms [  INFO ] cleaning up resources for input tensors
+   757.1ms [  INFO ] cleaning up resources for output tensors
+   759.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   797.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   795.7ms [  INFO ] cleaning up resources for input tensors
+   795.7ms [  INFO ] cleaning up resources for output tensors
+   797.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   836.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   834.3ms [  INFO ] cleaning up resources for input tensors
+   834.3ms [  INFO ] cleaning up resources for output tensors
+   836.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   874.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   873.0ms [  INFO ] cleaning up resources for input tensors
+   873.0ms [  INFO ] cleaning up resources for output tensors
+   874.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   913.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   911.5ms [  INFO ] cleaning up resources for input tensors
+   911.5ms [  INFO ] cleaning up resources for output tensors
+   913.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   951.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   950.2ms [  INFO ] cleaning up resources for input tensors
+   950.2ms [  INFO ] cleaning up resources for output tensors
+   952.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+   990.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+   988.9ms [  INFO ] cleaning up resources for input tensors
+   988.9ms [  INFO ] cleaning up resources for output tensors
+   990.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1029.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1027.3ms [  INFO ] cleaning up resources for input tensors
+  1027.3ms [  INFO ] cleaning up resources for output tensors
+  1029.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1068.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1067.1ms [  INFO ] cleaning up resources for input tensors
+  1067.1ms [  INFO ] cleaning up resources for output tensors
+  1069.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1107.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1105.9ms [  INFO ] cleaning up resources for input tensors
+  1105.9ms [  INFO ] cleaning up resources for output tensors
+  1107.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1146.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1144.3ms [  INFO ] cleaning up resources for input tensors
+  1144.3ms [  INFO ] cleaning up resources for output tensors
+  1146.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1184.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1182.7ms [  INFO ] cleaning up resources for input tensors
+  1182.7ms [  INFO ] cleaning up resources for output tensors
+  1184.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1222.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1221.1ms [  INFO ] cleaning up resources for input tensors
+  1221.1ms [  INFO ] cleaning up resources for output tensors
+  1223.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1261.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1259.9ms [  INFO ] cleaning up resources for input tensors
+  1259.9ms [  INFO ] cleaning up resources for output tensors
+  1261.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1300.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1298.7ms [  INFO ] cleaning up resources for input tensors
+  1298.7ms [  INFO ] cleaning up resources for output tensors
+  1300.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1339.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1337.5ms [  INFO ] cleaning up resources for input tensors
+  1337.5ms [  INFO ] cleaning up resources for output tensors
+  1339.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1377.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1376.1ms [  INFO ] cleaning up resources for input tensors
+  1376.1ms [  INFO ] cleaning up resources for output tensors
+  1378.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1416.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1414.9ms [  INFO ] cleaning up resources for input tensors
+  1414.9ms [  INFO ] cleaning up resources for output tensors
+  1416.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1455.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1453.7ms [  INFO ] cleaning up resources for input tensors
+  1453.7ms [  INFO ] cleaning up resources for output tensors
+  1455.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1494.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1492.2ms [  INFO ] cleaning up resources for input tensors
+  1492.3ms [  INFO ] cleaning up resources for output tensors
+  1494.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1532.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1530.7ms [  INFO ] cleaning up resources for input tensors
+  1530.7ms [  INFO ] cleaning up resources for output tensors
+  1532.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1582.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1580.7ms [  INFO ] cleaning up resources for input tensors
+  1580.7ms [  INFO ] cleaning up resources for output tensors
+  1582.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1624.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1622.6ms [  INFO ] cleaning up resources for input tensors
+  1622.6ms [  INFO ] cleaning up resources for output tensors
+  1624.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1662.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1661.2ms [  INFO ] cleaning up resources for input tensors
+  1661.2ms [  INFO ] cleaning up resources for output tensors
+  1663.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1701.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1699.5ms [  INFO ] cleaning up resources for input tensors
+  1699.5ms [  INFO ] cleaning up resources for output tensors
+  1701.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1739.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1738.1ms [  INFO ] cleaning up resources for input tensors
+  1738.1ms [  INFO ] cleaning up resources for output tensors
+  1740.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1778.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1776.3ms [  INFO ] cleaning up resources for input tensors
+  1776.3ms [  INFO ] cleaning up resources for output tensors
+  1778.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1816.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1814.4ms [  INFO ] cleaning up resources for input tensors
+  1814.4ms [  INFO ] cleaning up resources for output tensors
+  1816.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1854.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1852.8ms [  INFO ] cleaning up resources for input tensors
+  1852.8ms [  INFO ] cleaning up resources for output tensors
+  1854.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1892.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1891.0ms [  INFO ] cleaning up resources for input tensors
+  1891.0ms [  INFO ] cleaning up resources for output tensors
+  1893.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1931.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1929.6ms [  INFO ] cleaning up resources for input tensors
+  1929.6ms [  INFO ] cleaning up resources for output tensors
+  1931.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  1969.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  1968.2ms [  INFO ] cleaning up resources for input tensors
+  1968.2ms [  INFO ] cleaning up resources for output tensors
+  1970.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2008.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2006.5ms [  INFO ] cleaning up resources for input tensors
+  2006.5ms [  INFO ] cleaning up resources for output tensors
+  2008.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2046.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2044.8ms [  INFO ] cleaning up resources for input tensors
+  2044.8ms [  INFO ] cleaning up resources for output tensors
+  2046.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2084.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2083.2ms [  INFO ] cleaning up resources for input tensors
+  2083.2ms [  INFO ] cleaning up resources for output tensors
+  2085.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2123.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2121.6ms [  INFO ] cleaning up resources for input tensors
+  2121.6ms [  INFO ] cleaning up resources for output tensors
+  2123.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2161.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2159.9ms [  INFO ] cleaning up resources for input tensors
+  2159.9ms [  INFO ] cleaning up resources for output tensors
+  2161.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2200.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2198.6ms [  INFO ] cleaning up resources for input tensors
+  2198.6ms [  INFO ] cleaning up resources for output tensors
+  2200.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2243.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2241.3ms [  INFO ] cleaning up resources for input tensors
+  2241.3ms [  INFO ] cleaning up resources for output tensors
+  2243.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2295.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2293.8ms [  INFO ] cleaning up resources for input tensors
+  2293.8ms [  INFO ] cleaning up resources for output tensors
+  2295.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2349.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2348.0ms [  INFO ] cleaning up resources for input tensors
+  2348.0ms [  INFO ] cleaning up resources for output tensors
+  2350.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2401.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2400.1ms [  INFO ] cleaning up resources for input tensors
+  2400.1ms [  INFO ] cleaning up resources for output tensors
+  2402.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2436.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2434.5ms [  INFO ] cleaning up resources for input tensors
+  2434.6ms [  INFO ] cleaning up resources for output tensors
+  2436.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2474.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2473.1ms [  INFO ] cleaning up resources for input tensors
+  2473.1ms [  INFO ] cleaning up resources for output tensors
+  2475.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2526.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2524.6ms [  INFO ] cleaning up resources for input tensors
+  2524.6ms [  INFO ] cleaning up resources for output tensors
+  2526.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2571.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2569.3ms [  INFO ] cleaning up resources for input tensors
+  2569.3ms [  INFO ] cleaning up resources for output tensors
+  2571.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2629.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2627.3ms [  INFO ] cleaning up resources for input tensors
+  2627.3ms [  INFO ] cleaning up resources for output tensors
+  2629.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2706.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2704.8ms [  INFO ] cleaning up resources for input tensors
+  2704.8ms [  INFO ] cleaning up resources for output tensors
+  2706.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2775.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2774.1ms [  INFO ] cleaning up resources for input tensors
+  2774.1ms [  INFO ] cleaning up resources for output tensors
+  2776.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2839.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2838.0ms [  INFO ] cleaning up resources for input tensors
+  2838.0ms [  INFO ] cleaning up resources for output tensors
+  2840.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2934.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2933.2ms [  INFO ] cleaning up resources for input tensors
+  2933.2ms [  INFO ] cleaning up resources for output tensors
+  2935.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  2991.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  2990.2ms [  INFO ] cleaning up resources for input tensors
+  2990.2ms [  INFO ] cleaning up resources for output tensors
+  2992.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3053.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3051.8ms [  INFO ] cleaning up resources for input tensors
+  3051.8ms [  INFO ] cleaning up resources for output tensors
+  3053.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3127.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3126.1ms [  INFO ] cleaning up resources for input tensors
+  3126.2ms [  INFO ] cleaning up resources for output tensors
+  3128.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3203.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3201.4ms [  INFO ] cleaning up resources for input tensors
+  3201.4ms [  INFO ] cleaning up resources for output tensors
+  3203.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3274.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3272.2ms [  INFO ] cleaning up resources for input tensors
+  3272.2ms [  INFO ] cleaning up resources for output tensors
+  3274.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3345.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3343.6ms [  INFO ] cleaning up resources for input tensors
+  3343.6ms [  INFO ] cleaning up resources for output tensors
+  3345.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3406.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3404.9ms [  INFO ] cleaning up resources for input tensors
+  3404.9ms [  INFO ] cleaning up resources for output tensors
+  3406.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3494.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3492.8ms [  INFO ] cleaning up resources for input tensors
+  3492.8ms [  INFO ] cleaning up resources for output tensors
+  3495.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3544.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3542.8ms [  INFO ] cleaning up resources for input tensors
+  3542.8ms [  INFO ] cleaning up resources for output tensors
+  3544.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3589.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3587.7ms [  INFO ] cleaning up resources for input tensors
+  3587.7ms [  INFO ] cleaning up resources for output tensors
+  3589.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3617.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3615.2ms [  INFO ] cleaning up resources for input tensors
+  3615.2ms [  INFO ] cleaning up resources for output tensors
+  3617.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3656.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3654.3ms [  INFO ] cleaning up resources for input tensors
+  3654.3ms [  INFO ] cleaning up resources for output tensors
+  3656.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3695.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3693.8ms [  INFO ] cleaning up resources for input tensors
+  3693.8ms [  INFO ] cleaning up resources for output tensors
+  3695.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3734.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3732.7ms [  INFO ] cleaning up resources for input tensors
+  3732.7ms [  INFO ] cleaning up resources for output tensors
+  3734.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3773.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3771.8ms [  INFO ] cleaning up resources for input tensors
+  3771.8ms [  INFO ] cleaning up resources for output tensors
+  3773.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3812.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3810.5ms [  INFO ] cleaning up resources for input tensors
+  3810.5ms [  INFO ] cleaning up resources for output tensors
+  3812.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3850.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3849.1ms [  INFO ] cleaning up resources for input tensors
+  3849.1ms [  INFO ] cleaning up resources for output tensors
+  3851.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3889.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3888.2ms [  INFO ] cleaning up resources for input tensors
+  3888.2ms [  INFO ] cleaning up resources for output tensors
+  3890.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3931.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3929.5ms [  INFO ] cleaning up resources for input tensors
+  3929.5ms [  INFO ] cleaning up resources for output tensors
+  3931.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  3960.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3959.1ms [  INFO ] cleaning up resources for input tensors
+  3959.1ms [  INFO ] cleaning up resources for output tensors
+  3961.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4000.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  3998.3ms [  INFO ] cleaning up resources for input tensors
+  3998.3ms [  INFO ] cleaning up resources for output tensors
+  4000.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4041.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4040.1ms [  INFO ] cleaning up resources for input tensors
+  4040.1ms [  INFO ] cleaning up resources for output tensors
+  4042.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4079.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4077.3ms [  INFO ] cleaning up resources for input tensors
+  4077.3ms [  INFO ] cleaning up resources for output tensors
+  4079.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4117.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4116.0ms [  INFO ] cleaning up resources for input tensors
+  4116.1ms [  INFO ] cleaning up resources for output tensors
+  4118.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4156.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4154.7ms [  INFO ] cleaning up resources for input tensors
+  4154.7ms [  INFO ] cleaning up resources for output tensors
+  4156.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4195.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4193.3ms [  INFO ] cleaning up resources for input tensors
+  4193.3ms [  INFO ] cleaning up resources for output tensors
+  4195.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4240.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4238.5ms [  INFO ] cleaning up resources for input tensors
+  4238.5ms [  INFO ] cleaning up resources for output tensors
+  4240.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4276.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4274.5ms [  INFO ] cleaning up resources for input tensors
+  4274.5ms [  INFO ] cleaning up resources for output tensors
+  4276.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4314.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4313.0ms [  INFO ] cleaning up resources for input tensors
+  4313.0ms [  INFO ] cleaning up resources for output tensors
+  4315.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4352.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4350.7ms [  INFO ] cleaning up resources for input tensors
+  4350.7ms [  INFO ] cleaning up resources for output tensors
+  4352.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4396.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4394.6ms [  INFO ] cleaning up resources for input tensors
+  4394.6ms [  INFO ] cleaning up resources for output tensors
+  4396.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4440.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4438.7ms [  INFO ] cleaning up resources for input tensors
+  4438.7ms [  INFO ] cleaning up resources for output tensors
+  4440.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4485.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4483.3ms [  INFO ] cleaning up resources for input tensors
+  4483.3ms [  INFO ] cleaning up resources for output tensors
+  4485.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4528.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4527.1ms [  INFO ] cleaning up resources for input tensors
+  4527.1ms [  INFO ] cleaning up resources for output tensors
+  4529.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4572.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4571.0ms [  INFO ] cleaning up resources for input tensors
+  4571.0ms [  INFO ] cleaning up resources for output tensors
+  4572.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4617.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4615.5ms [  INFO ] cleaning up resources for input tensors
+  4615.5ms [  INFO ] cleaning up resources for output tensors
+  4617.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4660.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4659.1ms [  INFO ] cleaning up resources for input tensors
+  4659.1ms [  INFO ] cleaning up resources for output tensors
+  4661.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4705.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4703.3ms [  INFO ] cleaning up resources for input tensors
+  4703.3ms [  INFO ] cleaning up resources for output tensors
+  4705.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4749.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4747.7ms [  INFO ] cleaning up resources for input tensors
+  4747.7ms [  INFO ] cleaning up resources for output tensors
+  4749.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4792.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4790.7ms [  INFO ] cleaning up resources for input tensors
+  4790.7ms [  INFO ] cleaning up resources for output tensors
+  4792.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4836.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4835.1ms [  INFO ] cleaning up resources for input tensors
+  4835.1ms [  INFO ] cleaning up resources for output tensors
+  4837.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4880.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4878.9ms [  INFO ] cleaning up resources for input tensors
+  4878.9ms [  INFO ] cleaning up resources for output tensors
+  4880.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4924.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4923.1ms [  INFO ] cleaning up resources for input tensors
+  4923.1ms [  INFO ] cleaning up resources for output tensors
+  4925.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  4968.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  4966.9ms [  INFO ] cleaning up resources for input tensors
+  4966.9ms [  INFO ] cleaning up resources for output tensors
+  4968.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5013.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5011.4ms [  INFO ] cleaning up resources for input tensors
+  5011.4ms [  INFO ] cleaning up resources for output tensors
+  5013.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5057.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5055.4ms [  INFO ] cleaning up resources for input tensors
+  5055.4ms [  INFO ] cleaning up resources for output tensors
+  5057.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5101.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5099.2ms [  INFO ] cleaning up resources for input tensors
+  5099.2ms [  INFO ] cleaning up resources for output tensors
+  5101.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5145.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5143.7ms [  INFO ] cleaning up resources for input tensors
+  5143.7ms [  INFO ] cleaning up resources for output tensors
+  5145.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5189.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5187.5ms [  INFO ] cleaning up resources for input tensors
+  5187.5ms [  INFO ] cleaning up resources for output tensors
+  5189.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5233.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5231.4ms [  INFO ] cleaning up resources for input tensors
+  5231.4ms [  INFO ] cleaning up resources for output tensors
+  5233.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5276.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5275.2ms [  INFO ] cleaning up resources for input tensors
+  5275.2ms [  INFO ] cleaning up resources for output tensors
+  5277.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5321.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5319.3ms [  INFO ] cleaning up resources for input tensors
+  5319.3ms [  INFO ] cleaning up resources for output tensors
+  5321.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5365.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5363.4ms [  INFO ] cleaning up resources for input tensors
+  5363.4ms [  INFO ] cleaning up resources for output tensors
+  5365.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5408.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5407.1ms [  INFO ] cleaning up resources for input tensors
+  5407.1ms [  INFO ] cleaning up resources for output tensors
+  5409.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5464.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5462.7ms [  INFO ] cleaning up resources for input tensors
+  5462.7ms [  INFO ] cleaning up resources for output tensors
+  5464.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5500.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5498.7ms [  INFO ] cleaning up resources for input tensors
+  5498.7ms [  INFO ] cleaning up resources for output tensors
+  5500.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5543.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5541.2ms [  INFO ] cleaning up resources for input tensors
+  5541.2ms [  INFO ] cleaning up resources for output tensors
+  5543.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5585.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5584.1ms [  INFO ] cleaning up resources for input tensors
+  5584.1ms [  INFO ] cleaning up resources for output tensors
+  5586.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5630.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5628.3ms [  INFO ] cleaning up resources for input tensors
+  5628.3ms [  INFO ] cleaning up resources for output tensors
+  5630.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5674.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5672.9ms [  INFO ] cleaning up resources for input tensors
+  5672.9ms [  INFO ] cleaning up resources for output tensors
+  5674.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5719.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5717.5ms [  INFO ] cleaning up resources for input tensors
+  5717.5ms [  INFO ] cleaning up resources for output tensors
+  5719.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5763.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5761.9ms [  INFO ] cleaning up resources for input tensors
+  5761.9ms [  INFO ] cleaning up resources for output tensors
+  5763.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5808.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5806.3ms [  INFO ] cleaning up resources for input tensors
+  5806.3ms [  INFO ] cleaning up resources for output tensors
+  5808.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5852.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5850.6ms [  INFO ] cleaning up resources for input tensors
+  5850.6ms [  INFO ] cleaning up resources for output tensors
+  5852.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5896.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5895.0ms [  INFO ] cleaning up resources for input tensors
+  5895.0ms [  INFO ] cleaning up resources for output tensors
+  5896.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5941.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5939.7ms [  INFO ] cleaning up resources for input tensors
+  5939.7ms [  INFO ] cleaning up resources for output tensors
+  5941.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  5986.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  5984.4ms [  INFO ] cleaning up resources for input tensors
+  5984.4ms [  INFO ] cleaning up resources for output tensors
+  5986.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6030.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6028.7ms [  INFO ] cleaning up resources for input tensors
+  6028.7ms [  INFO ] cleaning up resources for output tensors
+  6030.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6075.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6073.5ms [  INFO ] cleaning up resources for input tensors
+  6073.5ms [  INFO ] cleaning up resources for output tensors
+  6075.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6119.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6118.0ms [  INFO ] cleaning up resources for input tensors
+  6118.0ms [  INFO ] cleaning up resources for output tensors
+  6119.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6164.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6162.5ms [  INFO ] cleaning up resources for input tensors
+  6162.5ms [  INFO ] cleaning up resources for output tensors
+  6164.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6208.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6206.8ms [  INFO ] cleaning up resources for input tensors
+  6206.8ms [  INFO ] cleaning up resources for output tensors
+  6208.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6253.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6251.3ms [  INFO ] cleaning up resources for input tensors
+  6251.3ms [  INFO ] cleaning up resources for output tensors
+  6253.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6297.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6295.4ms [  INFO ] cleaning up resources for input tensors
+  6295.4ms [  INFO ] cleaning up resources for output tensors
+  6297.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6342.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6340.3ms [  INFO ] cleaning up resources for input tensors
+  6340.3ms [  INFO ] cleaning up resources for output tensors
+  6342.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6386.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6384.8ms [  INFO ] cleaning up resources for input tensors
+  6384.8ms [  INFO ] cleaning up resources for output tensors
+  6386.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6431.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6429.5ms [  INFO ] cleaning up resources for input tensors
+  6429.5ms [  INFO ] cleaning up resources for output tensors
+  6431.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6475.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6473.5ms [  INFO ] cleaning up resources for input tensors
+  6473.5ms [  INFO ] cleaning up resources for output tensors
+  6475.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6519.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6518.0ms [  INFO ] cleaning up resources for input tensors
+  6518.0ms [  INFO ] cleaning up resources for output tensors
+  6519.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6561.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6560.1ms [  INFO ] cleaning up resources for input tensors
+  6560.1ms [  INFO ] cleaning up resources for output tensors
+  6562.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6603.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6602.1ms [  INFO ] cleaning up resources for input tensors
+  6602.1ms [  INFO ] cleaning up resources for output tensors
+  6604.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6647.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6645.7ms [  INFO ] cleaning up resources for input tensors
+  6645.8ms [  INFO ] cleaning up resources for output tensors
+  6647.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6690.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6688.6ms [  INFO ] cleaning up resources for input tensors
+  6688.6ms [  INFO ] cleaning up resources for output tensors
+  6690.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6732.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6730.8ms [  INFO ] cleaning up resources for input tensors
+  6730.8ms [  INFO ] cleaning up resources for output tensors
+  6732.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6776.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6774.6ms [  INFO ] cleaning up resources for input tensors
+  6774.6ms [  INFO ] cleaning up resources for output tensors
+  6776.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6821.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6819.9ms [  INFO ] cleaning up resources for input tensors
+  6819.9ms [  INFO ] cleaning up resources for output tensors
+  6821.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6866.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6864.4ms [  INFO ] cleaning up resources for input tensors
+  6864.4ms [  INFO ] cleaning up resources for output tensors
+  6866.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6910.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6908.7ms [  INFO ] cleaning up resources for input tensors
+  6908.7ms [  INFO ] cleaning up resources for output tensors
+  6910.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6955.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6953.5ms [  INFO ] cleaning up resources for input tensors
+  6953.5ms [  INFO ] cleaning up resources for output tensors
+  6955.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  6999.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  6998.0ms [  INFO ] cleaning up resources for input tensors
+  6998.0ms [  INFO ] cleaning up resources for output tensors
+  6999.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7044.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7042.6ms [  INFO ] cleaning up resources for input tensors
+  7042.6ms [  INFO ] cleaning up resources for output tensors
+  7044.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7089.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7087.4ms [  INFO ] cleaning up resources for input tensors
+  7087.4ms [  INFO ] cleaning up resources for output tensors
+  7089.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7133.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7132.0ms [  INFO ] cleaning up resources for input tensors
+  7132.0ms [  INFO ] cleaning up resources for output tensors
+  7133.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7178.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7176.4ms [  INFO ] cleaning up resources for input tensors
+  7176.4ms [  INFO ] cleaning up resources for output tensors
+  7178.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7222.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7220.7ms [  INFO ] cleaning up resources for input tensors
+  7220.7ms [  INFO ] cleaning up resources for output tensors
+  7222.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7266.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7265.2ms [  INFO ] cleaning up resources for input tensors
+  7265.2ms [  INFO ] cleaning up resources for output tensors
+  7267.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7311.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7309.9ms [  INFO ] cleaning up resources for input tensors
+  7309.9ms [  INFO ] cleaning up resources for output tensors
+  7311.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7355.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7353.9ms [  INFO ] cleaning up resources for input tensors
+  7353.9ms [  INFO ] cleaning up resources for output tensors
+  7355.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7400.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7398.4ms [  INFO ] cleaning up resources for input tensors
+  7398.4ms [  INFO ] cleaning up resources for output tensors
+  7400.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7444.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7442.6ms [  INFO ] cleaning up resources for input tensors
+  7442.6ms [  INFO ] cleaning up resources for output tensors
+  7444.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7488.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7487.0ms [  INFO ] cleaning up resources for input tensors
+  7487.0ms [  INFO ] cleaning up resources for output tensors
+  7488.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7533.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7531.4ms [  INFO ] cleaning up resources for input tensors
+  7531.4ms [  INFO ] cleaning up resources for output tensors
+  7533.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7577.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7575.8ms [  INFO ] cleaning up resources for input tensors
+  7575.8ms [  INFO ] cleaning up resources for output tensors
+  7577.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7621.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7620.1ms [  INFO ] cleaning up resources for input tensors
+  7620.1ms [  INFO ] cleaning up resources for output tensors
+  7622.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7666.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7664.2ms [  INFO ] cleaning up resources for input tensors
+  7664.2ms [  INFO ] cleaning up resources for output tensors
+  7666.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7710.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7708.9ms [  INFO ] cleaning up resources for input tensors
+  7708.9ms [  INFO ] cleaning up resources for output tensors
+  7710.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7755.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7753.5ms [  INFO ] cleaning up resources for input tensors
+  7753.5ms [  INFO ] cleaning up resources for output tensors
+  7755.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7799.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7797.8ms [  INFO ] cleaning up resources for input tensors
+  7797.8ms [  INFO ] cleaning up resources for output tensors
+  7799.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7843.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7842.2ms [  INFO ] cleaning up resources for input tensors
+  7842.2ms [  INFO ] cleaning up resources for output tensors
+  7844.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7889.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7888.0ms [  INFO ] cleaning up resources for input tensors
+  7888.1ms [  INFO ] cleaning up resources for output tensors
+  7889.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7931.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7929.7ms [  INFO ] cleaning up resources for input tensors
+  7929.7ms [  INFO ] cleaning up resources for output tensors
+  7931.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  7973.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  7972.2ms [  INFO ] cleaning up resources for input tensors
+  7972.2ms [  INFO ] cleaning up resources for output tensors
+  7974.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8018.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8016.3ms [  INFO ] cleaning up resources for input tensors
+  8016.3ms [  INFO ] cleaning up resources for output tensors
+  8018.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8062.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8061.0ms [  INFO ] cleaning up resources for input tensors
+  8061.0ms [  INFO ] cleaning up resources for output tensors
+  8062.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8107.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8105.7ms [  INFO ] cleaning up resources for input tensors
+  8105.7ms [  INFO ] cleaning up resources for output tensors
+  8107.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8151.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8150.0ms [  INFO ] cleaning up resources for input tensors
+  8150.0ms [  INFO ] cleaning up resources for output tensors
+  8151.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8196.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8194.6ms [  INFO ] cleaning up resources for input tensors
+  8194.6ms [  INFO ] cleaning up resources for output tensors
+  8196.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8240.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8238.7ms [  INFO ] cleaning up resources for input tensors
+  8238.7ms [  INFO ] cleaning up resources for output tensors
+  8240.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8284.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8283.1ms [  INFO ] cleaning up resources for input tensors
+  8283.1ms [  INFO ] cleaning up resources for output tensors
+  8285.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8329.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8327.4ms [  INFO ] cleaning up resources for input tensors
+  8327.4ms [  INFO ] cleaning up resources for output tensors
+  8329.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8373.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8371.8ms [  INFO ] cleaning up resources for input tensors
+  8371.8ms [  INFO ] cleaning up resources for output tensors
+  8373.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8417.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8415.8ms [  INFO ] cleaning up resources for input tensors
+  8415.8ms [  INFO ] cleaning up resources for output tensors
+  8417.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8461.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8459.9ms [  INFO ] cleaning up resources for input tensors
+  8459.9ms [  INFO ] cleaning up resources for output tensors
+  8461.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8505.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8504.0ms [  INFO ] cleaning up resources for input tensors
+  8504.0ms [  INFO ] cleaning up resources for output tensors
+  8505.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8549.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8548.0ms [  INFO ] cleaning up resources for input tensors
+  8548.0ms [  INFO ] cleaning up resources for output tensors
+  8549.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8593.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8592.0ms [  INFO ] cleaning up resources for input tensors
+  8592.0ms [  INFO ] cleaning up resources for output tensors
+  8593.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8643.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8641.8ms [  INFO ] cleaning up resources for input tensors
+  8641.8ms [  INFO ] cleaning up resources for output tensors
+  8643.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8687.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8685.5ms [  INFO ] cleaning up resources for input tensors
+  8685.5ms [  INFO ] cleaning up resources for output tensors
+  8687.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8732.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8730.9ms [  INFO ] cleaning up resources for input tensors
+  8730.9ms [  INFO ] cleaning up resources for output tensors
+  8732.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8777.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8776.2ms [  INFO ] cleaning up resources for input tensors
+  8776.2ms [  INFO ] cleaning up resources for output tensors
+  8778.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8823.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8821.4ms [  INFO ] cleaning up resources for input tensors
+  8821.4ms [  INFO ] cleaning up resources for output tensors
+  8823.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8868.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8866.9ms [  INFO ] cleaning up resources for input tensors
+  8866.9ms [  INFO ] cleaning up resources for output tensors
+  8868.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8914.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8912.2ms [  INFO ] cleaning up resources for input tensors
+  8912.2ms [  INFO ] cleaning up resources for output tensors
+  8914.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  8959.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  8957.4ms [  INFO ] cleaning up resources for input tensors
+  8957.4ms [  INFO ] cleaning up resources for output tensors
+  8959.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9004.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9002.6ms [  INFO ] cleaning up resources for input tensors
+  9002.6ms [  INFO ] cleaning up resources for output tensors
+  9004.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9049.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9047.7ms [  INFO ] cleaning up resources for input tensors
+  9047.7ms [  INFO ] cleaning up resources for output tensors
+  9049.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9094.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9093.0ms [  INFO ] cleaning up resources for input tensors
+  9093.1ms [  INFO ] cleaning up resources for output tensors
+  9095.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9139.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9138.1ms [  INFO ] cleaning up resources for input tensors
+  9138.1ms [  INFO ] cleaning up resources for output tensors
+  9140.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9185.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9183.7ms [  INFO ] cleaning up resources for input tensors
+  9183.7ms [  INFO ] cleaning up resources for output tensors
+  9185.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9230.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9228.8ms [  INFO ] cleaning up resources for input tensors
+  9228.8ms [  INFO ] cleaning up resources for output tensors
+  9230.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9275.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9274.0ms [  INFO ] cleaning up resources for input tensors
+  9274.0ms [  INFO ] cleaning up resources for output tensors
+  9276.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9321.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9319.6ms [  INFO ] cleaning up resources for input tensors
+  9319.6ms [  INFO ] cleaning up resources for output tensors
+  9321.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9366.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9364.6ms [  INFO ] cleaning up resources for input tensors
+  9364.6ms [  INFO ] cleaning up resources for output tensors
+  9366.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9411.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9410.2ms [  INFO ] cleaning up resources for input tensors
+  9410.2ms [  INFO ] cleaning up resources for output tensors
+  9412.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9460.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9458.4ms [  INFO ] cleaning up resources for input tensors
+  9458.4ms [  INFO ] cleaning up resources for output tensors
+  9460.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9504.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9503.0ms [  INFO ] cleaning up resources for input tensors
+  9503.0ms [  INFO ] cleaning up resources for output tensors
+  9504.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9549.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9547.3ms [  INFO ] cleaning up resources for input tensors
+  9547.3ms [  INFO ] cleaning up resources for output tensors
+  9549.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9593.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9591.3ms [  INFO ] cleaning up resources for input tensors
+  9591.3ms [  INFO ] cleaning up resources for output tensors
+  9593.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9651.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9649.2ms [  INFO ] cleaning up resources for input tensors
+  9649.2ms [  INFO ] cleaning up resources for output tensors
+  9651.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9695.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9693.2ms [  INFO ] cleaning up resources for input tensors
+  9693.2ms [  INFO ] cleaning up resources for output tensors
+  9695.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9739.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9737.5ms [  INFO ] cleaning up resources for input tensors
+  9737.5ms [  INFO ] cleaning up resources for output tensors
+  9739.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9783.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9781.7ms [  INFO ] cleaning up resources for input tensors
+  9781.7ms [  INFO ] cleaning up resources for output tensors
+  9783.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9827.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9825.6ms [  INFO ] cleaning up resources for input tensors
+  9825.6ms [  INFO ] cleaning up resources for output tensors
+  9827.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9871.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9869.7ms [  INFO ] cleaning up resources for input tensors
+  9869.7ms [  INFO ] cleaning up resources for output tensors
+  9871.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9915.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9914.0ms [  INFO ] cleaning up resources for input tensors
+  9914.0ms [  INFO ] cleaning up resources for output tensors
+  9915.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+  9959.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+  9958.2ms [  INFO ] cleaning up resources for input tensors
+  9958.2ms [  INFO ] cleaning up resources for output tensors
+  9960.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10004.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10002.4ms [  INFO ] cleaning up resources for input tensors
+ 10002.4ms [  INFO ] cleaning up resources for output tensors
+ 10004.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10048.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10046.6ms [  INFO ] cleaning up resources for input tensors
+ 10046.6ms [  INFO ] cleaning up resources for output tensors
+ 10048.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10092.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10090.6ms [  INFO ] cleaning up resources for input tensors
+ 10090.6ms [  INFO ] cleaning up resources for output tensors
+ 10092.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10136.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10134.7ms [  INFO ] cleaning up resources for input tensors
+ 10134.7ms [  INFO ] cleaning up resources for output tensors
+ 10136.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10180.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10178.7ms [  INFO ] cleaning up resources for input tensors
+ 10178.7ms [  INFO ] cleaning up resources for output tensors
+ 10180.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10224.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10222.8ms [  INFO ] cleaning up resources for input tensors
+ 10222.8ms [  INFO ] cleaning up resources for output tensors
+ 10224.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10269.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10267.3ms [  INFO ] cleaning up resources for input tensors
+ 10267.3ms [  INFO ] cleaning up resources for output tensors
+ 10269.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10314.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10312.3ms [  INFO ] cleaning up resources for input tensors
+ 10312.3ms [  INFO ] cleaning up resources for output tensors
+ 10314.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10358.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10356.7ms [  INFO ] cleaning up resources for input tensors
+ 10356.7ms [  INFO ] cleaning up resources for output tensors
+ 10358.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10402.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10400.9ms [  INFO ] cleaning up resources for input tensors
+ 10400.9ms [  INFO ] cleaning up resources for output tensors
+ 10402.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10446.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10445.0ms [  INFO ] cleaning up resources for input tensors
+ 10445.0ms [  INFO ] cleaning up resources for output tensors
+ 10446.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10490.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10488.9ms [  INFO ] cleaning up resources for input tensors
+ 10488.9ms [  INFO ] cleaning up resources for output tensors
+ 10490.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10535.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10533.2ms [  INFO ] cleaning up resources for input tensors
+ 10533.2ms [  INFO ] cleaning up resources for output tensors
+ 10535.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10578.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10577.1ms [  INFO ] cleaning up resources for input tensors
+ 10577.1ms [  INFO ] cleaning up resources for output tensors
+ 10579.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10623.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10621.4ms [  INFO ] cleaning up resources for input tensors
+ 10621.4ms [  INFO ] cleaning up resources for output tensors
+ 10623.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10667.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10666.0ms [  INFO ] cleaning up resources for input tensors
+ 10666.0ms [  INFO ] cleaning up resources for output tensors
+ 10667.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10711.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10710.0ms [  INFO ] cleaning up resources for input tensors
+ 10710.0ms [  INFO ] cleaning up resources for output tensors
+ 10711.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10755.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10754.1ms [  INFO ] cleaning up resources for input tensors
+ 10754.1ms [  INFO ] cleaning up resources for output tensors
+ 10756.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10799.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10798.0ms [  INFO ] cleaning up resources for input tensors
+ 10798.0ms [  INFO ] cleaning up resources for output tensors
+ 10799.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10843.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10842.0ms [  INFO ] cleaning up resources for input tensors
+ 10842.0ms [  INFO ] cleaning up resources for output tensors
+ 10843.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10887.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10886.0ms [  INFO ] cleaning up resources for input tensors
+ 10886.0ms [  INFO ] cleaning up resources for output tensors
+ 10888.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10932.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10930.4ms [  INFO ] cleaning up resources for input tensors
+ 10930.4ms [  INFO ] cleaning up resources for output tensors
+ 10932.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 10976.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 10974.6ms [  INFO ] cleaning up resources for input tensors
+ 10974.6ms [  INFO ] cleaning up resources for output tensors
+ 10976.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11020.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11019.0ms [  INFO ] cleaning up resources for input tensors
+ 11019.0ms [  INFO ] cleaning up resources for output tensors
+ 11020.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11064.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11062.8ms [  INFO ] cleaning up resources for input tensors
+ 11062.8ms [  INFO ] cleaning up resources for output tensors
+ 11064.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11108.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11106.6ms [  INFO ] cleaning up resources for input tensors
+ 11106.6ms [  INFO ] cleaning up resources for output tensors
+ 11108.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11151.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11150.2ms [  INFO ] cleaning up resources for input tensors
+ 11150.2ms [  INFO ] cleaning up resources for output tensors
+ 11152.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11195.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11193.6ms [  INFO ] cleaning up resources for input tensors
+ 11193.6ms [  INFO ] cleaning up resources for output tensors
+ 11195.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11238.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11237.2ms [  INFO ] cleaning up resources for input tensors
+ 11237.2ms [  INFO ] cleaning up resources for output tensors
+ 11239.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11282.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11281.0ms [  INFO ] cleaning up resources for input tensors
+ 11281.0ms [  INFO ] cleaning up resources for output tensors
+ 11282.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11326.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11324.6ms [  INFO ] cleaning up resources for input tensors
+ 11324.6ms [  INFO ] cleaning up resources for output tensors
+ 11326.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11370.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11368.7ms [  INFO ] cleaning up resources for input tensors
+ 11368.7ms [  INFO ] cleaning up resources for output tensors
+ 11370.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11414.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11412.5ms [  INFO ] cleaning up resources for input tensors
+ 11412.5ms [  INFO ] cleaning up resources for output tensors
+ 11414.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11457.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11456.2ms [  INFO ] cleaning up resources for input tensors
+ 11456.2ms [  INFO ] cleaning up resources for output tensors
+ 11458.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11508.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11506.3ms [  INFO ] cleaning up resources for input tensors
+ 11506.3ms [  INFO ] cleaning up resources for output tensors
+ 11508.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11558.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11557.0ms [  INFO ] cleaning up resources for input tensors
+ 11557.0ms [  INFO ] cleaning up resources for output tensors
+ 11558.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11610.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11608.5ms [  INFO ] cleaning up resources for input tensors
+ 11608.6ms [  INFO ] cleaning up resources for output tensors
+ 11610.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11660.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11659.1ms [  INFO ] cleaning up resources for input tensors
+ 11659.1ms [  INFO ] cleaning up resources for output tensors
+ 11661.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11711.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11709.9ms [  INFO ] cleaning up resources for input tensors
+ 11709.9ms [  INFO ] cleaning up resources for output tensors
+ 11711.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11762.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11760.3ms [  INFO ] cleaning up resources for input tensors
+ 11760.3ms [  INFO ] cleaning up resources for output tensors
+ 11762.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11812.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11810.5ms [  INFO ] cleaning up resources for input tensors
+ 11810.5ms [  INFO ] cleaning up resources for output tensors
+ 11812.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11862.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11861.0ms [  INFO ] cleaning up resources for input tensors
+ 11861.0ms [  INFO ] cleaning up resources for output tensors
+ 11862.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11907.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11905.7ms [  INFO ] cleaning up resources for input tensors
+ 11905.7ms [  INFO ] cleaning up resources for output tensors
+ 11907.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11952.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11950.7ms [  INFO ] cleaning up resources for input tensors
+ 11950.7ms [  INFO ] cleaning up resources for output tensors
+ 11952.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 11997.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 11995.4ms [  INFO ] cleaning up resources for input tensors
+ 11995.4ms [  INFO ] cleaning up resources for output tensors
+ 11997.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12041.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12040.1ms [  INFO ] cleaning up resources for input tensors
+ 12040.1ms [  INFO ] cleaning up resources for output tensors
+ 12042.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12086.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12084.4ms [  INFO ] cleaning up resources for input tensors
+ 12084.4ms [  INFO ] cleaning up resources for output tensors
+ 12086.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12131.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12129.2ms [  INFO ] cleaning up resources for input tensors
+ 12129.2ms [  INFO ] cleaning up resources for output tensors
+ 12131.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12199.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12197.4ms [  INFO ] cleaning up resources for input tensors
+ 12197.4ms [  INFO ] cleaning up resources for output tensors
+ 12199.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12243.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12241.5ms [  INFO ] cleaning up resources for input tensors
+ 12241.5ms [  INFO ] cleaning up resources for output tensors
+ 12243.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12275.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12273.2ms [  INFO ] cleaning up resources for input tensors
+ 12273.2ms [  INFO ] cleaning up resources for output tensors
+ 12275.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12317.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12316.2ms [  INFO ] cleaning up resources for input tensors
+ 12316.2ms [  INFO ] cleaning up resources for output tensors
+ 12318.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12362.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12360.3ms [  INFO ] cleaning up resources for input tensors
+ 12360.3ms [  INFO ] cleaning up resources for output tensors
+ 12362.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12406.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12404.6ms [  INFO ] cleaning up resources for input tensors
+ 12404.6ms [  INFO ] cleaning up resources for output tensors
+ 12406.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12450.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12448.6ms [  INFO ] cleaning up resources for input tensors
+ 12448.7ms [  INFO ] cleaning up resources for output tensors
+ 12450.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12494.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12493.1ms [  INFO ] cleaning up resources for input tensors
+ 12493.1ms [  INFO ] cleaning up resources for output tensors
+ 12495.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12546.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12544.8ms [  INFO ] cleaning up resources for input tensors
+ 12544.8ms [  INFO ] cleaning up resources for output tensors
+ 12546.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12585.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12583.7ms [  INFO ] cleaning up resources for input tensors
+ 12583.8ms [  INFO ] cleaning up resources for output tensors
+ 12585.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12628.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12626.2ms [  INFO ] cleaning up resources for input tensors
+ 12626.2ms [  INFO ] cleaning up resources for output tensors
+ 12628.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12672.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12670.4ms [  INFO ] cleaning up resources for input tensors
+ 12670.4ms [  INFO ] cleaning up resources for output tensors
+ 12672.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12716.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12714.7ms [  INFO ] cleaning up resources for input tensors
+ 12714.7ms [  INFO ] cleaning up resources for output tensors
+ 12716.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12761.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12760.2ms [  INFO ] cleaning up resources for input tensors
+ 12760.2ms [  INFO ] cleaning up resources for output tensors
+ 12762.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12804.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12802.5ms [  INFO ] cleaning up resources for input tensors
+ 12802.5ms [  INFO ] cleaning up resources for output tensors
+ 12804.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12846.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12844.7ms [  INFO ] cleaning up resources for input tensors
+ 12844.7ms [  INFO ] cleaning up resources for output tensors
+ 12846.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12890.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12888.8ms [  INFO ] cleaning up resources for input tensors
+ 12888.8ms [  INFO ] cleaning up resources for output tensors
+ 12890.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12934.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12932.9ms [  INFO ] cleaning up resources for input tensors
+ 12932.9ms [  INFO ] cleaning up resources for output tensors
+ 12934.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 12978.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 12977.0ms [  INFO ] cleaning up resources for input tensors
+ 12977.0ms [  INFO ] cleaning up resources for output tensors
+ 12978.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13023.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13021.3ms [  INFO ] cleaning up resources for input tensors
+ 13021.3ms [  INFO ] cleaning up resources for output tensors
+ 13023.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13068.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13066.2ms [  INFO ] cleaning up resources for input tensors
+ 13066.2ms [  INFO ] cleaning up resources for output tensors
+ 13068.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13109.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13108.1ms [  INFO ] cleaning up resources for input tensors
+ 13108.1ms [  INFO ] cleaning up resources for output tensors
+ 13110.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13151.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13149.9ms [  INFO ] cleaning up resources for input tensors
+ 13149.9ms [  INFO ] cleaning up resources for output tensors
+ 13151.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13195.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13193.9ms [  INFO ] cleaning up resources for input tensors
+ 13193.9ms [  INFO ] cleaning up resources for output tensors
+ 13195.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13239.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13238.0ms [  INFO ] cleaning up resources for input tensors
+ 13238.0ms [  INFO ] cleaning up resources for output tensors
+ 13239.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13283.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13282.2ms [  INFO ] cleaning up resources for input tensors
+ 13282.2ms [  INFO ] cleaning up resources for output tensors
+ 13284.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13328.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13326.6ms [  INFO ] cleaning up resources for input tensors
+ 13326.6ms [  INFO ] cleaning up resources for output tensors
+ 13328.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13372.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13370.9ms [  INFO ] cleaning up resources for input tensors
+ 13370.9ms [  INFO ] cleaning up resources for output tensors
+ 13372.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13416.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13414.9ms [  INFO ] cleaning up resources for input tensors
+ 13414.9ms [  INFO ] cleaning up resources for output tensors
+ 13416.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13461.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13459.3ms [  INFO ] cleaning up resources for input tensors
+ 13459.3ms [  INFO ] cleaning up resources for output tensors
+ 13461.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13504.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13503.0ms [  INFO ] cleaning up resources for input tensors
+ 13503.0ms [  INFO ] cleaning up resources for output tensors
+ 13504.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13550.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13548.5ms [  INFO ] cleaning up resources for input tensors
+ 13548.5ms [  INFO ] cleaning up resources for output tensors
+ 13550.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13593.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13591.4ms [  INFO ] cleaning up resources for input tensors
+ 13591.4ms [  INFO ] cleaning up resources for output tensors
+ 13593.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13637.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13635.6ms [  INFO ] cleaning up resources for input tensors
+ 13635.6ms [  INFO ] cleaning up resources for output tensors
+ 13637.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13681.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13680.2ms [  INFO ] cleaning up resources for input tensors
+ 13680.2ms [  INFO ] cleaning up resources for output tensors
+ 13682.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13725.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13724.1ms [  INFO ] cleaning up resources for input tensors
+ 13724.1ms [  INFO ] cleaning up resources for output tensors
+ 13726.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13770.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13768.3ms [  INFO ] cleaning up resources for input tensors
+ 13768.3ms [  INFO ] cleaning up resources for output tensors
+ 13770.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13813.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13812.1ms [  INFO ] cleaning up resources for input tensors
+ 13812.1ms [  INFO ] cleaning up resources for output tensors
+ 13814.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13857.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13856.2ms [  INFO ] cleaning up resources for input tensors
+ 13856.2ms [  INFO ] cleaning up resources for output tensors
+ 13858.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13902.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13900.6ms [  INFO ] cleaning up resources for input tensors
+ 13900.6ms [  INFO ] cleaning up resources for output tensors
+ 13902.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13946.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13944.8ms [  INFO ] cleaning up resources for input tensors
+ 13944.9ms [  INFO ] cleaning up resources for output tensors
+ 13946.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 13990.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 13989.2ms [  INFO ] cleaning up resources for input tensors
+ 13989.2ms [  INFO ] cleaning up resources for output tensors
+ 13991.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14034.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14033.1ms [  INFO ] cleaning up resources for input tensors
+ 14033.1ms [  INFO ] cleaning up resources for output tensors
+ 14035.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14089.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14087.4ms [  INFO ] cleaning up resources for input tensors
+ 14087.4ms [  INFO ] cleaning up resources for output tensors
+ 14089.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14136.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14135.1ms [  INFO ] cleaning up resources for input tensors
+ 14135.2ms [  INFO ] cleaning up resources for output tensors
+ 14137.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14182.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14180.4ms [  INFO ] cleaning up resources for input tensors
+ 14180.4ms [  INFO ] cleaning up resources for output tensors
+ 14182.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14227.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14225.3ms [  INFO ] cleaning up resources for input tensors
+ 14225.3ms [  INFO ] cleaning up resources for output tensors
+ 14227.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14286.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14284.3ms [  INFO ] cleaning up resources for input tensors
+ 14284.3ms [  INFO ] cleaning up resources for output tensors
+ 14286.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14333.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14332.1ms [  INFO ] cleaning up resources for input tensors
+ 14332.1ms [  INFO ] cleaning up resources for output tensors
+ 14334.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14376.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14374.4ms [  INFO ] cleaning up resources for input tensors
+ 14374.4ms [  INFO ] cleaning up resources for output tensors
+ 14376.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14420.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14418.5ms [  INFO ] cleaning up resources for input tensors
+ 14418.5ms [  INFO ] cleaning up resources for output tensors
+ 14420.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14464.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14462.8ms [  INFO ] cleaning up resources for input tensors
+ 14462.8ms [  INFO ] cleaning up resources for output tensors
+ 14464.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14508.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14507.1ms [  INFO ] cleaning up resources for input tensors
+ 14507.1ms [  INFO ] cleaning up resources for output tensors
+ 14509.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14553.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14551.3ms [  INFO ] cleaning up resources for input tensors
+ 14551.3ms [  INFO ] cleaning up resources for output tensors
+ 14553.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14596.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14595.2ms [  INFO ] cleaning up resources for input tensors
+ 14595.2ms [  INFO ] cleaning up resources for output tensors
+ 14597.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14640.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14639.1ms [  INFO ] cleaning up resources for input tensors
+ 14639.1ms [  INFO ] cleaning up resources for output tensors
+ 14640.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14684.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14683.1ms [  INFO ] cleaning up resources for input tensors
+ 14683.1ms [  INFO ] cleaning up resources for output tensors
+ 14685.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14728.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14727.1ms [  INFO ] cleaning up resources for input tensors
+ 14727.1ms [  INFO ] cleaning up resources for output tensors
+ 14729.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14773.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14771.4ms [  INFO ] cleaning up resources for input tensors
+ 14771.4ms [  INFO ] cleaning up resources for output tensors
+ 14773.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14817.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14815.6ms [  INFO ] cleaning up resources for input tensors
+ 14815.6ms [  INFO ] cleaning up resources for output tensors
+ 14817.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14861.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14860.0ms [  INFO ] cleaning up resources for input tensors
+ 14860.0ms [  INFO ] cleaning up resources for output tensors
+ 14861.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14905.6ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14903.8ms [  INFO ] cleaning up resources for input tensors
+ 14903.8ms [  INFO ] cleaning up resources for output tensors
+ 14905.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14949.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14948.2ms [  INFO ] cleaning up resources for input tensors
+ 14948.2ms [  INFO ] cleaning up resources for output tensors
+ 14950.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 14994.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 14992.4ms [  INFO ] cleaning up resources for input tensors
+ 14992.4ms [  INFO ] cleaning up resources for output tensors
+ 14994.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15038.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15036.4ms [  INFO ] cleaning up resources for input tensors
+ 15036.4ms [  INFO ] cleaning up resources for output tensors
+ 15038.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15082.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15080.4ms [  INFO ] cleaning up resources for input tensors
+ 15080.4ms [  INFO ] cleaning up resources for output tensors
+ 15082.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15136.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15134.3ms [  INFO ] cleaning up resources for input tensors
+ 15134.3ms [  INFO ] cleaning up resources for output tensors
+ 15136.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15172.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15170.4ms [  INFO ] cleaning up resources for input tensors
+ 15170.4ms [  INFO ] cleaning up resources for output tensors
+ 15172.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15214.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15212.3ms [  INFO ] cleaning up resources for input tensors
+ 15212.3ms [  INFO ] cleaning up resources for output tensors
+ 15214.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15256.8ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15255.1ms [  INFO ] cleaning up resources for input tensors
+ 15255.1ms [  INFO ] cleaning up resources for output tensors
+ 15257.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15300.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15298.9ms [  INFO ] cleaning up resources for input tensors
+ 15298.9ms [  INFO ] cleaning up resources for output tensors
+ 15300.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15345.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15343.3ms [  INFO ] cleaning up resources for input tensors
+ 15343.3ms [  INFO ] cleaning up resources for output tensors
+ 15345.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15389.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15387.6ms [  INFO ] cleaning up resources for input tensors
+ 15387.6ms [  INFO ] cleaning up resources for output tensors
+ 15389.5ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15433.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15431.3ms [  INFO ] cleaning up resources for input tensors
+ 15431.4ms [  INFO ] cleaning up resources for output tensors
+ 15433.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15477.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15475.2ms [  INFO ] cleaning up resources for input tensors
+ 15475.2ms [  INFO ] cleaning up resources for output tensors
+ 15477.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15521.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15519.4ms [  INFO ] cleaning up resources for input tensors
+ 15519.4ms [  INFO ] cleaning up resources for output tensors
+ 15521.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15566.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15564.3ms [  INFO ] cleaning up resources for input tensors
+ 15564.3ms [  INFO ] cleaning up resources for output tensors
+ 15566.2ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15609.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15607.5ms [  INFO ] cleaning up resources for input tensors
+ 15607.5ms [  INFO ] cleaning up resources for output tensors
+ 15609.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15653.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15651.5ms [  INFO ] cleaning up resources for input tensors
+ 15651.5ms [  INFO ] cleaning up resources for output tensors
+ 15653.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15696.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15695.0ms [  INFO ] cleaning up resources for input tensors
+ 15695.0ms [  INFO ] cleaning up resources for output tensors
+ 15696.9ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15740[INFO] Generated activations
+[USER_INFO] Successfully saved DLC to $HOME/umetrack_b/int8/encoder_int8_b32.dlc
+[INFO] Saved quantized dlc to: $HOME/umetrack_b/int8/encoder_int8_b32.dlc
+[INFO] DebugLog shutting down.
+.4ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15738.7ms [  INFO ] cleaning up resources for input tensors
+ 15738.7ms [  INFO ] cleaning up resources for output tensors
+ 15740.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15784.3ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15782.5ms [  INFO ] cleaning up resources for input tensors
+ 15782.5ms [  INFO ] cleaning up resources for output tensors
+ 15784.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15828.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15826.4ms [  INFO ] cleaning up resources for input tensors
+ 15826.4ms [  INFO ] cleaning up resources for output tensors
+ 15828.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15872.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15870.5ms [  INFO ] cleaning up resources for input tensors
+ 15870.5ms [  INFO ] cleaning up resources for output tensors
+ 15872.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15916.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15914.7ms [  INFO ] cleaning up resources for input tensors
+ 15914.7ms [  INFO ] cleaning up resources for output tensors
+ 15916.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 15960.7ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 15958.9ms [  INFO ] cleaning up resources for input tensors
+ 15958.9ms [  INFO ] cleaning up resources for output tensors
+ 15960.8ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16004.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16002.8ms [  INFO ] cleaning up resources for input tensors
+ 16002.8ms [  INFO ] cleaning up resources for output tensors
+ 16004.7ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16048.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16046.7ms [  INFO ] cleaning up resources for input tensors
+ 16046.7ms [  INFO ] cleaning up resources for output tensors
+ 16048.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16092.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16090.5ms [  INFO ] cleaning up resources for input tensors
+ 16090.5ms [  INFO ] cleaning up resources for output tensors
+ 16092.4ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16135.9ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16134.1ms [  INFO ] cleaning up resources for input tensors
+ 16134.1ms [  INFO ] cleaning up resources for output tensors
+ 16136.0ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16179.5ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16177.7ms [  INFO ] cleaning up resources for input tensors
+ 16177.7ms [  INFO ] cleaning up resources for output tensors
+ 16179.6ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16223.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16221.4ms [  INFO ] cleaning up resources for input tensors
+ 16221.4ms [  INFO ] cleaning up resources for output tensors
+ 16223.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16267.0ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16265.2ms [  INFO ] cleaning up resources for input tensors
+ 16265.2ms [  INFO ] cleaning up resources for output tensors
+ 16267.1ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16311.1ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16309.4ms [  INFO ] cleaning up resources for input tensors
+ 16309.4ms [  INFO ] cleaning up resources for output tensors
+ 16311.3ms [  INFO ] [QNN_CPU] QnnGraph execute start
+ 16355.2ms [  INFO ] [QNN_CPU] QnnGraph execute end
+ 16353.5ms [  INFO ] cleaning up resources for input tensors
+ 16353.5ms [  INFO ] cleaning up resources for output tensors
+ 16399.8ms [  INFO ] Freeing graphsInfo
+ 16399.8ms [WARNING] Profile Logger with name = defaultKey doesn't exist! Returning nullptr
+ 16401.6ms [  INFO ] [QNN_CPU] QnnContext Free start
+ 16405.4ms [  INFO ] [QNN_CPU] QnnContext Free end
+ 16405.3ms [WARNING] Profile Logger with name = defaultKey doesn't exist!
+ 16407.0ms [  INFO ] [QNN_CPU] QnnBackend Free start
+ 16407.0ms [  INFO ] [QNN_CPU] QnnBackend Free end
