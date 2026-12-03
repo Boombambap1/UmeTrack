@@ -1,0 +1,91 @@
+{
+  "artifact": "encoder_int8_b32.dlc",
+  "purpose": "replacement INT8 encoder candidate for Part A: encoder_int8.dlc + --bias_bitwidth=32 only",
+  "size_bytes": 3850747,
+  "sha256": "c51ee39da1a7d98582f237930777701dc2325e7fd4ae2fb79c2442c1be22862b",
+  "artifact_location": "shared privately (not in git); Part B copies at artifacts/encoder_int8_b32.dlc and ~/umetrack_b/int8/ on the conversion host",
+  "sdk": {
+    "release": "QAIRT/SNPE 2.33.2.250410",
+    "build": "250410134701_117956",
+    "dlc_converter_version": "2.33.2.250410134701_117956"
+  },
+  "source_float_dlc": {
+    "name": "encoder_float.dlc",
+    "sha256": "d0342d35a65f9de43967ffc1d2f6bfb2356e92b80b3dacd35bf57e5bf1572f7e"
+  },
+  "quantize_command": "snpe-dlc-quantize --input_dlc=$HOME/umetrack_b/conversion/encoder_float.dlc --input_list=$HOME/umetrack_b/int8/input_list_abs.txt --output_dlc=$HOME/umetrack_b/int8/encoder_int8_b32.dlc --bias_bitwidth=32",
+  "quantize_help_sha256": "2f7e4eac3d3031553b704577b33c0f52bb2fc601fb574d9d0885372850dfcf3d",
+  "quantize_exit": 0,
+  "logs": {
+    "bias32_quantize_cmd.txt": "3f3b2a8447e4eeb9203f674f4041fe41790eb7d7789f62d09b87e2596f286eba",
+    "bias32_quantize.log": "a019b1e1652e5140c92fe9dda9b5afd78ae6e143d23cce397f4e33e4eff51e85",
+    "bias32_quantize.exit": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+    "bias32_dlc_info.txt": "cde93d3e10f01cc95725cb5fe169e91bc71a27898e347edcadd5f9503cd97940",
+    "location": "results/raw/int8/bias32_host_logs/ (not in git)"
+  },
+  "calibration": {
+    "manifest": {
+      "path": "manifests/calibration.csv",
+      "sha256": "d26e1530103483d9b56c8bd31b95592ec3eed6feb628e3e21b43a7f46a0791e4",
+      "n_crops": 368
+    },
+    "raw_hashes": {
+      "path": "manifests/calibration_raw.sha256",
+      "sha256": "f42d80f5efd69730561c82c817306ea9ec53e0887be83682a8afa334d07893f4",
+      "host_check": "369/369 OK"
+    },
+    "crops_uint8_npy_sha256": "521538d6ebb849c6925aa4c25564950bb4b04d1673a752568ab9d35dd75d3184",
+    "input_list_abs_sha256": "831373a25102fe6e699e736999c2629c03fe4305d418bc1a547aaad41b4dc055",
+    "identical_to_encoder_int8": true
+  },
+  "difference_from_encoder_int8": {
+    "encoder_int8_sha256": "c56fd53866eed2eef2bd5ed7515289d5d55f19f523408da67a809bf7f9cffcff",
+    "only_change": "--bias_bitwidth=32 (quantizer record bias_bitwidth=[32]; all other quantizer settings identical, release defaults)",
+    "biases": "29 x sFxp_32 (was uFxp_8)",
+    "weights": "29 x uFxp_8 per-tensor (unchanged)",
+    "activations": "68 x uFxp_8 (unchanged)",
+    "output_encoding": {
+      "min": -0.631368637085,
+      "max": 2.007959365845,
+      "scale": 0.010350305587,
+      "offset": -61,
+      "encoder_int8_was": {
+        "min": -0.630892693996,
+        "max": 2.006445646286,
+        "scale": 0.010342502967,
+        "offset": -61
+      }
+    }
+  },
+  "io": {
+    "input": {
+      "name": "crops",
+      "dims": [
+        1,
+        96,
+        96,
+        1
+      ],
+      "layout": "NHWC",
+      "type": "uFxp_8",
+      "scale": 0.003921568859,
+      "offset": 0
+    },
+    "output": {
+      "name": "features",
+      "dims": [
+        1,
+        6,
+        6,
+        72
+      ],
+      "layout": "NHWC",
+      "type": "uFxp_8"
+    },
+    "snpe_net_run_output_file": "float32, 10,368 bytes per crop (default ITensor path); transpose NHWC -> NCHW explicitly",
+    "unchanged_from_encoder_int8": true
+  },
+  "model_selection": "between encoder_int8.dlc and encoder_int8_b32.dlc on Part A's training-user holdout only, never dev/smoke/formal (test) crops",
+  "acceptance": "agreed tolerances.dsp_int8_vs_reference and tolerances.dsp_int8_pose (configs/experiment.yaml)",
+  "board_runs": "none yet"
+}
