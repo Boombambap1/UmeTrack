@@ -1,0 +1,1 @@
+snpe-dlc-quantize --input_dlc=$HOME/umetrack_b/conversion/encoder_float.dlc --input_list=$HOME/umetrack_b/int8/input_list_abs.txt --output_dlc=$HOME/umetrack_b/int8/encoder_int8_b32.dlc --bias_bitwidth=32 
