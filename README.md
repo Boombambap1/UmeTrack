@@ -6,7 +6,21 @@ Steven leads the Mac reference and replay and the board CPU and GPU experiments.
 
 ## Evidence and status
 
-Updated December 1, 2026. EB5 CPU validation and timing are complete. Hybrid GPU passed the paired pose criterion and completed encoder timing. The original GPU feature-parity limits were exceeded. The tested DSP INT8 model exceeded its paired pose limit.
+Updated December 2, 2026. The CPU, hybrid GPU and DSP encoder comparison on EB5 tester 1 is complete.
+The paired accuracy comparison uses 100 frames, 335 crops and the same 200 scored hand-frame pairs.
+Timing is measured at batch size one.
+
+| Configuration | Paired MPJPE (mm) | Absolute change (mm) | Median (ms/crop) | p95 (ms/crop) | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Mac CPU reference | 8.961398 | 0 | 3.944 | 4.147 | Reference |
+| EB5 CPU | 8.961397 | 7.375e-07 | 25.445 | 46.850 | Passed |
+| EB5 hybrid GPU | 8.913647 | 0.047751 | 9.980 | 10.117 | Pose passed. Original feature parity failed. |
+| EB5 DSP, 32-bit-bias INT8 | 9.968705 | 1.007307 | 1.757 | 1.836 | Pose failed. Timing is characterization only. |
+
+Hybrid GPU met its strict 0.1 mm pose limit. The 32-bit-bias DSP model exceeded its strict 0.5 mm pose limit.
+The DSP timing in the table characterizes that pose-failing model.
+
+### Supporting results
 
 | Experiment | Recorded result |
 | --- | --- |
@@ -15,15 +29,16 @@ Updated December 1, 2026. EB5 CPU validation and timing are complete. Hybrid GPU
 | Mac batch-one encoder | 3.944 ms/crop median and 4.147 ms/crop p95 over 1,005 measured calls. [Summary](results/mac-encoder-batch-one.json) |
 | Float ONNX validation | 335 crops passed on Mac CPU. Maximum feature difference was 4.053e-6 and paired MPJPE changed by 8.126e-7 mm. [Summary](results/canonical-onnx-validation.json) |
 | RB5 CPU, historical | All 335 crops passed and all 67 layers ran on CPU. Encoder timing was 20.779 ms/crop median and 27.088 ms/crop p95. [Correctness](results/rb5-cpu-correctness-2026-11-28.json) · [Timing](results/rb5-cpu-timing-2026-11-28.json) |
-| EB5 float CPU, monado-dev container | All seven smoke and 335 formal crops passed. All 67 layers ran on CPU. Paired MPJPE changed by 7.375e-7 mm. [Summary](results/eb5-1/container-validation.json) |
-| EB5 float CPU timing, monado-dev container | 25.445 ms/crop median and 46.850 ms/crop p95 across 1,005 individual SDK execution samples after 30 warm-ups. [Summary](results/eb5-1/container-validation.json) |
+| EB5 float CPU, monado-dev container | All seven smoke and 335 formal crops passed. All 67 layers ran on CPU. [Summary](results/eb5-1/container-validation.json) |
 | EB5 GPU precision smoke, monado-dev container | Both tested modes ran all 42 reported layers per crop on GPU. All seven crops exceeded both feature limits in each mode. [Hybrid smoke](results/eb5-1/container-validation.json) · [FP16 smoke](results/eb5-1/gpu-hybrid-validation.json) |
-| EB5 hybrid GPU pose, monado-dev container | All 335 crops ran on GPU and exceeded both original feature limits. On the same 200 scored pairs across 100 frames, MPJPE changed from 8.961398 mm to 8.913647 mm. The absolute change of 0.047751 mm passed the strict 0.1 mm limit. [Summary](results/eb5-1/gpu-hybrid-validation.json) |
-| EB5 hybrid GPU timing, monado-dev container | 9.980 ms/crop median and 10.117 ms/crop p95 across 1,005 measured calls after 30 excluded warm-ups. The CPU baseline took 2.55× as long at the median and 4.63× as long at p95. [Summary](results/eb5-1/gpu-hybrid-validation.json) |
+| EB5 hybrid GPU, monado-dev container | The SDK documents FP32 math with FP16 storage. All 335 crops ran on GPU and exceeded both original feature-parity limits. Timing outputs matched the pose-accepted run byte for byte. [Summary](results/eb5-1/gpu-hybrid-validation.json) |
 | EB5 float CPU, Route B with private glibc | Seven-crop smoke passed with all 67 layers on CPU. [Summary](results/eb5-1/route_b/cpu_float_smoke/summary.md) |
-| EB5 INT8 DSP, Route B with private glibc | All 67 layers per crop ran on DSP. Seven smoke and 335 formal crops passed the feature limits. Paired MPJPE rose by 1.172583 mm, exceeding the strict 0.5 mm limit. [Smoke](results/eb5-1/route_b/dsp_int8_smoke/summary.json) · [Formal](results/eb5-1/route_b/dsp_int8_formal/summary.json) |
+| EB5 original INT8 DSP, Route B with private glibc | All 67 layers per crop ran on DSP and all 335 crops passed the feature limits. Paired MPJPE increased by 1.172583 mm. [Original DSP result](results/eb5-1/route_b/dsp_int8_formal/summary.json) |
+| EB5 32-bit-bias INT8 DSP, Route B with private glibc | This candidate reduced the absolute holdout pose change from 0.296799 to 0.282464 mm over the same 360 scored pairs. It passed the seven-crop smoke and all 335 formal feature checks. All 67 reported layers per call ran on DSP, and all 1,035 timing outputs matched the formally scored outputs byte for byte. [Conversion handoff](https://github.com/Boombambap1/UmeTrack/pull/7) |
 
-The installed SDK documents hybrid mode as FP32 math with FP16 storage. The GPU benchmark verified every output against the pose-accepted run byte for byte. CPU and GPU timing use the same SDK execution event in separate runs and exclude model loading and file I/O. These are offline experiments with known hand geometry and ground-truth-assisted crops. Live camera input, hand detection and headset latency remain outside the measurements. This repository tracks code, manifests and small summaries. The experiment archives are managed separately.
+The EB5 benchmarks use 1,005 individual SNPE `TOTAL_INFERENCE_TIME` samples after 30 excluded warm-ups. The timer excludes model loading and file I/O. CPU and GPU used the container, and DSP used the native Route B runtime in a separate run. These are offline experiments with known hand geometry and ground-truth-assisted crops. Live camera input, hand detection and headset latency remain outside the measurements.
+
+The experiment archives are managed separately. The 32-bit-bias DSP timing archive SHA-256 is `d9127e1db9df78e5cc4aa13af00d5c6661e4b52064aa0a3b11f874ef378037bc`. Its paired formal run archive SHA-256 is `ee535a15c924ea0c52b22b7af24f8f7239e3ccc25f50a4d2b61c915534f02ac2`.
 
 ## Repository map
 
@@ -86,11 +101,9 @@ OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREAD
 
 The raw exchange check deliberately uses saved Mac features; it is not an RB5 simulation. Existing result JSON files describe recorded runs and are not automatically rewritten by these commands.
 
-## Remaining experiments
+## Closeout
 
-1. Select a replacement INT8 candidate using training-user holdout crops from users disjoint from calibration and all test splits. Freeze its DLC, hash, conversion settings and holdout results before running the frozen evaluation crops.
-2. Run the seven-crop DSP smoke on EB5 Route B, then all 335 crops and the paired Mac replay. Require DSP evidence on every layer, feature errors within the agreed limits, and an absolute paired MPJPE change strictly below 0.5 mm on the same 200 scored pairs. [Agreed criteria](docs/int8-acceptance-proposal.md)
-3. If the candidate passes, benchmark DSP with individual SDK execution samples and consolidate the backend comparison for the hand-tracking task.
+The comparison above is ready for the hand-tracking task, with the results, run commands and evidence references. Qualifying a DSP model is follow-up work. Any new INT8 candidate should be selected on disjoint training users before it is evaluated under the agreed limits. [Agreed DSP criteria](docs/int8-acceptance-proposal.md)
 
 The candidate input archive is available locally at `artifacts/qualcomm-inputs.zip` and staged on the RB5 as recorded in `manifests/board-artifact-handoff.json`; its hashes/specification are in `manifests/qualcomm-input-package.json`. It contains no DLC or SDK. Its NHWC mapping was confirmed against the converted model and actual CPU outputs. A separate early exchange archive, `artifacts/qualcomm-smoke-2026-11-21.zip`, now includes first-frame crops from both clips and their expected NCHW features; its manifest is `manifests/smoke-exchange.json`. It is not a full pose-replay package. See [the handoff runbook](docs/qualcomm-handoff.md) for import/replay commands and output limitations.
 
